@@ -24,6 +24,7 @@ jobs:
 
     steps:
       - name: Free disk space on runner
+        working-directory: .
         run: |
           df -h
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL || true
@@ -45,6 +46,7 @@ jobs:
           cache: true
 
       - name: Install Android NDK 28.2 cleanly
+        working-directory: .
         run: |
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           if [ ! -d "$ANDROID_HOME/ndk/28.2.13676358" ]; then
