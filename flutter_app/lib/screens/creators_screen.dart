@@ -24,6 +24,90 @@ class _CreatorsScreenState extends State<CreatorsScreen> {
     super.dispose();
   }
 
+  void _openCreatorProfile(CreatorMember c) {
+    final cs = Theme.of(context).colorScheme;
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (ctx) => FutureBuilder(
+          future: widget.appState.api.fetchCreatorDetail(c.handle),
+          builder: (_, snap) {
+            final member = snap.data?.member ?? c;
+            final projects = snap.data?.portfolio ?? const <GalleryPortfolio>[];
+            return Scaffold(
+              backgroundColor: cs.surface,
+              appBar: AppBar(
+                backgroundColor: cs.surface,
+                title: Text(member.name, style: PiXType.titleLg(cs.onSurface)),
+              ),
+              body: ListView(
+                padding: const EdgeInsets.all(20),
+                children: [
+                  Row(
+                    children: [
+                      ClipOval(
+                        child: PiXImage(url: member.avatarUrl, fallbackAsset: 'assets/images/avatar_aarav.jpg', width: 72, height: 72),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Flexible(child: Text(member.name, style: PiXType.headlineMd(cs.onSurface))),
+                                if (member.isVerified) ...[
+                                  const SizedBox(width: 6),
+                                  const Icon(Icons.verified, size: 18, color: Colors.blue),
+                                ],
+                              ],
+                            ),
+                            Text('${member.handle} · ${member.role}', style: PiXType.monoSm(cs.onSurfaceVariant)),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
+                  Text(member.bio, style: PiXType.bodyMd(cs.onSurface)),
+                  const SizedBox(height: 14),
+                  FilledButton.icon(
+                    style: FilledButton.styleFrom(backgroundColor: PiXColors.accentOf(context), foregroundColor: PiXColors.onAccentOf(context), minimumSize: const Size.fromHeight(48), shape: const StadiumBorder()),
+                    onPressed: () => _openContactModal(member),
+                    icon: const Icon(Icons.mail_outline),
+                    label: const Text('Email Contact'),
+                  ),
+                  const SizedBox(height: 24),
+                  Text('Portfolio (${projects.length})', style: PiXType.headlineMd(cs.onSurface)),
+                  const SizedBox(height: 10),
+                  if (snap.connectionState == ConnectionState.waiting)
+                    const Center(child: Padding(padding: EdgeInsets.all(24), child: CircularProgressIndicator()))
+                  else if (projects.isEmpty)
+                    Text('No public portfolio projects yet.', style: PiXType.bodySm(cs.onSurfaceVariant))
+                  else
+                    for (final p in projects)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: ListTile(
+                          tileColor: cs.surfaceContainerLow,
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                          leading: ClipRRect(
+                            borderRadius: BorderRadius.circular(10),
+                            child: PiXImage(url: p.imageUrl, fallbackAsset: 'assets/images/highlight_architecture.jpg', width: 48, height: 48),
+                          ),
+                          title: Text(p.title),
+                          subtitle: Text('${p.category} · ${p.year}'),
+                        ),
+                      ),
+                ],
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
   void _openContactModal(CreatorMember c) {
     final cs = Theme.of(context).colorScheme;
     final subCtrl = TextEditingController();
@@ -91,7 +175,7 @@ class _CreatorsScreenState extends State<CreatorsScreen> {
       child: RefreshIndicator(
         onRefresh: s.refreshPublicData,
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(PiXSpacing.pageMargin, 20, PiXSpacing.pageMargin, 28),
+          padding: const EdgeInsets.fromLTRB(PiXSpacing.pageMargin, 20, PiXSpacing.pageMargin, PiXSpacing.bottomNavClearance),
           children: [
             Row(
               children: [
@@ -164,6 +248,28 @@ class _CreatorsScreenState extends State<CreatorsScreen> {
                 const SizedBox(height: 10),
                 for (final m in former) _teamCard(cs, m),
               ],
+              if (s.documents.isNotEmpty) ...[
+                const SizedBox(height: 20),
+                Text('Club Documents', style: PiXType.headlineMd(cs.onSurface)),
+                const SizedBox(height: 10),
+                for (final d in s.documents)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: ListTile(
+                      tileColor: cs.surfaceContainerLow,
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                      leading: const Icon(Icons.description_outlined),
+                      title: Text(d.title),
+                      subtitle: Text('${d.category} · ${d.date}'),
+                      trailing: d.attachmentUrl != null && d.attachmentUrl!.isNotEmpty
+                          ? const Icon(Icons.open_in_new, size: 18)
+                          : null,
+                      onTap: d.attachmentUrl != null && d.attachmentUrl!.startsWith('http')
+                          ? () => launchUrl(Uri.parse(d.attachmentUrl!), mode: LaunchMode.externalApplication)
+                          : null,
+                    ),
+                  ),
+              ],
               const SizedBox(height: 20),
               Text('Connect with PiXelance', style: PiXType.headlineMd(cs.onSurface)),
               const SizedBox(height: 10),
@@ -187,6 +293,29 @@ class _CreatorsScreenState extends State<CreatorsScreen> {
                 onChanged: (_) => setState(() {}),
               ),
               const SizedBox(height: 16),
+              if (members.isEmpty)
+                Container(
+                  padding: const EdgeInsets.all(28),
+                  decoration: BoxDecoration(color: cs.surfaceContainerLow, borderRadius: BorderRadius.circular(24)),
+                  child: Column(
+                    children: [
+                      Icon(Icons.person_search_outlined, size: 36, color: cs.onSurfaceVariant),
+                      const SizedBox(height: 8),
+                      Text('No matching profiles', style: PiXType.titleMd(cs.onSurface)),
+                      const SizedBox(height: 4),
+                      Text('Try another name, handle, or switch tabs.', style: PiXType.bodySm(cs.onSurfaceVariant)),
+                      const SizedBox(height: 12),
+                      OutlinedButton(
+                        style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44), shape: const StadiumBorder()),
+                        onPressed: () {
+                          _searchCtrl.clear();
+                          setState(() {});
+                        },
+                        child: const Text('Clear search'),
+                      ),
+                    ],
+                  ),
+                ),
               for (final c in members) ...[
                 Container(
                   padding: const EdgeInsets.all(16),
@@ -217,8 +346,8 @@ class _CreatorsScreenState extends State<CreatorsScreen> {
                                   children: [
                                     Container(
                                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                                      decoration: BoxDecoration(color: PiXColors.accentLime, borderRadius: BorderRadius.circular(999)),
-                                      child: Text(c.role, style: PiXType.labelSm(PiXColors.onAccentLime).copyWith(fontSize: 11)),
+                                      decoration: BoxDecoration(color: PiXColors.accentOf(context), borderRadius: BorderRadius.circular(999)),
+                                      child: Text(c.role, style: PiXType.labelSm(PiXColors.onAccentOf(context)).copyWith(fontSize: 11)),
                                     ),
                                     Text(c.handle, style: PiXType.monoSm(cs.onSurfaceVariant).copyWith(fontSize: 11)),
                                   ],
@@ -235,11 +364,19 @@ class _CreatorsScreenState extends State<CreatorsScreen> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(c.tags.join(' · '), style: PiXType.monoSm(cs.onSurfaceVariant).copyWith(fontSize: 11)),
-                          TextButton.icon(
-                            onPressed: () => _openContactModal(c),
-                            iconAlignment: IconAlignment.end,
-                            icon: const Icon(Icons.arrow_forward, size: 16),
-                            label: const Text('Contact'),
+                          Row(
+                            children: [
+                              TextButton(
+                                onPressed: () => _openCreatorProfile(c),
+                                child: const Text('Profile'),
+                              ),
+                              TextButton.icon(
+                                onPressed: () => _openContactModal(c),
+                                iconAlignment: IconAlignment.end,
+                                icon: const Icon(Icons.arrow_forward, size: 16),
+                                label: const Text('Contact'),
+                              ),
+                            ],
                           ),
                         ],
                       ),

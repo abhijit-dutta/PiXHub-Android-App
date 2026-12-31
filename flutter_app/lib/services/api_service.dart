@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../config/env.dart';
@@ -102,6 +103,35 @@ class PiXApiService {
   }
 
   // ---- Auth ----
+  Future<ApiResult<bool>> signInWithGoogle() async {
+    if (!_supabaseReady) {
+      await initSupabaseFromBackend();
+    }
+    if (!_supabaseReady) {
+      return const ApiResult(ok: false, error: 'Supabase is not configured yet.');
+    }
+    try {
+      final redirectTo = kIsWeb ? Uri.base.origin : 'pixhub://login-callback';
+      final launched = await Supabase.instance.client.auth.signInWithOAuth(
+        OAuthProvider.google,
+        redirectTo: redirectTo,
+        authScreenLaunchMode: kIsWeb ? LaunchMode.platformDefault : LaunchMode.externalApplication,
+        queryParams: const {
+          'access_type': 'offline',
+          'prompt': 'select_account',
+        },
+      );
+      if (!launched) {
+        return const ApiResult(ok: false, error: 'Could not launch Google sign-in.');
+      }
+      return const ApiResult(ok: true, data: true);
+    } on AuthException catch (e) {
+      return ApiResult(ok: false, error: e.message);
+    } catch (e) {
+      return ApiResult(ok: false, error: e.toString());
+    }
+  }
+
   Future<ApiResult<bool>> signIn(String email, String password) async {
     if (!_supabaseReady) return const ApiResult(ok: false, error: 'Supabase not connected yet.');
     try {
@@ -408,6 +438,10 @@ class PiXApiService {
       program: [p['course'], p['school']].where((e) => e != null && e.toString().isNotEmpty).join(' · '),
       bio: (p['bio'] ?? '').toString(),
       instagram: (p['instagram'] ?? '').toString(),
+      linkedin: (p['linkedin'] ?? '').toString(),
+      github: (p['github'] ?? '').toString(),
+      pinterest: (p['pinterest'] ?? '').toString(),
+      website: (p['portfolio_url'] ?? '').toString(),
       role: (s['roleLabel'] ?? 'Member').toString(),
       roleKey: (s['roleKey'] ?? 'member').toString(),
       isAdmin: s['isAdmin'] == true,
@@ -478,6 +512,10 @@ class PiXApiService {
         'phone': p.phone,
         'bio': p.bio,
         'instagram': p.instagram,
+        'linkedin': p.linkedin,
+        'github': p.github,
+        'pinterest': p.pinterest,
+        'portfolio_url': p.website,
         'profile_visibility': p.publicDirectory ? 'public' : 'private',
         'show_academic_details': p.showAcademicDetails,
         'show_gender': p.showGender,
@@ -507,13 +545,15 @@ class PiXApiService {
     int eventRating,
     int expRating,
     int orgRating,
-    bool anonymous,
-  ) =>
+    bool anonymous, {
+    String comments = '',
+  }) =>
       _sendJson('POST', '/api/events/$eventId/feedback', auth: true, body: {
         'eventRating': eventRating,
         'experienceRating': expRating,
         'organizationRating': orgRating,
         'isAnonymous': anonymous,
+        'comments': comments.trim(),
       });
 
   Future<ApiResult<Map<String, dynamic>>> createPortfolio(String title, String category, String description) =>
@@ -566,4 +606,255 @@ class PiXApiService {
           createdAt: (r['created_at'] ?? '').toString().split('T').first,
         )).toList();
   }
+
+  // ---- High-Priority Shared Backend Methods ----
+
+  Future<({bool available, String message})> checkUsername(String raw) async {
+    final clean = raw.trim().replaceFirst(RegExp(r'^@'), '');
+    if (clean.length < 3) {
+      return (available: false, message: 'At least 3 characters');
+    }
+    final j = await _getJson('/api/username/check?username=${Uri.encodeComponent(clean)}');
+    if (j is Map<String, dynamic>) {
+      final avail = j['available'] == true;
+      return (available: avail, message: (j['message'] ?? (avail ? 'Available' : 'Already taken')).toString());
+    }
+    return (available: true, message: '3–20 chars');
+  }
+
+  Future<EmailClassification?> classifyEmail(String email) async {
+    final res = await _sendJson('POST', '/api/auth/classify-email', body: {
+      'email': email.trim(),
+      'checkExists': true,
+    });
+    if (!res.ok || res.data == null) return null;
+    final d = res.data!;
+    return EmailClassification(
+      userType: (d['userType'] ?? 'general').toString(),
+      systemId: (d['systemId'] ?? '').toString(),
+      systemIdReadonly: d['systemIdReadonly'] == true,
+      exists: d['exists'] == true,
+      existsMessage: (d['existsMessage'] ?? '').toString(),
+    );
+  }
+
+  Future<ApiResult<Map<String, dynamic>>> resendVerificationEmail(String email) =>
+      _sendJson('POST', '/api/auth/resend-verification', body: {'email': email.trim()});
+
+  Future<({bool verified, String status})> fetchVerificationStatus() async {
+    final j = await _getJson('/api/profile/verification-status', auth: true);
+    if (j is Map<String, dynamic>) {
+      return (
+        verified: j['verified'] == true,
+        status: (j['requestStatus'] ?? 'none').toString(),
+      );
+    }
+    return (verified: false, status: 'none');
+  }
+
+  Future<ApiResult<Map<String, dynamic>>> requestVerification(String note) =>
+      _sendJson('POST', '/api/profile/request-verification', auth: true, body: {'note': note.trim()});
+
+  Future<ApiResult<Map<String, dynamic>>> uploadAvatarBytes({
+    required List<int> bytes,
+    required String filename,
+    String contentType = 'image/jpeg',
+  }) =>
+      _sendJson('POST', '/api/profile/avatar', auth: true, body: {
+        'dataUrl': 'data:$contentType;base64,${base64Encode(bytes)}',
+        'filename': filename,
+        'contentType': contentType,
+      });
+
+  Future<ApiResult<Map<String, dynamic>>> deleteAvatar() =>
+      _sendJson('DELETE', '/api/profile/avatar', auth: true);
+
+  Future<ApiResult<Map<String, dynamic>>> uploadPortfolioCoverBytes({
+    required List<int> bytes,
+    required String filename,
+    String contentType = 'image/jpeg',
+  }) =>
+      _sendJson('POST', '/api/portfolio/upload', auth: true, body: {
+        'dataUrl': 'data:$contentType;base64,${base64Encode(bytes)}',
+        'filename': filename,
+        'contentType': contentType,
+        'kind': 'image',
+      });
+
+  Future<ApiResult<Map<String, dynamic>>> createPortfolioFull({
+    required String title,
+    required String category,
+    required String description,
+    String? projectUrl,
+    String? coverImage,
+  }) =>
+      _sendJson('POST', '/api/portfolio', auth: true, body: {
+        'title': title,
+        'category': category,
+        'description': description,
+        if (projectUrl != null && projectUrl.isNotEmpty) 'project_url': projectUrl,
+        if (coverImage != null && coverImage.isNotEmpty) 'cover_image': coverImage,
+      });
+
+  Future<({CreatorMember? member, List<GalleryPortfolio> portfolio})> fetchCreatorDetail(String handle) async {
+    final j = await _getJson('/api/creator-zone/${Uri.encodeComponent(handle)}');
+    if (j is! Map<String, dynamic>) return (member: null, portfolio: <GalleryPortfolio>[]);
+    CreatorMember? member;
+    final m = j['member'];
+    if (m is Map<String, dynamic>) {
+      final interests = m['interests'] is List
+          ? (m['interests'] as List).map((e) => e.toString()).toList()
+          : <String>[];
+      member = CreatorMember(
+        id: (m['id'] ?? '').toString(),
+        name: (m['name'] ?? 'Member').toString(),
+        handle: (m['handle'] ?? handle).toString(),
+        role: (m['userTypeLabel'] ?? m['designation'] ?? 'Member').toString(),
+        bio: (m['bio'] ?? '').toString(),
+        specialty: (m['designation'] ?? (interests.isNotEmpty ? interests.first : 'Creator')).toString(),
+        tags: interests,
+        avatarUrl: (m['avatar'] ?? '').toString(),
+        isVerified: m['isVerified'] == true,
+        isCreator: true,
+      );
+    }
+    final portfolio = <GalleryPortfolio>[];
+    if (j['portfolio'] is List) {
+      for (final item in (j['portfolio'] as List).whereType<Map<String, dynamic>>()) {
+        portfolio.add(GalleryPortfolio(
+          id: item['id'].toString(),
+          title: (item['title'] ?? 'Project').toString(),
+          category: (item['category'] ?? 'Photography').toString(),
+          creatorName: member?.name ?? 'Creator',
+          creatorHandle: member?.handle ?? handle,
+          imageUrl: (item['cover_image'] ?? item['coverImage'] ?? '').toString(),
+          projectUrl: item['project_url']?.toString(),
+          description: (item['description'] ?? '').toString(),
+          year: DateTime.tryParse((item['created_at'] ?? '').toString())?.year ?? 2026,
+        ));
+      }
+    }
+    return (member: member, portfolio: portfolio);
+  }
+
+  Future<List<ClubDocument>> fetchDocuments() async {
+    final j = await _getJson('/api/documents');
+    if (j is! List) return [];
+    return j.whereType<Map<String, dynamic>>().map((d) => ClubDocument(
+          id: d['id'].toString(),
+          title: (d['title'] ?? 'Document').toString(),
+          category: (d['category'] ?? 'Notice').toString(),
+          content: (d['content'] ?? '').toString(),
+          date: (d['date'] ?? '').toString(),
+          attachmentUrl: d['attachmentUrl']?.toString(),
+          attachmentName: d['attachmentName']?.toString(),
+        )).toList();
+  }
+
+  Future<List<ClubEvent>> fetchCheckInEvents() async {
+    final j = await _getJson('/api/checkin/events', auth: true);
+    if (j is! Map<String, dynamic> || j['events'] is! List) return [];
+    return (j['events'] as List).whereType<Map<String, dynamic>>().map((r) {
+      final loc = (r['location'] ?? 'Sharda University').toString();
+      return ClubEvent(
+        id: r['id'].toString(),
+        title: (r['title'] ?? 'Event').toString(),
+        shortDate: (r['date'] ?? 'TBA').toString(),
+        fullDate: (r['date'] ?? 'TBA').toString(),
+        timeRange: (r['time'] ?? '').toString(),
+        venue: loc,
+        shortVenue: loc.split(',').first.trim(),
+        description: (r['description'] ?? '').toString(),
+        imageUrl: (r['image'] ?? '').toString(),
+        status: (r['status'] ?? 'upcoming').toString(),
+        mode: (r['type'] ?? 'Offline').toString(),
+        category: (r['category'] ?? 'Event').toString(),
+        goingCount: (r['registeredCount'] ?? 0) as int,
+        capacity: (r['maxCapacity'] ?? r['max_capacity'] ?? 50) as int,
+      );
+    }).toList();
+  }
+
+  Future<List<CheckInAttendee>> fetchCheckInAttendees(String eventId, {String search = ''}) async {
+    final q = search.trim().isNotEmpty ? '&search=${Uri.encodeComponent(search.trim())}' : '';
+    final j = await _getJson('/api/checkin/attendees?eventId=${Uri.encodeComponent(eventId)}$q', auth: true);
+    if (j is! Map<String, dynamic> || j['registrations'] is! List) return [];
+    return (j['registrations'] as List).whereType<Map<String, dynamic>>().map((r) => CheckInAttendee(
+          registrationId: (r['id'] ?? '').toString(),
+          name: (r['user_name'] ?? r['name'] ?? 'Attendee').toString(),
+          email: (r['user_email'] ?? r['email'] ?? '').toString(),
+          passCode: (r['passCode'] ?? r['pass_code'] ?? '').toString(),
+          status: (r['status'] ?? 'confirmed').toString(),
+          checkedInAt: r['checkedInAt']?.toString(),
+        )).toList();
+  }
+
+  // ---- Remaining WebApp Parity Methods (Edit Portfolio, Password Check, Admin CRUD) ----
+
+  Future<ApiResult<Map<String, dynamic>>> updatePortfolio({
+    required String id,
+    required String title,
+    required String category,
+    required String description,
+    String? projectUrl,
+    String? coverImage,
+  }) =>
+      _sendJson('PUT', '/api/portfolio/$id', auth: true, body: {
+        'title': title,
+        'category': category,
+        'description': description,
+        'project_url': ?projectUrl,
+        if (coverImage != null && coverImage.isNotEmpty) 'cover_image': coverImage,
+      });
+
+  Future<bool?> checkPasswordBreached(String password) async {
+    final res = await _sendJson('POST', '/api/auth/check-password', auth: true, body: {
+      'password': password,
+    });
+    if (!res.ok || res.data == null) return null;
+    return res.data!['breached'] == true;
+  }
+
+  Future<ApiResult<Map<String, dynamic>>> setCompletionState(String eventId, bool enabled) =>
+      _sendJson('POST', '/api/events/$eventId/completion/state', auth: true, body: {
+        'enabled': enabled,
+      });
+
+  Future<List<Map<String, dynamic>>> fetchAdminRsvps({String? eventId}) async {
+    final q = eventId != null && eventId.isNotEmpty ? '?eventId=${Uri.encodeComponent(eventId)}&limit=100' : '?limit=100';
+    final j = await _getJson('/api/admin/rsvps$q', auth: true);
+    if (j is Map<String, dynamic> && j['registrations'] is List) {
+      return (j['registrations'] as List).whereType<Map<String, dynamic>>().toList();
+    }
+    return [];
+  }
+
+  Future<ApiResult<Map<String, dynamic>>> promoteRsvp(String registrationId) =>
+      _sendJson('POST', '/api/admin/rsvps/$registrationId/promote', auth: true);
+
+  Future<ApiResult<Map<String, dynamic>>> decideVerification(String inquiryId, bool approve) =>
+      _sendJson('POST', '/api/admin/verifications/$inquiryId/decision', auth: true, body: {
+        'decision': approve ? 'verified' : 'rejected',
+      });
+
+  Future<List<Map<String, dynamic>>> fetchActivityLogs({int limit = 30}) async {
+    final j = await _getJson('/api/activity-logs?limit=$limit', auth: true);
+    if (j is List) return j.whereType<Map<String, dynamic>>().toList();
+    return [];
+  }
+
+  Future<ApiResult<Map<String, dynamic>>> createHighlightFrame({
+    required String title,
+    required String category,
+    required String subtitle,
+    String? url,
+  }) =>
+      _sendJson('POST', '/api/highlights', auth: true, body: {
+        'title': title,
+        'category': category,
+        'subtitle': subtitle,
+        'section': 'community',
+        'status': 'Active',
+        if (url != null && url.isNotEmpty) 'url': url,
+      });
 }

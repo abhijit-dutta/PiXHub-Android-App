@@ -184,9 +184,10 @@ class PiXLimePillCta extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
+    final accent = PiXColors.accentOf(context);
+    final onAccent = PiXColors.onAccentOf(context);
     return Material(
-      color: PiXColors.accentLime,
+      color: accent,
       borderRadius: BorderRadius.circular(999),
       child: InkWell(
         onTap: onPressed,
@@ -197,15 +198,15 @@ class PiXLimePillCta extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(label, style: PiXType.labelLg(PiXColors.onAccentLime)),
+              Text(label, style: PiXType.labelLg(onAccent)),
               Container(
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: cs.brightness == Brightness.dark ? PiXColors.lightSurfaceLowest : Colors.white,
+                  color: onAccent,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(icon, size: 20, color: PiXColors.onAccentLime),
+                child: Icon(icon, size: 20, color: accent),
               ),
             ],
           ),

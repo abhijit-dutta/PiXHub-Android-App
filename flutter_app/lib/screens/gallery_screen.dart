@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/models.dart';
 import '../state/app_state.dart';
@@ -17,6 +18,102 @@ class GalleryScreen extends StatefulWidget {
 
 class _GalleryScreenState extends State<GalleryScreen> {
   String _tab = 'All';
+
+  void _openSubmitFrameSheet() {
+    final s = widget.appState;
+    final cs = Theme.of(context).colorScheme;
+    final titleCtrl = TextEditingController();
+    final exifCtrl = TextEditingController();
+    String category = 'Street';
+    XFile? photo;
+    bool saving = false;
+
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: cs.surfaceContainerLowest,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+      builder: (ctx) => StatefulBuilder(
+        builder: (sheetCtx, setSheet) => Padding(
+          padding: EdgeInsets.fromLTRB(20, 20, 20, MediaQuery.of(sheetCtx).viewInsets.bottom + 24),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text('Submit Frame', style: PiXType.headlineMd(cs.onSurface)),
+                Text('Add to Community Clicks', style: PiXType.bodySm(cs.onSurfaceVariant)),
+                const SizedBox(height: 14),
+                TextField(controller: titleCtrl, decoration: const InputDecoration(labelText: 'Frame Title', border: OutlineInputBorder())),
+                const SizedBox(height: 12),
+                Text('Category', style: PiXType.labelMd(cs.onSurface)),
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 8,
+                  children: ['Street', 'Portraits', 'Architecture', 'Macro'].map((cat) {
+                    final sel = category == cat;
+                    return ChoiceChip(
+                      label: Text(cat),
+                      selected: sel,
+                      showCheckmark: false,
+                      selectedColor: cs.primary,
+                      labelStyle: PiXType.labelMd(sel ? cs.onPrimary : cs.onSurfaceVariant),
+                      onSelected: (_) => setSheet(() => category = cat),
+                    );
+                  }).toList(),
+                ),
+                const SizedBox(height: 12),
+                TextField(controller: exifCtrl, decoration: const InputDecoration(labelText: 'Camera / EXIF Note', border: OutlineInputBorder())),
+                const SizedBox(height: 10),
+                OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48), shape: const StadiumBorder()),
+                  onPressed: () async {
+                    final f = await ImagePicker().pickImage(source: ImageSource.gallery, maxWidth: 1600, imageQuality: 85);
+                    if (f != null) setSheet(() => photo = f);
+                  },
+                  icon: const Icon(Icons.upload_file),
+                  label: Text(photo != null ? photo!.name : 'Upload Image'),
+                ),
+                const SizedBox(height: 14),
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: cs.primary,
+                    foregroundColor: cs.onPrimary,
+                    minimumSize: const Size.fromHeight(48),
+                    shape: const StadiumBorder(),
+                  ),
+                  onPressed: saving
+                      ? null
+                      : () async {
+                          if (titleCtrl.text.trim().isEmpty) return;
+                          setSheet(() => saving = true);
+                          String? uploadedUrl;
+                          if (photo != null) {
+                            final bytes = await photo!.readAsBytes();
+                            final up = await s.api.uploadPortfolioCoverBytes(bytes: bytes, filename: photo!.name);
+                            if (up.ok) uploadedUrl = up.data?['url']?.toString();
+                          }
+                          final res = await s.api.createHighlightFrame(
+                            title: titleCtrl.text.trim(),
+                            category: category,
+                            subtitle: exifCtrl.text.trim().isNotEmpty ? exifCtrl.text.trim() : '@${s.profile?.username ?? 'pixelance'}',
+                            url: uploadedUrl,
+                          );
+                          await s.refreshPublicData();
+                          if (!sheetCtx.mounted) return;
+                          final messenger = ScaffoldMessenger.of(sheetCtx);
+                          Navigator.pop(sheetCtx);
+                          messenger.showSnackBar(SnackBar(content: Text(res.ok ? 'Published to Gallery!' : (res.error ?? 'Admin permission required for direct highlights.'))));
+                        },
+                  child: Text(saving ? 'Publishing…' : 'Publish to Gallery'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 
   void _openClickLightbox(CommunityClick c) {
     final cs = Theme.of(context).colorScheme;
@@ -73,8 +170,8 @@ class _GalleryScreenState extends State<GalleryScreen> {
                   Expanded(
                     child: FilledButton(
                       style: FilledButton.styleFrom(
-                        backgroundColor: s.followedCreatorIds.contains(c.handle) ? PiXColors.accentLime : cs.primary,
-                        foregroundColor: s.followedCreatorIds.contains(c.handle) ? PiXColors.onAccentLime : cs.onPrimary,
+                        backgroundColor: s.followedCreatorIds.contains(c.handle) ? PiXColors.accentOf(context) : cs.primary,
+                        foregroundColor: s.followedCreatorIds.contains(c.handle) ? PiXColors.onAccentOf(context) : cs.onPrimary,
                         minimumSize: const Size.fromHeight(48),
                         shape: const StadiumBorder(),
                       ),
@@ -126,8 +223,8 @@ class _GalleryScreenState extends State<GalleryScreen> {
                 spacing: 8,
                 children: [
                   Chip(
-                    label: Text(p.category, style: PiXType.labelSm(PiXColors.onAccentLime)),
-                    backgroundColor: PiXColors.accentLime,
+                    label: Text(p.category, style: PiXType.labelSm(PiXColors.onAccentOf(context))),
+                    backgroundColor: PiXColors.accentOf(context),
                   ),
                   Chip(label: Text('${p.year}')),
                 ],
@@ -155,7 +252,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
       child: RefreshIndicator(
         onRefresh: s.refreshPublicData,
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(PiXSpacing.pageMargin, 20, PiXSpacing.pageMargin, 28),
+          padding: const EdgeInsets.fromLTRB(PiXSpacing.pageMargin, 20, PiXSpacing.pageMargin, PiXSpacing.bottomNavClearance),
           children: [
             Row(
               children: [
@@ -263,7 +360,15 @@ class _GalleryScreenState extends State<GalleryScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text('Community Clicks', style: PiXType.headlineMd(cs.onSurface)),
-                  Text('Live feed', style: PiXType.monoSm(cs.onSurfaceVariant)),
+                  if (!s.isGuest)
+                    FilledButton.tonalIcon(
+                      style: FilledButton.styleFrom(minimumSize: const Size(0, 40), shape: const StadiumBorder(), padding: const EdgeInsets.symmetric(horizontal: 12)),
+                      onPressed: _openSubmitFrameSheet,
+                      icon: const Icon(Icons.add_photo_alternate_outlined, size: 16),
+                      label: const Text('Submit Frame'),
+                    )
+                  else
+                    Text('Live feed', style: PiXType.monoSm(cs.onSurfaceVariant)),
                 ],
               ),
               const SizedBox(height: 12),
@@ -325,8 +430,8 @@ class _GalleryScreenState extends State<GalleryScreen> {
                         Container(
                           width: 44,
                           height: 44,
-                          decoration: const BoxDecoration(color: PiXColors.accentLime, shape: BoxShape.circle),
-                          child: const Icon(Icons.photo_camera, color: PiXColors.onAccentLime),
+                          decoration: BoxDecoration(color: PiXColors.accentOf(context), shape: BoxShape.circle),
+                          child: Icon(Icons.photo_camera, color: PiXColors.onAccentOf(context)),
                         ),
                         const SizedBox(width: 12),
                         Expanded(

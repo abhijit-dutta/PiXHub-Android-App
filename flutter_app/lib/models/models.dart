@@ -236,6 +236,10 @@ class UserProfile {
   final String program;
   final String bio;
   final String instagram;
+  final String linkedin;
+  final String github;
+  final String pinterest;
+  final String website;
   final String role;
   final String roleKey;
   final bool isAdmin;
@@ -257,6 +261,10 @@ class UserProfile {
     required this.program,
     required this.bio,
     required this.instagram,
+    this.linkedin = '',
+    this.github = '',
+    this.pinterest = '',
+    this.website = '',
     required this.role,
     required this.roleKey,
     required this.isAdmin,
@@ -275,6 +283,10 @@ class UserProfile {
     String? phone,
     String? bio,
     String? instagram,
+    String? linkedin,
+    String? github,
+    String? pinterest,
+    String? website,
     bool? publicDirectory,
     bool? showAcademicDetails,
     bool? showGender,
@@ -289,6 +301,10 @@ class UserProfile {
         program: program,
         bio: bio ?? this.bio,
         instagram: instagram ?? this.instagram,
+        linkedin: linkedin ?? this.linkedin,
+        github: github ?? this.github,
+        pinterest: pinterest ?? this.pinterest,
+        website: website ?? this.website,
         role: role,
         roleKey: roleKey,
         isAdmin: isAdmin,
@@ -341,5 +357,59 @@ class MemberInquiry {
     required this.message,
     required this.status,
     required this.createdAt,
+  });
+}
+
+class ClubDocument {
+  final String id;
+  final String title;
+  final String category;
+  final String content;
+  final String date;
+  final String? attachmentUrl;
+  final String? attachmentName;
+
+  const ClubDocument({
+    required this.id,
+    required this.title,
+    required this.category,
+    required this.content,
+    required this.date,
+    this.attachmentUrl,
+    this.attachmentName,
+  });
+}
+
+class CheckInAttendee {
+  final String registrationId;
+  final String name;
+  final String email;
+  final String passCode;
+  final String status;
+  final String? checkedInAt;
+
+  const CheckInAttendee({
+    required this.registrationId,
+    required this.name,
+    required this.email,
+    required this.passCode,
+    required this.status,
+    this.checkedInAt,
+  });
+}
+
+class EmailClassification {
+  final String userType;
+  final String systemId;
+  final bool systemIdReadonly;
+  final bool exists;
+  final String existsMessage;
+
+  const EmailClassification({
+    required this.userType,
+    required this.systemId,
+    required this.systemIdReadonly,
+    required this.exists,
+    required this.existsMessage,
   });
 }

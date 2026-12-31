@@ -1,15 +1,25 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+/// PiXHub Editorial Studio — Stitch v3 Monochrome Design System
+/// Source: DESIGN.md & tailwind.config.js (synced 2027-01-01)
 class PiXColors {
-  static const Color accentLime = Color(0xFFB6F52B);
-  static const Color onAccentLime = Color(0xFF18181B);
+  // Primary monochrome accent (light: obsidian #18181B, dark: studio white #FFFFFF)
+  static const Color accentMono = Color(0xFF18181B);
+  static const Color onAccentMono = Color(0xFFFFFFFF);
+  static const Color accentMonoDark = Color(0xFFFFFFFF);
+  static const Color onAccentMonoDark = Color(0xFF18181B);
+
+  // Kept as semantic aliases mapped to monochrome so every legacy callsite matches Stitch v3
+  static const Color accentLime = accentMono;
+  static const Color onAccentLime = onAccentMono;
+
   static const Color heroBlush = Color(0xFFF5B8C8);
   static const Color heroScrim = Color(0xFF2A1F24);
   static const Color success = Color(0xFF15803D);
   static const Color warning = Color(0xFFB45309);
 
-  // Light M3 tokens (exact match to tailwind.config.js & DESIGN.md)
+  // Light M3 tokens
   static const Color lightPrimary = Color(0xFF18181B);
   static const Color lightOnPrimary = Color(0xFFFFFFFF);
   static const Color lightPrimaryContainer = Color(0xFF303033);
@@ -27,8 +37,8 @@ class PiXColors {
   static const Color lightErrorContainer = Color(0xFFFFDAD6);
   static const Color lightOnErrorContainer = Color(0xFF93000A);
 
-  // Dark M3 tokens (exact match to tailwind.config.js & DESIGN.md)
-  static const Color darkPrimary = Color(0xFFC8C5CA);
+  // Dark M3 tokens (dark-primary: #FFFFFF in Stitch v3!)
+  static const Color darkPrimary = Color(0xFFFFFFFF);
   static const Color darkOnPrimary = Color(0xFF18181B);
   static const Color darkPrimaryContainer = Color(0xFF303033);
   static const Color darkSurface = Color(0xFF141313);
@@ -44,6 +54,13 @@ class PiXColors {
   static const Color darkError = Color(0xFFFFB4AB);
   static const Color darkErrorContainer = Color(0xFF93000A);
   static const Color darkOnErrorContainer = Color(0xFFFFDAD6);
+
+  /// Polarity-aware monochrome accent (obsidian in light, studio white in dark).
+  static Color accentOf(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark ? accentMonoDark : accentMono;
+
+  static Color onAccentOf(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark ? onAccentMonoDark : onAccentMono;
 }
 
 class PiXSpacing {
@@ -54,60 +71,66 @@ class PiXSpacing {
   static const double xl = 24;
   static const double section = 28;
   static const double pageMargin = 20;
+  static const double bottomNavClearance = 112;
 }
 
+/// Typography — Stitch v3: Plus Jakarta Sans (700) + Inter + JetBrains Mono
 class PiXType {
-  static TextStyle displayLgMobile(Color color) => GoogleFonts.alatsi(
+  static TextStyle displayLgMobile(Color color) => GoogleFonts.plusJakartaSans(
         fontSize: 32,
         height: 36 / 32,
-        letterSpacing: -0.4,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.6,
         color: color,
       );
 
-  static TextStyle headlineLgMobile(Color color) => GoogleFonts.alatsi(
+  static TextStyle headlineLgMobile(Color color) => GoogleFonts.plusJakartaSans(
         fontSize: 26,
         height: 32 / 26,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.5,
+        color: color,
+      );
+
+  static TextStyle headlineMd(Color color) => GoogleFonts.plusJakartaSans(
+        fontSize: 22,
+        height: 28 / 22,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.3,
+        color: color,
+      );
+
+  static TextStyle titleLg(Color color) => GoogleFonts.inter(
+        fontSize: 18,
+        height: 24 / 18,
+        fontWeight: FontWeight.w600,
         letterSpacing: -0.2,
         color: color,
       );
 
-  static TextStyle headlineMd(Color color) => GoogleFonts.alatsi(
-        fontSize: 22,
-        height: 28 / 22,
+  static TextStyle titleMd(Color color) => GoogleFonts.inter(
+        fontSize: 16,
+        height: 22 / 16,
+        fontWeight: FontWeight.w600,
         letterSpacing: -0.1,
         color: color,
       );
 
-  static TextStyle titleLg(Color color) => GoogleFonts.instrumentSans(
-        fontSize: 18,
-        height: 24 / 18,
-        fontWeight: FontWeight.w600,
-        color: color,
-      );
-
-  static TextStyle titleMd(Color color) => GoogleFonts.instrumentSans(
-        fontSize: 16,
-        height: 22 / 16,
-        fontWeight: FontWeight.w600,
-        color: color,
-      );
-
-  static TextStyle bodyLg(Color color) => GoogleFonts.instrumentSans(
+  static TextStyle bodyLg(Color color) => GoogleFonts.inter(
         fontSize: 16,
         height: 24 / 16,
         fontWeight: FontWeight.w400,
         color: color,
       );
 
-  static TextStyle bodyMd(Color color) => GoogleFonts.instrumentSans(
+  static TextStyle bodyMd(Color color) => GoogleFonts.inter(
         fontSize: 14,
         height: 20 / 14,
         fontWeight: FontWeight.w400,
-        letterSpacing: 0.1,
         color: color,
       );
 
-  static TextStyle bodySm(Color color) => GoogleFonts.instrumentSans(
+  static TextStyle bodySm(Color color) => GoogleFonts.inter(
         fontSize: 12,
         height: 16 / 12,
         fontWeight: FontWeight.w400,
@@ -115,35 +138,34 @@ class PiXType {
         color: color,
       );
 
-  static TextStyle labelLg(Color color) => GoogleFonts.instrumentSans(
+  static TextStyle labelLg(Color color) => GoogleFonts.inter(
         fontSize: 14,
         height: 20 / 14,
+        fontWeight: FontWeight.w600,
+        color: color,
+      );
+
+  static TextStyle labelMd(Color color) => GoogleFonts.inter(
+        fontSize: 12,
+        height: 16 / 12,
         fontWeight: FontWeight.w600,
         letterSpacing: 0.1,
         color: color,
       );
 
-  static TextStyle labelMd(Color color) => GoogleFonts.instrumentSans(
-        fontSize: 12,
-        height: 16 / 12,
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0.2,
-        color: color,
-      );
-
-  static TextStyle labelSm(Color color) => GoogleFonts.instrumentSans(
+  static TextStyle labelSm(Color color) => GoogleFonts.inter(
         fontSize: 12,
         height: 14 / 12,
         fontWeight: FontWeight.w500,
-        letterSpacing: 0.2,
+        letterSpacing: 0.1,
         color: color,
       );
 
-  static TextStyle monoSm(Color color) => GoogleFonts.splineSansMono(
+  static TextStyle monoSm(Color color) => GoogleFonts.jetBrainsMono(
         fontSize: 12,
         height: 16 / 12,
         fontWeight: FontWeight.w500,
-        letterSpacing: 0.3,
+        letterSpacing: 0.2,
         color: color,
       );
 }
@@ -211,28 +233,15 @@ ThemeData buildPiXTheme(Brightness brightness) {
     brightness: brightness,
     colorScheme: scheme,
     scaffoldBackgroundColor: scheme.surface,
-    textTheme: GoogleFonts.instrumentSansTextTheme(
+    textTheme: GoogleFonts.interTextTheme(
       isDark ? ThemeData.dark().textTheme : ThemeData.light().textTheme,
     ),
-    navigationBarTheme: NavigationBarThemeData(
-      height: 74,
-      backgroundColor: scheme.surfaceContainer,
-      indicatorColor: PiXColors.accentLime,
-      indicatorShape: const StadiumBorder(),
-      surfaceTintColor: Colors.transparent,
-      labelTextStyle: WidgetStateProperty.resolveWith((states) {
-        final selected = states.contains(WidgetState.selected);
-        return PiXType.labelSm(
-          selected ? scheme.onSurface : scheme.onSurfaceVariant,
-        ).copyWith(fontSize: 11, fontWeight: selected ? FontWeight.w600 : FontWeight.w500);
-      }),
-      iconTheme: WidgetStateProperty.resolveWith((states) {
-        final selected = states.contains(WidgetState.selected);
-        return IconThemeData(
-          size: 22,
-          color: selected ? PiXColors.onAccentLime : scheme.onSurfaceVariant,
-        );
-      }),
+    chipTheme: ChipThemeData(
+      shape: const StadiumBorder(),
+      side: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.45)),
+      selectedColor: scheme.primary,
+      backgroundColor: scheme.surfaceContainerLowest,
+      labelStyle: PiXType.labelMd(scheme.onSurface),
     ),
   );
 }

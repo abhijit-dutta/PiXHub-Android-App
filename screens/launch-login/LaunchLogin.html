@@ -20,9 +20,9 @@
       }
     })();
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
@@ -291,7 +291,7 @@
           <span data-design-text-token="label-lg">Send Reset Link</span>
         </button>
 
-        <div id="reset-sent-msg" hidden class="rounded-md bg-accent-lime/25 text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs text-center">
+        <div id="reset-sent-msg" hidden class="rounded-md bg-accent-mono/15 dark:bg-dark-primary/15 text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs text-center">
           <p class="font-body text-body-sm" data-design-text-token="body-sm">
             Reset link sent! Check your inbox to set a new password.
           </p>
@@ -310,7 +310,7 @@
             </button>
             <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Complete Profile</h2>
           </div>
-          <span class="rounded-full bg-accent-lime text-on-accent-lime px-gutter-sm py-gutter-xs font-mono text-mono-sm">STEP 2/2</span>
+          <span class="rounded-full bg-accent-mono text-on-accent-mono px-gutter-sm py-gutter-xs font-mono text-mono-sm dark:bg-dark-primary dark:text-dark-on-primary">STEP 2/2</span>
         </div>
 
         <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
@@ -462,10 +462,10 @@
               <button
                 type="button"
                 data-guest-event-open="photowalk"
-                class="w-full rounded-full bg-accent-lime text-on-accent-lime p-1 pl-gutter-lg min-h-[48px] flex items-center justify-between transition-colors duration-state-change active:scale-[0.98]"
+                class="w-full rounded-full bg-light-surface-container-lowest text-light-on-surface p-1 pl-gutter-lg min-h-[48px] flex items-center justify-between shadow-lg hover:bg-light-surface-container-low transition-all duration-200 active:scale-[0.98]"
               >
                 <span class="font-label text-label-lg" data-design-text-token="label-lg">View Details &amp; RSVP</span>
-                <span class="w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface flex items-center justify-center" aria-hidden="true">
+                <span class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center" aria-hidden="true">
                   <span class="material-symbols-outlined text-title-md">arrow_forward</span>
                 </span>
               </button>
@@ -612,7 +612,7 @@
               </div>
               <div class="grid grid-cols-2 gap-gutter-sm">
                 <button type="button" data-guest-event-open="photowalk" class="inline-flex items-center justify-center rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface px-gutter-md min-h-[48px] font-label text-label-md">View Details</button>
-                <button type="button" data-guest-signin-prompt="true" class="inline-flex items-center justify-center rounded-full bg-accent-lime text-on-accent-lime px-gutter-md min-h-[48px] font-label text-label-md">RSVP</button>
+                <button type="button" data-guest-signin-prompt="true" class="inline-flex items-center justify-center rounded-full bg-accent-mono text-on-accent-mono px-gutter-md min-h-[48px] font-label text-label-md dark:bg-dark-primary dark:text-dark-on-primary">RSVP</button>
               </div>
             </div>
           </article>
@@ -631,7 +631,7 @@
               </div>
               <div class="grid grid-cols-2 gap-gutter-sm">
                 <button type="button" data-guest-event-open="studio" class="inline-flex items-center justify-center rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface px-gutter-md min-h-[48px] font-label text-label-md">View Details</button>
-                <button type="button" data-guest-signin-prompt="true" class="inline-flex items-center justify-center rounded-full bg-accent-lime text-on-accent-lime px-gutter-md min-h-[48px] font-label text-label-md">RSVP</button>
+                <button type="button" data-guest-signin-prompt="true" class="inline-flex items-center justify-center rounded-full bg-accent-mono text-on-accent-mono px-gutter-md min-h-[48px] font-label text-label-md dark:bg-dark-primary dark:text-dark-on-primary">RSVP</button>
               </div>
             </div>
           </article>
@@ -650,7 +650,7 @@
               </div>
               <div class="grid grid-cols-2 gap-gutter-sm">
                 <button type="button" data-guest-event-open="darkroom" class="inline-flex items-center justify-center rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface px-gutter-md min-h-[48px] font-label text-label-md">View Details</button>
-                <button type="button" data-guest-signin-prompt="true" class="inline-flex items-center justify-center rounded-full bg-accent-lime text-on-accent-lime px-gutter-md min-h-[48px] font-label text-label-md">RSVP</button>
+                <button type="button" data-guest-signin-prompt="true" class="inline-flex items-center justify-center rounded-full bg-accent-mono text-on-accent-mono px-gutter-md min-h-[48px] font-label text-label-md dark:bg-dark-primary dark:text-dark-on-primary">RSVP</button>
               </div>
             </div>
           </article>
@@ -691,7 +691,7 @@
             <button
               type="button"
               data-guest-signin-prompt="true"
-              class="w-full rounded-full bg-accent-lime text-on-accent-lime px-gutter-lg min-h-[48px] font-label text-label-lg inline-flex items-center justify-center gap-gutter-xs transition-transform duration-200 ease-out active:scale-[0.98]"
+              class="w-full rounded-full bg-accent-mono text-on-accent-mono px-gutter-lg min-h-[48px] font-label text-label-lg inline-flex items-center justify-center gap-gutter-xs transition-transform duration-200 ease-out active:scale-[0.98] dark:bg-dark-primary dark:text-dark-on-primary"
             >
               <span>Sign in to RSVP</span>
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
@@ -814,45 +814,43 @@
 
     </main>
 
-    <!-- Android Material 3 Guest Navigation Bar -->
+    <!-- Floating Pill Guest Navigation Bar -->
     <nav
       aria-label="Guest navigation"
-      class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-40 bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant/20 dark:border-dark-outline-variant/20 px-gutter-sm pt-gutter-xs pb-[max(8px,env(safe-area-inset-bottom))] flex items-center justify-around"
+      class="fixed bottom-4 inset-x-4 max-w-[358px] mx-auto z-40 rounded-full backdrop-blur-xl bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-high/90 border border-light-outline-variant/25 dark:border-dark-outline-variant/30 shadow-[0_8px_30px_rgba(0,0,0,0.12)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.45)] p-1.5"
     >
-      <button type="button" data-guest-nav="home" aria-current="page" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface dark:text-dark-on-surface">
-        <span class="guest-nav-pill w-14 h-8 rounded-full bg-accent-lime text-on-accent-lime flex items-center justify-center transition-all duration-300 ease-out">
-          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">home</span>
-        </span>
-        <span class="font-label text-label-sm">Home</span>
-      </button>
+      <div class="relative grid grid-cols-5 items-center">
+        <span
+          id="guest-nav-sliding-pill"
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-y-0 left-0 w-1/5 rounded-full bg-accent-mono dark:bg-dark-primary shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+          style="transform: translateX(0%);"
+        ></span>
+        <button type="button" data-guest-nav="home" aria-current="page" class="relative z-10 min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-full text-on-accent-mono dark:text-dark-on-primary transition-colors duration-200 active:scale-95">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">home</span>
+          <span class="font-label text-[11px] font-semibold leading-none">Home</span>
+        </button>
 
-      <button type="button" data-guest-nav="events" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
-        <span class="guest-nav-pill w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
-        </span>
-        <span class="font-label text-label-sm">Events</span>
-      </button>
+        <button type="button" data-guest-nav="events" class="relative z-10 min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-200 active:scale-95">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+          <span class="font-label text-[11px] font-medium leading-none">Events</span>
+        </button>
 
-      <button type="button" data-guest-nav="gallery" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
-        <span class="guest-nav-pill w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">photo_library</span>
-        </span>
-        <span class="font-label text-label-sm">Gallery</span>
-      </button>
+        <button type="button" data-guest-nav="gallery" class="relative z-10 min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-200 active:scale-95">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_library</span>
+          <span class="font-label text-[11px] font-medium leading-none">Gallery</span>
+        </button>
 
-      <button type="button" data-guest-nav="directory" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
-        <span class="guest-nav-pill w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
-        </span>
-        <span class="font-label text-label-sm">Directory</span>
-      </button>
+        <button type="button" data-guest-nav="directory" class="relative z-10 min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-200 active:scale-95">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          <span class="font-label text-[11px] font-medium leading-none">Directory</span>
+        </button>
 
-      <button type="button" id="btn-guest-nav-profile" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
-        <span class="w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
-        </span>
-        <span class="font-label text-label-sm">Profile</span>
-      </button>
+        <button type="button" id="btn-guest-nav-profile" class="relative z-10 min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-200 active:scale-95">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span class="font-label text-[11px] font-medium leading-none">Profile</span>
+        </button>
+      </div>
     </nav>
   </div>
 
@@ -940,19 +938,18 @@
         if (guestHeaderSubtitle) {
           guestHeaderSubtitle.textContent = guestSubtitles[tabName] || 'Public club preview';
         }
+        const guestTabIndexMap = { home: 0, events: 1, gallery: 2, directory: 3 };
+        const guestPill = document.getElementById('guest-nav-sliding-pill');
+        if (guestPill && tabName in guestTabIndexMap) {
+          guestPill.style.transform = 'translateX(' + (guestTabIndexMap[tabName] * 100) + '%)';
+        }
         document.querySelectorAll('[data-guest-nav]').forEach(function (btn) {
           const isActive = btn.getAttribute('data-guest-nav') === tabName;
           btn.setAttribute('aria-current', isActive ? 'page' : 'false');
           btn.className = isActive
-            ? 'min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface dark:text-dark-on-surface'
-            : 'min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant';
-          const pill = btn.querySelector('.guest-nav-pill');
+            ? 'relative z-10 min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-full text-on-accent-mono dark:text-dark-on-primary transition-colors duration-200 active:scale-95'
+            : 'relative z-10 min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-200 active:scale-95';
           const icon = btn.querySelector('.material-symbols-outlined');
-          if (pill) {
-            pill.className = isActive
-              ? 'guest-nav-pill w-14 h-8 rounded-full bg-accent-lime text-on-accent-lime flex items-center justify-center'
-              : 'guest-nav-pill w-14 h-8 rounded-full flex items-center justify-center';
-          }
           if (icon) {
             icon.style.fontVariationSettings = isActive ? "'FILL' 1" : "'FILL' 0";
           }

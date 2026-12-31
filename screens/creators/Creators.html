@@ -22,9 +22,9 @@
       }
     })();
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Alatsi&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
@@ -52,7 +52,7 @@
   </style>
 </head>
 <body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
-  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col bg-light-surface dark:bg-dark-surface relative pb-24">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col bg-light-surface dark:bg-dark-surface relative pb-28">
 
     <!-- Top App Bar (Android Material 3) -->
     <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-md anim-fade-up">
@@ -70,10 +70,10 @@
           id="member-notif-btn"
           href="../notifications/Notifications.html"
           aria-label="Open notifications"
-          class="relative inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/40 text-light-on-surface dark:text-dark-on-surface shadow-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high"
+          class="relative inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/40 text-light-on-surface dark:text-dark-on-surface shadow-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-transform duration-200 active:scale-95"
         >
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
-          <span class="absolute top-3 right-3 w-2 h-2 rounded-full bg-light-error dark:bg-dark-error" aria-hidden="true"></span>
+          <span class="absolute top-3 right-3 w-2 h-2 rounded-full bg-light-error dark:bg-dark-error animate-pulse" aria-hidden="true"></span>
         </a>
 
         <!-- COMPONENT: avatar-image -->
@@ -84,7 +84,7 @@
           data-component-type="avatar"
           data-component-variant="image"
           aria-label="Maya Kapoor profile"
-          class="w-12 h-12 rounded-full overflow-hidden bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant/40 dark:border-dark-outline-variant/40 shrink-0"
+          class="w-12 h-12 rounded-full overflow-hidden bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant/40 dark:border-dark-outline-variant/40 shrink-0 transition-transform duration-200 active:scale-95"
         >
           <img src="../../images/avatar_maya.jpg" alt="Maya Kapoor" class="w-full h-full object-cover" />
         </a>
@@ -93,7 +93,7 @@
           id="guest-signin-btn"
           hidden
           href="../launch-login/LaunchLogin.html"
-          class="inline-flex items-center justify-center min-h-[48px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg font-label text-label-md shrink-0"
+          class="inline-flex items-center justify-center min-h-[48px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg font-label text-label-md shrink-0 transition-transform duration-200 active:scale-95"
           data-design-text-token="label-md"
         >
           Sign in
@@ -105,26 +105,32 @@
     <main class="px-page-margin flex flex-col gap-section">
 
       <!-- Mode Switcher: Creator Zone / Members / About Team -->
-      <section class="flex flex-col gap-gutter-md" aria-label="Directory search and mode">
-        <div class="grid grid-cols-3 gap-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container p-gutter-xs">
+      <section class="flex flex-col gap-gutter-md anim-fade-up anim-delay-1" aria-label="Directory search and mode">
+        <div class="relative grid grid-cols-3 rounded-full bg-light-surface-container dark:bg-dark-surface-container p-gutter-xs">
+          <span
+            id="dir-mode-pill"
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-y-1 left-1 w-[calc((100%-8px)/3)] rounded-full bg-light-primary dark:bg-dark-primary shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+            style="transform: translateX(0%);"
+          ></span>
           <button
             type="button"
             data-mode="creators"
-            class="dir-mode-btn min-h-[48px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors duration-state-change"
+            class="dir-mode-btn relative z-10 min-h-[48px] rounded-full text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors duration-200 active:scale-95"
           >
             <span data-design-text-token="label-md">Creators</span>
           </button>
           <button
             type="button"
             data-mode="members"
-            class="dir-mode-btn min-h-[48px] rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md transition-colors duration-state-change"
+            class="dir-mode-btn relative z-10 min-h-[48px] rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md transition-colors duration-200 active:scale-95"
           >
             <span data-design-text-token="label-md">Members</span>
           </button>
           <button
             type="button"
             data-mode="team"
-            class="dir-mode-btn min-h-[48px] rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md transition-colors duration-state-change"
+            class="dir-mode-btn relative z-10 min-h-[48px] rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md transition-colors duration-200 active:scale-95"
           >
             <span data-design-text-token="label-md">About Team</span>
           </button>
@@ -149,7 +155,7 @@
               </div>
               <div class="flex items-center justify-between gap-gutter-sm">
                 <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Kabir Sen &amp; Ananya Rao</span>
-                <span class="rounded-full bg-accent-lime text-on-accent-lime px-gutter-sm py-0.5 font-label text-label-sm shrink-0">Co-Founders</span>
+                <span class="rounded-full bg-accent-mono text-on-accent-mono px-gutter-sm py-0.5 font-label text-label-sm shrink-0 dark:bg-dark-primary dark:text-dark-on-primary">Co-Founders</span>
               </div>
             </div>
           </section>
@@ -204,6 +210,34 @@
               </a>
             </div>
           </section>
+
+          <!-- Club Documents -->
+          <section class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-sm" aria-label="Club documents">
+            <h3 class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Club Documents</h3>
+            <div class="flex flex-col gap-gutter-xs">
+              <button type="button" onclick="openClubDoc('Club Constitution & Bylaws', 'Governs PiXelance membership tiers, annual elections, studio equipment booking rules, and event funding transparency.')" class="w-full min-h-[48px] rounded-xl bg-light-surface-container dark:bg-dark-surface-container-high px-gutter-md flex items-center justify-between text-left transition-transform duration-200 active:scale-[0.98]">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">description</span>
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface truncate">Constitution &amp; Bylaws</span>
+                </div>
+                <span class="font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">PDF · 240 KB</span>
+              </button>
+              <button type="button" onclick="openClubDoc('Field Safety & Gear Guidelines', 'Mandatory buddy system for night photowalks, tripod clearance rules, and studio strobe safety protocols.')" class="w-full min-h-[48px] rounded-xl bg-light-surface-container dark:bg-dark-surface-container-high px-gutter-md flex items-center justify-between text-left transition-transform duration-200 active:scale-[0.98]">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">shield</span>
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface truncate">Field Safety Guidelines</span>
+                </div>
+                <span class="font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">PDF · 180 KB</span>
+              </button>
+              <button type="button" onclick="openClubDoc('Media Attribution Policy', 'All works featured in PiXHub Gallery and exhibitions retain full creator copyright and require @handle credit.')" class="w-full min-h-[48px] rounded-xl bg-light-surface-container dark:bg-dark-surface-container-high px-gutter-md flex items-center justify-between text-left transition-transform duration-200 active:scale-[0.98]">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">copyright</span>
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface truncate">Media Attribution Policy</span>
+                </div>
+                <span class="font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">PDF · 115 KB</span>
+              </button>
+            </div>
+          </section>
         </div>
 
         <!-- COMPONENT: searchbar-standard -->
@@ -250,7 +284,7 @@
               <div class="flex flex-col min-w-0 flex-1">
                 <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-snug" data-design-text-token="title-md">Aarav Mehta</h2>
                 <div class="flex flex-wrap items-center gap-gutter-xs mt-1">
-                  <span class="rounded-full bg-accent-lime text-on-accent-lime px-gutter-sm py-0.5 font-label text-label-sm whitespace-nowrap shrink-0" data-design-text-token="label-sm">Core Member</span>
+                  <span class="rounded-full bg-accent-mono text-on-accent-mono px-gutter-sm py-0.5 font-label text-label-sm whitespace-nowrap shrink-0 dark:bg-dark-primary dark:text-dark-on-primary" data-design-text-token="label-sm">Core Member</span>
                   <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">@aarav_lens</p>
                 </div>
               </div>
@@ -373,35 +407,64 @@
           </div>
         </article>
 
+        <!-- Empty Search State -->
+        <div id="directory-empty-state" hidden class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">person_search</span>
+          <p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">No matching profiles</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Try another name, handle, or switch tabs.</p>
+          <button type="button" id="btn-reset-dir-search" class="mt-gutter-xs min-h-[48px] px-gutter-lg rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-transform duration-200 active:scale-95">Clear search</button>
+        </div>
+
       </section>
 
     </main>
 
-    <!-- Creator Portfolio Detail Sheet -->
-    <div id="portfolio-modal" hidden class="fixed inset-0 z-50 bg-light-primary/85 dark:bg-dark-surface-container-lowest/90 flex items-end justify-center p-gutter-lg">
+    <!-- Creator Full Profile & Portfolio Sheet -->
+    <div id="portfolio-modal" hidden onclick="if (event.target === this) closePortfolioModal()" class="fixed inset-0 z-50 bg-light-primary/85 dark:bg-dark-surface-container-lowest/90 flex items-end justify-center p-gutter-lg">
       <div class="w-full max-w-sm rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container overflow-hidden shadow-xl flex flex-col anim-sheet-up max-h-[90vh] overflow-y-auto">
         <div class="p-gutter-lg flex items-center justify-between gap-gutter-md border-b border-light-outline-variant/20 dark:border-dark-outline-variant/20">
           <div class="flex items-center gap-gutter-md min-w-0">
             <img id="pf-avatar" src="" alt="" class="w-12 h-12 rounded-full object-cover shrink-0" />
             <div class="flex flex-col min-w-0">
-              <h3 id="pf-name" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-snug" data-design-text-token="title-md"></h3>
+              <div class="flex items-center gap-1 min-w-0">
+                <h3 id="pf-name" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-snug truncate" data-design-text-token="title-md"></h3>
+                <span id="pf-verified" class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary shrink-0" style="font-variation-settings: 'FILL' 1;" title="Verified Creator" aria-label="Verified Creator">verified</span>
+              </div>
               <div class="flex flex-wrap items-center gap-gutter-xs mt-0.5">
-                <span id="pf-role" class="rounded-full bg-accent-lime text-on-accent-lime px-gutter-sm py-0.5 font-label text-label-sm" data-design-text-token="label-sm"></span>
+                <span id="pf-role" class="rounded-full bg-accent-mono text-on-accent-mono px-gutter-sm py-0.5 font-label text-label-sm dark:bg-dark-primary dark:text-dark-on-primary" data-design-text-token="label-sm"></span>
                 <p id="pf-handle" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm"></p>
               </div>
+              <p id="pf-affiliation" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5 truncate"></p>
             </div>
           </div>
           <button
             type="button"
             onclick="closePortfolioModal()"
             aria-label="Close portfolio"
-            class="w-12 h-12 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0"
+            class="w-12 h-12 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0 transition-transform duration-200 active:scale-95"
           >
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
           </button>
         </div>
         <div class="p-gutter-lg flex flex-col gap-gutter-md">
           <p id="pf-bio" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md"></p>
+
+          <!-- Social Links Row -->
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="min-h-[40px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high px-gutter-md inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface transition-transform duration-200 active:scale-95">
+              <span>Instagram</span>
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">open_in_new</span>
+            </a>
+            <a href="https://behance.net" target="_blank" rel="noopener noreferrer" class="min-h-[40px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high px-gutter-md inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface transition-transform duration-200 active:scale-95">
+              <span>Portfolio</span>
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">open_in_new</span>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="min-h-[40px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high px-gutter-md inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface transition-transform duration-200 active:scale-95">
+              <span>LinkedIn</span>
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+
           <div class="rounded-lg overflow-hidden bg-light-surface-container-low dark:bg-dark-surface-container-high">
             <div class="aspect-[16/10] w-full overflow-hidden">
               <img id="pf-work-img" src="" alt="" class="w-full h-full object-cover" />
@@ -418,49 +481,66 @@
               <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Email Contact</span>
               <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Address hidden</span>
             </div>
-            <input type="text" minlength="3" maxlength="120" placeholder="Subject (3–120 chars)" class="w-full min-h-[48px] rounded-md border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low dark:bg-dark-surface-container-high px-gutter-md font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" />
-            <textarea rows="2" minlength="10" maxlength="2000" placeholder="Message (10–2,000 chars)..." class="w-full rounded-md border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low dark:bg-dark-surface-container-high px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface dark:text-dark-on-surface"></textarea>
-            <button type="button" onclick="this.textContent='Message Sent'" class="w-full min-h-[48px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">Send Message</button>
+            <input id="pf-msg-subject" type="text" minlength="3" maxlength="120" placeholder="Subject (3–120 chars)" class="w-full min-h-[48px] rounded-md border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low dark:bg-dark-surface-container-high px-gutter-md font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" />
+            <textarea id="pf-msg-body" rows="2" minlength="10" maxlength="2000" placeholder="Message (10–2,000 chars)..." class="w-full rounded-md border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low dark:bg-dark-surface-container-high px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface dark:text-dark-on-surface"></textarea>
+            <button id="pf-send-btn" type="button" onclick="sendCreatorMessage()" class="w-full min-h-[48px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-transform duration-200 active:scale-95">Send Message</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Android Material 3 Navigation Bar -->
+    <!-- Club Document Reader Sheet -->
+    <div id="club-doc-modal" hidden onclick="if (event.target === this) closeClubDoc()" class="fixed inset-0 z-50 bg-light-primary/85 dark:bg-dark-surface-container-lowest/90 flex items-end justify-center p-gutter-lg">
+      <div class="w-full max-w-sm rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container overflow-hidden shadow-xl flex flex-col anim-sheet-up">
+        <div class="p-gutter-lg flex items-center justify-between gap-gutter-md border-b border-light-outline-variant/20 dark:border-dark-outline-variant/20">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface dark:text-dark-on-surface shrink-0" aria-hidden="true">description</span>
+            <h3 id="club-doc-title" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate"></h3>
+          </div>
+          <button type="button" onclick="closeClubDoc()" aria-label="Close document" class="w-12 h-12 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0 transition-transform duration-200 active:scale-95">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="p-gutter-lg flex flex-col gap-gutter-md">
+          <p id="club-doc-body" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"></p>
+          <button type="button" onclick="closeClubDoc()" class="w-full min-h-[48px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-transform duration-200 active:scale-95">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Pill Navigation Bar -->
     <nav
       aria-label="Primary navigation"
-      class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-40 bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant/20 dark:border-dark-outline-variant/20 px-gutter-sm pt-gutter-sm pb-[max(8px,env(safe-area-inset-bottom))] flex items-center justify-around"
+      class="fixed bottom-4 inset-x-4 max-w-[408px] mx-auto z-40 rounded-full backdrop-blur-xl bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-high/90 border border-light-outline-variant/25 dark:border-dark-outline-variant/30 shadow-[0_8px_30px_rgba(0,0,0,0.12)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.45)] p-1.5"
     >
-      <a href="../home/Home.html" aria-label="Home" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
-        <span class="w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
-        </span>
-        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
-      </a>
-      <a href="../events/Events.html" aria-label="Events" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
-        <span class="w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
-        </span>
-        <span class="font-label text-label-sm" data-design-text-token="label-sm">Events</span>
-      </a>
-      <a href="../highlights/Highlights.html" aria-label="Gallery" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
-        <span class="w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">photo_library</span>
-        </span>
-        <span class="font-label text-label-sm" data-design-text-token="label-sm">Gallery</span>
-      </a>
-      <a href="../creators/Creators.html" aria-label="Directory" aria-current="page" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface dark:text-dark-on-surface">
-        <span class="w-14 h-8 rounded-full bg-accent-lime text-on-accent-lime flex items-center justify-center transition-all duration-300 ease-out">
-          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">group</span>
-        </span>
-        <span class="font-label text-label-sm" data-design-text-token="label-sm">Directory</span>
-      </a>
-      <a href="../profile/Profile.html" aria-label="Profile" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
-        <span class="w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
-        </span>
-        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
-      </a>
+      <div class="relative grid grid-cols-5 items-center">
+        <span
+          id="nav-sliding-pill"
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-y-0 left-0 w-1/5 rounded-full bg-accent-mono dark:bg-dark-primary shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+          style="transform: translateX(300%);"
+        ></span>
+        <a href="../home/Home.html" aria-label="Home" class="relative z-10 min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-200 active:scale-95">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span class="font-label text-[11px] font-medium leading-none">Home</span>
+        </a>
+        <a href="../events/Events.html" aria-label="Events" class="relative z-10 min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-200 active:scale-95">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+          <span class="font-label text-[11px] font-medium leading-none">Events</span>
+        </a>
+        <a href="../highlights/Highlights.html" aria-label="Gallery" class="relative z-10 min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-200 active:scale-95">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_library</span>
+          <span class="font-label text-[11px] font-medium leading-none">Gallery</span>
+        </a>
+        <a href="../creators/Creators.html" aria-label="Directory" aria-current="page" class="relative z-10 min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-full text-on-accent-mono dark:text-dark-on-primary transition-colors duration-200 active:scale-95">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">group</span>
+          <span class="font-label text-[11px] font-semibold leading-none">Directory</span>
+        </a>
+        <a href="../profile/Profile.html" aria-label="Profile" class="relative z-10 min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-200 active:scale-95">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span class="font-label text-[11px] font-medium leading-none">Profile</span>
+        </a>
+      </div>
     </nav>
 
   </div>
@@ -487,49 +567,129 @@
       document.getElementById('pf-name').textContent = name;
       document.getElementById('pf-handle').textContent = handle;
       document.getElementById('pf-role').textContent = role;
+      const verifiedEl = document.getElementById('pf-verified');
+      if (verifiedEl) {
+        verifiedEl.hidden = role === 'Member';
+      }
+      const affEl = document.getElementById('pf-affiliation');
+      if (affEl) {
+        affEl.textContent = role === 'Member' ? 'PiXelance Photography Club · Member' : 'PiXelance Core Chapter · ' + role;
+      }
       document.getElementById('pf-bio').textContent = bio;
       document.getElementById('pf-specialty').textContent = specialty;
       document.getElementById('pf-work-img').src = workImg;
       document.getElementById('pf-work-img').alt = workTitle;
       document.getElementById('pf-work-title').textContent = workTitle;
+      const subj = document.getElementById('pf-msg-subject');
+      const body = document.getElementById('pf-msg-body');
+      const sendBtn = document.getElementById('pf-send-btn');
+      if (subj) subj.value = '';
+      if (body) body.value = '';
+      if (sendBtn) {
+        sendBtn.textContent = 'Send Message';
+        sendBtn.disabled = false;
+      }
       document.getElementById('portfolio-modal').hidden = false;
+      document.body.style.overflow = 'hidden';
     }
 
     function closePortfolioModal() {
       document.getElementById('portfolio-modal').hidden = true;
+      document.body.style.overflow = '';
       window.scrollTo(0, savedScrollY);
     }
+
+    function openClubDoc(title, summary) {
+      savedScrollY = window.scrollY;
+      document.getElementById('club-doc-title').textContent = title;
+      document.getElementById('club-doc-body').textContent = summary;
+      document.getElementById('club-doc-modal').hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeClubDoc() {
+      document.getElementById('club-doc-modal').hidden = true;
+      document.body.style.overflow = '';
+      window.scrollTo(0, savedScrollY);
+    }
+
+    function sendCreatorMessage() {
+      const subj = document.getElementById('pf-msg-subject');
+      const body = document.getElementById('pf-msg-body');
+      const sendBtn = document.getElementById('pf-send-btn');
+      if (subj && subj.value.trim().length < 3) {
+        subj.focus();
+        return;
+      }
+      if (body && body.value.trim().length < 10) {
+        body.focus();
+        return;
+      }
+      if (sendBtn) {
+        sendBtn.textContent = 'Message Sent';
+        sendBtn.disabled = true;
+      }
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('portfolio-modal');
+        if (modal && !modal.hidden) closePortfolioModal();
+        const docModal = document.getElementById('club-doc-modal');
+        if (docModal && !docModal.hidden) closeClubDoc();
+      }
+    });
 
     (function () {
       const params = new URLSearchParams(window.location.search);
       const tabParam = params.get('tab');
       let activeMode = (tabParam === 'team' || tabParam === 'members' || tabParam === 'creators') ? tabParam : 'creators';
+      const modeOrder = { creators: 0, members: 1, team: 2 };
+      const modePill = document.getElementById('dir-mode-pill');
       const modeBtns = document.querySelectorAll('.dir-mode-btn');
+      const searchForm = document.getElementById('directory-search-form');
       const searchInput = document.getElementById('directory-search');
       const cards = document.querySelectorAll('.profile-card');
       const aboutCard = document.getElementById('about-club-card');
+      const emptyState = document.getElementById('directory-empty-state');
+      const resetSearchBtn = document.getElementById('btn-reset-dir-search');
 
       function updateModeButtons() {
+        const idx = modeOrder[activeMode] || 0;
+        if (modePill) {
+          modePill.style.transform = 'translateX(' + (idx * 100) + '%)';
+        }
         modeBtns.forEach(function (b) {
           const isMatch = b.getAttribute('data-mode') === activeMode;
+          b.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
           b.className = isMatch
-            ? 'dir-mode-btn min-h-[48px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors duration-state-change'
-            : 'dir-mode-btn min-h-[48px] rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md transition-colors duration-state-change';
+            ? 'dir-mode-btn relative z-10 min-h-[48px] rounded-full text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors duration-200 active:scale-95'
+            : 'dir-mode-btn relative z-10 min-h-[48px] rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md transition-colors duration-200 active:scale-95';
         });
       }
 
       function applyFilters() {
         const query = (searchInput.value || '').trim().toLowerCase();
+        const isTeam = activeMode === 'team';
         if (aboutCard) {
-          aboutCard.hidden = activeMode !== 'team';
+          aboutCard.hidden = !isTeam;
         }
+        if (searchForm) {
+          searchForm.hidden = isTeam;
+        }
+        let visibleCount = 0;
         cards.forEach(function (card) {
           const kinds = card.getAttribute('data-kind') || '';
           const text = card.getAttribute('data-search') || '';
           const matchesMode = kinds.indexOf(activeMode) !== -1;
           const matchesQuery = !query || text.indexOf(query) !== -1;
-          card.hidden = !(matchesMode && matchesQuery);
+          const show = matchesMode && matchesQuery;
+          card.hidden = !show;
+          if (show) visibleCount += 1;
         });
+        if (emptyState) {
+          emptyState.hidden = isTeam || visibleCount > 0;
+        }
       }
 
       modeBtns.forEach(function (btn) {
@@ -540,9 +700,43 @@
         });
       });
 
+      if (resetSearchBtn) {
+        resetSearchBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          applyFilters();
+          searchInput.focus();
+        });
+      }
+
       searchInput.addEventListener('input', applyFilters);
       updateModeButtons();
       applyFilters();
+    })();
+
+    (function initFloatingNav() {
+      const activeIdx = 3;
+      const pill = document.getElementById('nav-sliding-pill');
+      if (pill) {
+        const prev = sessionStorage.getItem('pixhub-nav-idx');
+        if (prev !== null && Number(prev) !== activeIdx) {
+          pill.style.transition = 'none';
+          pill.style.transform = 'translateX(' + (Number(prev) * 100) + '%)';
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              pill.style.transition = '';
+              pill.style.transform = 'translateX(' + (activeIdx * 100) + '%)';
+            });
+          });
+        } else {
+          pill.style.transform = 'translateX(' + (activeIdx * 100) + '%)';
+        }
+      }
+      document.querySelectorAll('nav[aria-label="Primary navigation"] a').forEach(function (link, idx) {
+        link.addEventListener('click', function () {
+          sessionStorage.setItem('pixhub-nav-idx', String(activeIdx));
+          if (pill) pill.style.transform = 'translateX(' + (idx * 100) + '%)';
+        });
+      });
     })();
   </script>
 </body>

@@ -22,9 +22,9 @@
       }
     })();
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Alatsi&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
@@ -83,7 +83,7 @@
         <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
           Sign in to view your event passes, RSVP confirmations, and account alerts.
         </p>
-        <a href="../launch-login/LaunchLogin.html" class="w-full min-h-[48px] inline-flex items-center justify-center rounded-full bg-accent-lime text-on-accent-lime font-label text-label-lg">
+        <a href="../launch-login/LaunchLogin.html" class="w-full min-h-[48px] inline-flex items-center justify-center rounded-full bg-accent-mono text-on-accent-mono font-label text-label-lg dark:bg-dark-primary dark:text-dark-on-primary">
           Sign in
         </a>
       </div>
@@ -92,6 +92,9 @@
       <div id="notif-tabs-bar" class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar pb-gutter-xs" role="tablist" aria-label="Notification categories">
         <button type="button" data-cat="all" aria-pressed="true" class="notif-tab min-h-[48px] shrink-0 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg font-label text-label-md transition-colors duration-state-change">
           <span data-design-text-token="label-md">All</span>
+        </button>
+        <button type="button" data-cat="unread" aria-pressed="false" class="notif-tab min-h-[48px] shrink-0 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-lg font-label text-label-md transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Unread</span>
         </button>
         <button type="button" data-cat="events" aria-pressed="false" class="notif-tab min-h-[48px] shrink-0 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-lg font-label text-label-md transition-colors duration-state-change">
           <span data-design-text-token="label-md">Events</span>
@@ -102,6 +105,9 @@
         <button type="button" data-cat="account" aria-pressed="false" class="notif-tab min-h-[48px] shrink-0 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-lg font-label text-label-md transition-colors duration-state-change">
           <span data-design-text-token="label-md">Account</span>
         </button>
+        <button type="button" data-cat="admin" aria-pressed="false" class="notif-tab min-h-[48px] shrink-0 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-lg font-label text-label-md transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Exec</span>
+        </button>
       </div>
 
       <!-- Notification Items -->
@@ -109,7 +115,7 @@
 
         <!-- 1: Event Announcement -->
         <article data-cat="events" class="notif-card cursor-pointer anim-fade-up rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex items-start gap-gutter-md transition-transform duration-200 ease-out active:scale-[0.98]">
-          <span class="w-10 h-10 rounded-full bg-accent-lime text-on-accent-lime flex items-center justify-center shrink-0">
+          <span class="w-10 h-10 rounded-full bg-accent-mono text-on-accent-mono flex items-center justify-center shrink-0 dark:bg-dark-primary dark:text-dark-on-primary">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
           </span>
           <div class="flex flex-col gap-gutter-xs min-w-0 flex-1">
@@ -117,7 +123,7 @@
               <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Event Announcement</span>
               <div class="flex items-center gap-gutter-xs shrink-0">
                 <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">1h ago</span>
-                <span class="unread-dot w-2 h-2 rounded-full bg-light-primary dark:bg-accent-lime shrink-0" aria-label="Unread"></span>
+                <span class="unread-dot w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary animate-pulse shrink-0" aria-label="Unread"></span>
               </div>
             </div>
             <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-md">Studio Portrait Lab Venue Update</h2>
@@ -137,7 +143,7 @@
               <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Registration Confirmed</span>
               <div class="flex items-center gap-gutter-xs shrink-0">
                 <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">3h ago</span>
-                <span class="unread-dot w-2 h-2 rounded-full bg-light-primary dark:bg-accent-lime shrink-0" aria-label="Unread"></span>
+                <span class="unread-dot w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary animate-pulse shrink-0" aria-label="Unread"></span>
               </div>
             </div>
             <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Golden Hour Photowalk RSVP</h2>
@@ -145,7 +151,7 @@
               Your spot is confirmed for Dec 29 at Waterfront Pier. Check in with your member QR.
             </p>
             <div class="pt-gutter-xs">
-              <a href="../event-detail/EventDetail.html?view=pass" class="min-h-[48px] inline-flex items-center gap-gutter-xs rounded-full bg-accent-lime text-on-accent-lime px-gutter-md font-label text-label-sm" data-design-text-token="label-sm">
+              <a href="../event-detail/EventDetail.html?view=pass" class="min-h-[48px] inline-flex items-center gap-gutter-xs rounded-full bg-accent-mono text-on-accent-mono px-gutter-md font-label text-label-sm dark:bg-dark-primary dark:text-dark-on-primary transition-transform duration-200 active:scale-95" data-design-text-token="label-sm">
                 <span class="material-symbols-outlined text-body-md" aria-hidden="true">qr_code_2</span>
                 <span>View Pass</span>
               </a>
@@ -170,7 +176,33 @@
           </div>
         </article>
 
-        <!-- 4: Account Notification -->
+        <!-- 4: Exec / Admin Alert -->
+        <article data-cat="admin" class="notif-card cursor-pointer anim-fade-up anim-delay-2 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex items-start gap-gutter-md transition-transform duration-200 ease-out active:scale-[0.98]">
+          <span class="w-10 h-10 rounded-full bg-accent-mono text-on-accent-mono flex items-center justify-center shrink-0 dark:bg-dark-primary dark:text-dark-on-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs flex-1">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Exec Approval</span>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">2d ago</span>
+                <span class="unread-dot w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary animate-pulse shrink-0" aria-label="Unread"></span>
+              </div>
+            </div>
+            <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">3 Pending Verification Requests</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Review new creator portfolio submissions and event RSVP approvals in Admin Console.
+            </p>
+            <div class="pt-gutter-xs">
+              <a href="../admin/Admin.html" class="min-h-[48px] inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container-high px-gutter-md font-label text-label-sm text-light-on-surface dark:text-dark-on-surface transition-transform duration-200 active:scale-95" data-design-text-token="label-sm">
+                <span>Open Console</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5: Account Notification -->
         <article data-cat="account" class="notif-card cursor-pointer anim-fade-up anim-delay-3 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex items-start gap-gutter-md transition-transform duration-200 ease-out active:scale-[0.98]">
           <span class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
@@ -186,6 +218,13 @@
             </p>
           </div>
         </article>
+
+        <!-- Empty State -->
+        <div id="notif-empty-state" hidden class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">notifications_off</span>
+          <p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">All caught up</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">No unread notifications in this category.</p>
+        </div>
 
       </section>
 
@@ -205,20 +244,30 @@
 
       const tabs = document.querySelectorAll('.notif-tab');
       const cards = document.querySelectorAll('.notif-card');
+      const emptyState = document.getElementById('notif-empty-state');
+      let activeCat = 'all';
+
+      function applyFilter() {
+        let visibleCount = 0;
+        cards.forEach(function (card) {
+          const isUnread = card.querySelector('.unread-dot') && !card.querySelector('.unread-dot').hidden;
+          const matches = activeCat === 'all' || (activeCat === 'unread' ? isUnread : card.getAttribute('data-cat') === activeCat);
+          card.hidden = !matches;
+          if (matches) visibleCount += 1;
+        });
+        if (emptyState) emptyState.hidden = visibleCount > 0;
+      }
 
       tabs.forEach(function (tab) {
         tab.addEventListener('click', function () {
-          const cat = tab.getAttribute('data-cat');
+          activeCat = tab.getAttribute('data-cat');
           tabs.forEach(function (t) {
             t.setAttribute('aria-pressed', 'false');
             t.className = 'notif-tab min-h-[48px] shrink-0 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-lg font-label text-label-md transition-colors duration-state-change';
           });
           tab.setAttribute('aria-pressed', 'true');
           tab.className = 'notif-tab min-h-[48px] shrink-0 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg font-label text-label-md transition-colors duration-state-change';
-
-          cards.forEach(function (card) {
-            card.hidden = !(cat === 'all' || card.getAttribute('data-cat') === cat);
-          });
+          applyFilter();
         });
       });
 
@@ -226,13 +275,18 @@
         card.addEventListener('click', function () {
           const dot = card.querySelector('.unread-dot');
           if (dot) dot.hidden = true;
+          if (activeCat === 'unread') applyFilter();
         });
       });
 
-      document.getElementById('btn-mark-read').addEventListener('click', function () {
+      const markReadBtn = document.getElementById('btn-mark-read');
+      markReadBtn.addEventListener('click', function () {
         document.querySelectorAll('.unread-dot').forEach(function (dot) {
           dot.hidden = true;
         });
+        const label = markReadBtn.querySelector('span');
+        if (label) label.textContent = 'All read';
+        if (activeCat === 'unread') applyFilter();
       });
     })();
   </script>

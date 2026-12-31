@@ -54,9 +54,10 @@ class _EventsScreenState extends State<EventsScreen> {
                 spacing: 8,
                 runSpacing: 8,
                 children: _modes.map((m) => ChoiceChip(
-                  label: Text(m),
+                  label: Text(m, style: TextStyle(color: dMode == m ? PiXColors.onAccentOf(context) : cs.onSurface)),
                   selected: dMode == m,
-                  selectedColor: PiXColors.accentLime,
+                  selectedColor: PiXColors.accentOf(context),
+                  checkmarkColor: PiXColors.onAccentOf(context),
                   onSelected: (_) => setSheet(() => dMode = m),
                 )).toList(),
               ),
@@ -67,9 +68,10 @@ class _EventsScreenState extends State<EventsScreen> {
                 spacing: 8,
                 runSpacing: 8,
                 children: _cats.map((c) => ChoiceChip(
-                  label: Text(c),
+                  label: Text(c, style: TextStyle(color: dCat == c ? PiXColors.onAccentOf(context) : cs.onSurface)),
                   selected: dCat == c,
-                  selectedColor: PiXColors.accentLime,
+                  selectedColor: PiXColors.accentOf(context),
+                  checkmarkColor: PiXColors.onAccentOf(context),
                   onSelected: (_) => setSheet(() => dCat = c),
                 )).toList(),
               ),
@@ -162,7 +164,7 @@ class _EventsScreenState extends State<EventsScreen> {
       child: RefreshIndicator(
         onRefresh: s.refreshPublicData,
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(PiXSpacing.pageMargin, 20, PiXSpacing.pageMargin, 28),
+          padding: const EdgeInsets.fromLTRB(PiXSpacing.pageMargin, 20, PiXSpacing.pageMargin, PiXSpacing.bottomNavClearance),
           children: [
             Row(
               children: [
@@ -350,10 +352,10 @@ class _EventCard extends StatelessWidget {
                         ),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                          decoration: BoxDecoration(color: confirmed ? PiXColors.accentLime : cs.surfaceContainerLowest, borderRadius: BorderRadius.circular(999)),
+                          decoration: BoxDecoration(color: confirmed ? PiXColors.accentOf(context) : cs.surfaceContainerLowest, borderRadius: BorderRadius.circular(999)),
                           child: Text(
                             confirmed ? 'Registered' : (ev.isLuma ? 'Luma' : ev.category),
-                            style: PiXType.labelSm(confirmed ? PiXColors.onAccentLime : cs.onSurface),
+                            style: PiXType.labelSm(confirmed ? PiXColors.onAccentOf(context) : cs.onSurface),
                           ),
                         ),
                       ],

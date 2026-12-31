@@ -26,9 +26,12 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
   final _instCtrl = TextEditingController(text: 'Sharda University');
   final _gearCtrl = TextEditingController();
   final _otpCtrl = TextEditingController();
+  final _commentsCtrl = TextEditingController();
   bool _showPass = false;
   bool _busy = false;
   String? _statusMsg;
+  String _expLevel = 'Intermediate';
+  bool _agreedSafety = true;
   int _cRating = 5, _eRating = 5, _oRating = 5;
   bool _anon = true;
 
@@ -43,6 +46,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     _instCtrl.dispose();
     _gearCtrl.dispose();
     _otpCtrl.dispose();
+    _commentsCtrl.dispose();
     super.dispose();
   }
 
@@ -71,8 +75,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
               children: [
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                  decoration: BoxDecoration(color: PiXColors.accentLime, borderRadius: BorderRadius.circular(999)),
-                  child: Text('RSVP Confirmed', style: PiXType.labelMd(PiXColors.onAccentLime)),
+                  decoration: BoxDecoration(color: PiXColors.accentOf(context), borderRadius: BorderRadius.circular(999)),
+                  child: Text('RSVP Confirmed', style: PiXType.labelMd(PiXColors.onAccentOf(context))),
                 ),
                 const SizedBox(height: 12),
                 Text(ev.title, textAlign: TextAlign.center, style: PiXType.headlineMd(cs.onSurface)),
@@ -146,7 +150,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('${ev.goingCount} / ${ev.capacity} GOING', style: PiXType.monoSm(PiXColors.accentLime)),
+                        Text('${ev.goingCount} / ${ev.capacity} GOING', style: PiXType.monoSm(Colors.white.withValues(alpha: 0.9))),
                         Text(ev.title, style: PiXType.headlineLgMobile(Colors.white)),
                       ],
                     ),
@@ -196,6 +200,35 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                       ],
                     ),
                   )
+                else if (pass == null && ev.status == 'past')
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(color: cs.surfaceContainerLow, borderRadius: BorderRadius.circular(24)),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text('Registration Closed', style: PiXType.titleLg(cs.onSurface)),
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                              decoration: BoxDecoration(color: cs.surfaceContainerHigh, borderRadius: BorderRadius.circular(999)),
+                              child: Text('CLOSED', style: PiXType.monoSm(cs.onSurfaceVariant).copyWith(fontSize: 10)),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 6),
+                        Text('This session is no longer accepting new RSVPs. Explore upcoming photowalks and studio labs on the Events tab.', style: PiXType.bodyMd(cs.onSurfaceVariant)),
+                        const SizedBox(height: 12),
+                        OutlinedButton(
+                          style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48), shape: const StadiumBorder()),
+                          onPressed: () => Navigator.pop(context),
+                          child: const Text('Back to Events'),
+                        ),
+                      ],
+                    ),
+                  )
                 else if (pass == null)
                   Container(
                     padding: const EdgeInsets.all(16),
@@ -203,31 +236,117 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Text('Reserve Your Spot', style: PiXType.titleLg(cs.onSurface)),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text('Reserve Your Spot', style: PiXType.titleLg(cs.onSurface)),
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                              decoration: BoxDecoration(color: PiXColors.accentOf(context), borderRadius: BorderRadius.circular(999)),
+                              child: Text(ev.autoConfirm ? 'AUTO-CONFIRM' : 'APPROVAL', style: PiXType.monoSm(PiXColors.onAccentOf(context)).copyWith(fontSize: 10)),
+                            ),
+                          ],
+                        ),
                         const SizedBox(height: 12),
                         TextField(controller: _instCtrl, decoration: const InputDecoration(labelText: 'Institution', border: OutlineInputBorder())),
                         const SizedBox(height: 10),
-                        TextField(controller: _gearCtrl, decoration: const InputDecoration(labelText: 'Primary Camera / Gear', border: OutlineInputBorder())),
+                        TextField(controller: _gearCtrl, decoration: const InputDecoration(labelText: 'Primary Camera / Gear (Required)', border: OutlineInputBorder())),
+                        const SizedBox(height: 10),
+                        DropdownButtonFormField<String>(
+                          initialValue: _expLevel,
+                          decoration: const InputDecoration(labelText: 'Shooting Experience Level', border: OutlineInputBorder()),
+                          items: const ['Beginner', 'Intermediate', 'Advanced']
+                              .map((lvl) => DropdownMenuItem(value: lvl, child: Text(lvl)))
+                              .toList(),
+                          onChanged: (v) => setState(() => _expLevel = v ?? 'Intermediate'),
+                        ),
+                        CheckboxListTile(
+                          contentPadding: EdgeInsets.zero,
+                          value: _agreedSafety,
+                          onChanged: (v) => setState(() => _agreedSafety = v ?? false),
+                          title: Text('I agree to the PiXelance field safety & attribution guidelines', style: PiXType.bodySm(cs.onSurface)),
+                        ),
                         if (_statusMsg != null) ...[
                           const SizedBox(height: 8),
                           Text(_statusMsg!, style: PiXType.bodySm(cs.error)),
                         ],
-                        const SizedBox(height: 14),
+                        const SizedBox(height: 10),
                         FilledButton(
                           style: FilledButton.styleFrom(backgroundColor: cs.primary, foregroundColor: cs.onPrimary, minimumSize: const Size.fromHeight(48), shape: const StadiumBorder()),
-                          onPressed: _busy ? null : () async {
+                          onPressed: _busy || !_agreedSafety ? null : () async {
                             setState(() => _busy = true);
-                            final res = await s.api.registerEvent(ev.id, university: _instCtrl.text.trim(), cameraGear: _gearCtrl.text.trim());
+                            final res = await s.api.registerEvent(
+                              ev.id,
+                              university: _instCtrl.text.trim(),
+                              cameraGear: '${_gearCtrl.text.trim()} ($_expLevel)',
+                            );
                             if (!mounted) return;
                             setState(() => _busy = false);
                             if (res.ok) {
                               await s.refreshBootstrap();
-                              setState(() => _showPass = true);
+                              if (s.passForEvent(ev.id)?.state == 'confirmed') {
+                                setState(() => _showPass = true);
+                              }
                             } else {
                               setState(() => _statusMsg = res.error);
                             }
                           },
                           child: Text(_busy ? 'Registering...' : 'Confirm RSVP'),
+                        ),
+                      ],
+                    ),
+                  )
+                else if (pass.state == 'pending')
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(color: cs.surfaceContainerLow, borderRadius: BorderRadius.circular(24)),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Row(
+                          children: [
+                            const Icon(Icons.hourglass_top, color: PiXColors.warning),
+                            const SizedBox(width: 8),
+                            Expanded(child: Text('Pending Approval', style: PiXType.titleLg(cs.onSurface))),
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                              decoration: BoxDecoration(color: const Color(0xFFFEF3C7), borderRadius: BorderRadius.circular(999)),
+                              child: Text('IN REVIEW', style: PiXType.monoSm(PiXColors.warning).copyWith(fontSize: 10)),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        Text('Your registration is awaiting organizer approval. Your QR entry pass will unlock here once approved.', style: PiXType.bodyMd(cs.onSurfaceVariant)),
+                        const SizedBox(height: 12),
+                        OutlinedButton(
+                          style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48), shape: const StadiumBorder()),
+                          onPressed: () async {
+                            await s.api.cancelRsvp(pass.registrationId);
+                            await s.refreshBootstrap();
+                          },
+                          child: const Text('Withdraw Request'),
+                        ),
+                      ],
+                    ),
+                  )
+                else if (pass.state == 'waitlisted')
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(color: cs.surfaceContainerLow, borderRadius: BorderRadius.circular(24)),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text('Waitlist Status · #${pass.waitlistPosition ?? 1}', style: PiXType.titleLg(cs.onSurface)),
+                        const SizedBox(height: 6),
+                        Text('No QR pass is issued while waitlisted. You will be notified automatically if a seat opens up.', style: PiXType.bodyMd(cs.onSurfaceVariant)),
+                        const SizedBox(height: 12),
+                        OutlinedButton(
+                          style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48), shape: const StadiumBorder()),
+                          onPressed: () async {
+                            await s.api.cancelRsvp(pass.registrationId);
+                            await s.refreshBootstrap();
+                          },
+                          child: const Text('Leave Waitlist'),
                         ),
                       ],
                     ),
@@ -283,11 +402,18 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                         _ratingBar('Event Content', _cRating, (v) => setState(() => _cRating = v)),
                         _ratingBar('Experience', _eRating, (v) => setState(() => _eRating = v)),
                         _ratingBar('Organization', _oRating, (v) => setState(() => _oRating = v)),
+                        const SizedBox(height: 8),
+                        TextField(
+                          controller: _commentsCtrl,
+                          maxLines: 3,
+                          maxLength: 2000,
+                          decoration: const InputDecoration(labelText: 'Comments (Optional)', border: OutlineInputBorder()),
+                        ),
                         SwitchListTile(value: _anon, onChanged: (v) => setState(() => _anon = v), title: const Text('Submit anonymously')),
                         FilledButton(
-                          style: FilledButton.styleFrom(backgroundColor: PiXColors.accentLime, foregroundColor: PiXColors.onAccentLime, minimumSize: const Size.fromHeight(48), shape: const StadiumBorder()),
+                          style: FilledButton.styleFrom(backgroundColor: PiXColors.accentOf(context), foregroundColor: PiXColors.onAccentOf(context), minimumSize: const Size.fromHeight(48), shape: const StadiumBorder()),
                           onPressed: () async {
-                            await s.api.submitFeedback(ev.id, _cRating, _eRating, _oRating, _anon);
+                            await s.api.submitFeedback(ev.id, _cRating, _eRating, _oRating, _anon, comments: _commentsCtrl.text);
                             await s.refreshBootstrap();
                           },
                           child: const Text('Submit Feedback'),

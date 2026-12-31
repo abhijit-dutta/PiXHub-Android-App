@@ -22,9 +22,9 @@
       }
     })();
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Alatsi&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
@@ -88,7 +88,7 @@
       <!-- Title & Meta -->
       <section class="flex flex-col gap-gutter-sm anim-fade-up anim-delay-1" aria-label="Event overview">
         <div class="flex items-center justify-between gap-gutter-sm">
-          <span id="event-status-badge" class="rounded-full bg-accent-lime text-on-accent-lime px-gutter-md py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">
+          <span id="event-status-badge" class="rounded-full bg-accent-mono text-on-accent-mono px-gutter-md py-gutter-xs font-label text-label-sm dark:bg-dark-primary dark:text-dark-on-primary" data-design-text-token="label-sm">
             RSVP Confirmed
           </span>
           <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">
@@ -127,7 +127,7 @@
               You’re browsing as a guest. Sign in with your PiXelance account to reserve a spot and get an event pass.
             </p>
           </div>
-          <a href="../launch-login/LaunchLogin.html" class="w-full min-h-[48px] inline-flex items-center justify-center rounded-full bg-accent-lime text-on-accent-lime px-gutter-lg font-label text-label-lg transition-all duration-state-change active:scale-95">
+          <a href="../launch-login/LaunchLogin.html" class="w-full min-h-[48px] inline-flex items-center justify-center rounded-full bg-accent-mono text-on-accent-mono px-gutter-lg font-label text-label-lg transition-all duration-state-change active:scale-95 dark:bg-dark-primary dark:text-dark-on-primary">
             Sign in to Register
           </a>
         </div>
@@ -152,7 +152,19 @@
             <label for="rsvp-gear" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Primary Camera / Gear (Required)</label>
             <input id="rsvp-gear" type="text" placeholder="e.g. Sony A7 III + 35mm f/1.8" class="min-h-[48px] rounded-xl border border-light-outline-variant/40 dark:border-dark-outline-variant/40 bg-light-surface-container-lowest dark:bg-dark-surface-container-high px-gutter-md font-body text-body-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus:border-light-primary dark:focus:border-dark-primary transition-colors">
           </div>
-          <button type="button" id="btn-submit-rsvp" class="w-full min-h-[48px] rounded-full bg-accent-lime text-on-accent-lime font-label text-label-lg transition-all duration-state-change active:scale-95">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="rsvp-experience" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Shooting Experience Level</label>
+            <select id="rsvp-experience" class="min-h-[48px] rounded-xl border border-light-outline-variant/40 dark:border-dark-outline-variant/40 bg-light-surface-container-lowest dark:bg-dark-surface-container-high px-gutter-md font-body text-body-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <option value="beginner">Beginner · Learning manual exposure</option>
+              <option value="intermediate" selected>Intermediate · Comfortable with prime/zoom</option>
+              <option value="advanced">Advanced · Studio / editorial workflow</option>
+            </select>
+          </div>
+          <label class="min-h-[48px] flex items-center gap-gutter-sm font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-pointer">
+            <input id="rsvp-waiver" type="checkbox" checked class="w-5 h-5 rounded border-light-outline-variant text-light-primary focus:ring-0">
+            <span>I agree to the PiXelance field safety &amp; attribution guidelines</span>
+          </label>
+          <button type="button" id="btn-submit-rsvp" class="w-full min-h-[48px] rounded-full bg-accent-mono text-on-accent-mono font-label text-label-lg transition-all duration-state-change active:scale-95 dark:bg-dark-primary dark:text-dark-on-primary">
             Confirm RSVP
           </button>
         </div>
@@ -168,11 +180,49 @@
           </p>
         </div>
 
+        <!-- State: Pending Approval (No QR shown) -->
+        <div id="state-approval-pending" hidden class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="w-10 h-10 rounded-full bg-warning/15 text-warning flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">hourglass_top</span>
+              </span>
+              <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-lg">Pending Approval</h2>
+            </div>
+            <span class="rounded-full bg-warning/15 text-warning px-gutter-sm py-gutter-xs font-mono text-mono-sm shrink-0">IN REVIEW</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+            Your registration is awaiting organizer approval. Your QR entry pass will unlock here once approved.
+          </p>
+          <button type="button" id="btn-withdraw-pending" class="w-full min-h-[44px] inline-flex items-center justify-center rounded-full text-light-error dark:text-dark-error hover:bg-light-error/10 dark:hover:bg-dark-error/10 px-gutter-lg font-label text-label-md transition-all duration-state-change active:scale-95">
+            Withdraw Request
+          </button>
+        </div>
+
+        <!-- State: Cancelled / Rejected / Full / Closed -->
+        <div id="state-unavailable" hidden class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="w-10 h-10 rounded-full bg-light-error/15 text-light-error dark:text-dark-error flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_busy</span>
+              </span>
+              <h2 id="unavailable-title" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-lg">Registration Closed</h2>
+            </div>
+            <span id="unavailable-reason-badge" class="rounded-full bg-light-error/15 text-light-error dark:text-dark-error px-gutter-sm py-gutter-xs font-mono text-mono-sm shrink-0">CLOSED</span>
+          </div>
+          <p id="unavailable-body" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+            This session is no longer accepting new RSVPs. Explore upcoming photowalks and studio labs on the Events tab.
+          </p>
+          <a href="../events/Events.html" class="w-full min-h-[48px] inline-flex items-center justify-center rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface px-gutter-lg font-label text-label-md transition-all duration-state-change active:scale-95">
+            Back to Events
+          </a>
+        </div>
+
         <!-- State: Confirmed (Show Pass + Allowed Cancellation) -->
         <div id="state-confirmed" class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md">
           <div class="flex items-center justify-between gap-gutter-md">
             <div class="flex items-center gap-gutter-sm min-w-0">
-              <span class="w-12 h-12 rounded-full bg-accent-lime text-on-accent-lime flex items-center justify-center shrink-0">
+              <span class="w-12 h-12 rounded-full bg-accent-mono text-on-accent-mono flex items-center justify-center shrink-0 dark:bg-dark-primary dark:text-dark-on-primary">
                 <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_2</span>
               </span>
               <div class="flex flex-col min-w-0">
@@ -184,7 +234,7 @@
           </div>
 
           <div class="flex flex-col gap-gutter-sm">
-            <button type="button" id="btn-show-pass" class="w-full min-h-[48px] inline-flex items-center justify-center gap-gutter-xs rounded-full bg-accent-lime text-on-accent-lime px-gutter-lg font-label text-label-lg transition-all duration-state-change active:scale-95">
+            <button type="button" id="btn-show-pass" class="w-full min-h-[48px] inline-flex items-center justify-center gap-gutter-xs rounded-full bg-accent-mono text-on-accent-mono px-gutter-lg font-label text-label-lg transition-all duration-state-change active:scale-95 dark:bg-dark-primary dark:text-dark-on-primary">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
               <span>Show Pass</span>
             </button>
@@ -202,7 +252,7 @@
               <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Verify Event Completion</h2>
               <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Checked in at 4:18 PM · Enter 6-digit event OTP</p>
             </div>
-            <span class="rounded-full bg-accent-lime text-on-accent-lime px-gutter-sm py-gutter-xs font-mono text-mono-sm shrink-0">CHECKED IN</span>
+            <span class="rounded-full bg-accent-mono text-on-accent-mono px-gutter-sm py-gutter-xs font-mono text-mono-sm shrink-0 dark:bg-dark-primary dark:text-dark-on-primary">CHECKED IN</span>
           </div>
 
           <div class="grid grid-cols-6 gap-gutter-xs" aria-label="6-digit rotating event OTP">
@@ -226,7 +276,7 @@
               <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Event Completed</h2>
               <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Rate your experience (1–5)</p>
             </div>
-            <span class="rounded-full bg-accent-lime text-on-accent-lime px-gutter-sm py-gutter-xs font-mono text-mono-sm shrink-0">VERIFIED</span>
+            <span class="rounded-full bg-accent-mono text-on-accent-mono px-gutter-sm py-gutter-xs font-mono text-mono-sm shrink-0 dark:bg-dark-primary dark:text-dark-on-primary">VERIFIED</span>
           </div>
 
           <div class="flex flex-col gap-gutter-md">
@@ -237,7 +287,7 @@
                 <button type="button" class="rate-btn min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm transition-all duration-state-change active:scale-95">2</button>
                 <button type="button" class="rate-btn min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm transition-all duration-state-change active:scale-95">3</button>
                 <button type="button" class="rate-btn min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm transition-all duration-state-change active:scale-95">4</button>
-                <button type="button" class="rate-btn min-h-[48px] rounded-full bg-accent-lime text-on-accent-lime font-mono text-mono-sm transition-all duration-state-change active:scale-95">5</button>
+                <button type="button" class="rate-btn min-h-[48px] rounded-full bg-accent-mono text-on-accent-mono font-mono text-mono-sm transition-all duration-state-change active:scale-95 dark:bg-dark-primary dark:text-dark-on-primary">5</button>
               </div>
             </div>
             <div class="flex flex-col gap-gutter-xs">
@@ -247,7 +297,7 @@
                 <button type="button" class="rate-btn min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm transition-all duration-state-change active:scale-95">2</button>
                 <button type="button" class="rate-btn min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm transition-all duration-state-change active:scale-95">3</button>
                 <button type="button" class="rate-btn min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm transition-all duration-state-change active:scale-95">4</button>
-                <button type="button" class="rate-btn min-h-[48px] rounded-full bg-accent-lime text-on-accent-lime font-mono text-mono-sm transition-all duration-state-change active:scale-95">5</button>
+                <button type="button" class="rate-btn min-h-[48px] rounded-full bg-accent-mono text-on-accent-mono font-mono text-mono-sm transition-all duration-state-change active:scale-95 dark:bg-dark-primary dark:text-dark-on-primary">5</button>
               </div>
             </div>
             <div class="flex flex-col gap-gutter-xs">
@@ -256,13 +306,18 @@
                 <button type="button" class="rate-btn min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm transition-all duration-state-change active:scale-95">1</button>
                 <button type="button" class="rate-btn min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm transition-all duration-state-change active:scale-95">2</button>
                 <button type="button" class="rate-btn min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm transition-all duration-state-change active:scale-95">3</button>
-                <button type="button" class="rate-btn min-h-[48px] rounded-full bg-accent-lime text-on-accent-lime font-mono text-mono-sm transition-all duration-state-change active:scale-95">4</button>
+                <button type="button" class="rate-btn min-h-[48px] rounded-full bg-accent-mono text-on-accent-mono font-mono text-mono-sm transition-all duration-state-change active:scale-95 dark:bg-dark-primary dark:text-dark-on-primary">4</button>
                 <button type="button" class="rate-btn min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm transition-all duration-state-change active:scale-95">5</button>
               </div>
             </div>
           </div>
 
-          <textarea rows="2" placeholder="Share optional feedback..." class="w-full rounded-xl border border-light-outline-variant/40 dark:border-dark-outline-variant/40 bg-light-surface-container-lowest dark:bg-dark-surface-container-high px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface dark:text-dark-on-surface"></textarea>
+          <div class="flex flex-col gap-gutter-xs">
+            <textarea id="feedback-comments" rows="3" maxlength="2000" placeholder="Share optional feedback..." class="w-full rounded-xl border border-light-outline-variant/40 dark:border-dark-outline-variant/40 bg-light-surface-container-lowest dark:bg-dark-surface-container-high px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface dark:text-dark-on-surface"></textarea>
+            <div class="flex justify-end">
+              <span id="feedback-char-count" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">0 / 2000</span>
+            </div>
+          </div>
 
           <label class="min-h-[48px] flex items-center gap-gutter-sm font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-pointer">
             <input type="checkbox" class="w-5 h-5 rounded border-light-outline-variant text-light-primary focus:ring-0">
@@ -281,7 +336,7 @@
         <div class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container divide-y divide-light-outline-variant/20 dark:divide-dark-outline-variant/20 overflow-hidden">
           <div class="p-gutter-lg flex items-start gap-gutter-md">
             <div class="flex items-center gap-gutter-sm shrink-0 pt-1">
-              <span class="w-2.5 h-2.5 rounded-full bg-accent-lime ring-4 ring-accent-lime/20" aria-hidden="true"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-accent-mono ring-4 ring-accent-mono/20 dark:bg-dark-primary animate-pulse" aria-hidden="true"></span>
               <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">4:30 PM</span>
             </div>
             <div class="flex flex-col">
@@ -335,7 +390,7 @@
         <div class="px-page-margin pb-gutter-xl flex-1 flex flex-col justify-center gap-gutter-lg">
           <div class="rounded-3xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-xl flex flex-col items-center gap-gutter-lg text-center">
             <div class="flex flex-col gap-gutter-xs">
-              <span class="rounded-full bg-accent-lime text-on-accent-lime px-gutter-md py-0.5 font-label text-label-sm self-center">RSVP Confirmed</span>
+              <span class="rounded-full bg-accent-mono text-on-accent-mono px-gutter-md py-0.5 font-label text-label-sm self-center dark:bg-dark-primary dark:text-dark-on-primary">RSVP Confirmed</span>
               <h3 class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface">Golden Hour Photowalk</h3>
               <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Attendee: Maya Kapoor · Reg #9482</p>
             </div>
@@ -355,7 +410,7 @@
               </svg>
             </div>
 
-            <button type="button" id="btn-copy-pass" class="min-h-[48px] inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface px-gutter-xl font-mono text-title-md hover:bg-accent-lime hover:text-on-accent-lime transition-all duration-state-change active:scale-95">
+            <button type="button" id="btn-copy-pass" class="min-h-[48px] inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface px-gutter-xl font-mono text-title-md hover:bg-accent-mono hover:text-on-accent-mono dark:hover:bg-dark-primary dark:hover:text-dark-on-primary transition-all duration-state-change active:scale-95">
               <span id="pass-code-text">PIX-2026-084</span>
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
             </button>
@@ -383,7 +438,7 @@
     </div>
 
     <!-- Sticky Bottom Action Bar -->
-    <footer class="fixed bottom-4 left-page-margin right-page-margin max-w-[350px] mx-auto z-40">
+    <footer class="fixed bottom-4 left-page-margin right-page-margin max-w-[408px] mx-auto z-40">
       <a
         href="../events/Events.html"
         class="w-full min-h-[48px] inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary py-gutter-md px-gutter-xl font-label text-label-lg shadow-lg transition-all duration-state-change active:scale-95"
@@ -407,6 +462,8 @@
         guest: document.getElementById('state-guest'),
         unregistered: document.getElementById('state-unregistered'),
         pending: document.getElementById('state-pending'),
+        approval_pending: document.getElementById('state-approval-pending'),
+        unavailable: document.getElementById('state-unavailable'),
         confirmed: document.getElementById('state-confirmed'),
         checkedin: document.getElementById('state-checkedin'),
         feedback: document.getElementById('state-feedback')
@@ -416,17 +473,37 @@
         guest: { text: 'Open for Members', cls: 'rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-sm' },
         unregistered: { text: 'Open RSVP', cls: 'rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-xs font-label text-label-sm' },
         pending: { text: 'Waitlisted', cls: 'rounded-full bg-warning/15 text-warning px-gutter-md py-gutter-xs font-label text-label-sm' },
-        confirmed: { text: 'RSVP Confirmed', cls: 'rounded-full bg-accent-lime text-on-accent-lime px-gutter-md py-gutter-xs font-label text-label-sm' },
-        checkedin: { text: 'Checked In', cls: 'rounded-full bg-accent-lime text-on-accent-lime px-gutter-md py-gutter-xs font-label text-label-sm' },
-        feedback: { text: 'Completed', cls: 'rounded-full bg-accent-lime text-on-accent-lime px-gutter-md py-gutter-xs font-label text-label-sm' }
+        approval_pending: { text: 'Pending Approval', cls: 'rounded-full bg-warning/15 text-warning px-gutter-md py-gutter-xs font-label text-label-sm' },
+        unavailable: { text: 'Closed', cls: 'rounded-full bg-light-error/15 text-light-error dark:text-dark-error px-gutter-md py-gutter-xs font-label text-label-sm' },
+        confirmed: { text: 'RSVP Confirmed', cls: 'rounded-full bg-accent-mono text-on-accent-mono dark:bg-dark-primary dark:text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-sm' },
+        checkedin: { text: 'Checked In', cls: 'rounded-full bg-accent-mono text-on-accent-mono dark:bg-dark-primary dark:text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-sm' },
+        feedback: { text: 'Completed', cls: 'rounded-full bg-accent-mono text-on-accent-mono dark:bg-dark-primary dark:text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-sm' }
+      };
+
+      const unavailableReasons = {
+        cancelled: { badge: 'CANCELLED', title: 'Event Cancelled', body: 'This event has been cancelled by the organizers. Check the Events tab for rescheduled sessions.' },
+        rejected: { badge: 'NOT APPROVED', title: 'Registration Not Approved', body: 'Your registration could not be approved for this session due to gear or capacity limits.' },
+        full: { badge: 'FULL', title: 'Event at Capacity', body: 'All seats and waitlist spots for this session are currently filled.' },
+        closed: { badge: 'CLOSED', title: 'Registration Closed', body: 'This session is no longer accepting new RSVPs. Explore upcoming photowalks and studio labs on the Events tab.' }
       };
 
       function renderState(next) {
-        currentState = next;
+        let resolved = next;
+        if (unavailableReasons[next]) {
+          resolved = 'unavailable';
+          const info = unavailableReasons[next];
+          const b = document.getElementById('unavailable-reason-badge');
+          const t = document.getElementById('unavailable-title');
+          const p = document.getElementById('unavailable-body');
+          if (b) b.textContent = info.badge;
+          if (t) t.textContent = info.title;
+          if (p) p.textContent = info.body;
+        }
+        currentState = resolved;
         Object.keys(stateEls).forEach(function (k) {
-          if (stateEls[k]) stateEls[k].hidden = k !== next;
+          if (stateEls[k]) stateEls[k].hidden = k !== resolved;
         });
-        const meta = badgeMap[next] || badgeMap.confirmed;
+        const meta = badgeMap[resolved] || badgeMap.confirmed;
         statusBadge.textContent = meta.text;
         statusBadge.className = meta.cls;
       }
@@ -437,10 +514,12 @@
       function openPassView() {
         savedScrollY = window.scrollY;
         passView.hidden = false;
+        document.body.style.overflow = 'hidden';
         passView.scrollTop = 0;
       }
       function closePassView() {
         passView.hidden = true;
+        document.body.style.overflow = '';
         window.scrollTo(0, savedScrollY);
       }
 
@@ -450,6 +529,12 @@
 
       document.getElementById('btn-show-pass').addEventListener('click', openPassView);
       document.getElementById('btn-close-pass').addEventListener('click', closePassView);
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && passView && !passView.hidden) {
+          closePassView();
+        }
+      });
 
       document.getElementById('btn-copy-pass').addEventListener('click', function () {
         const toast = document.getElementById('pass-feedback-toast');
@@ -464,9 +549,24 @@
         renderState('unregistered');
       });
 
+      const withdrawBtn = document.getElementById('btn-withdraw-pending');
+      if (withdrawBtn) {
+        withdrawBtn.addEventListener('click', function () {
+          renderState('unregistered');
+        });
+      }
+
       document.getElementById('btn-submit-rsvp').addEventListener('click', function () {
         renderState('confirmed');
       });
+
+      const feedbackComments = document.getElementById('feedback-comments');
+      const feedbackCharCount = document.getElementById('feedback-char-count');
+      if (feedbackComments && feedbackCharCount) {
+        feedbackComments.addEventListener('input', function () {
+          feedbackCharCount.textContent = this.value.length + ' / 2000';
+        });
+      }
 
       const bookmarkBtn = document.getElementById('btn-bookmark');
       bookmarkBtn.addEventListener('click', function () {
@@ -493,9 +593,9 @@
         btns.forEach(function (btn) {
           btn.addEventListener('click', function () {
             btns.forEach(function (b) {
-              b.className = 'rate-btn min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm';
+              b.className = 'rate-btn min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm transition-transform duration-200 active:scale-95';
             });
-            btn.className = 'rate-btn min-h-[48px] rounded-full bg-accent-lime text-on-accent-lime font-mono text-mono-sm';
+            btn.className = 'rate-btn min-h-[48px] rounded-full bg-accent-mono text-on-accent-mono dark:bg-dark-primary dark:text-dark-on-primary font-mono text-mono-sm transition-transform duration-200 active:scale-95';
           });
         });
       });

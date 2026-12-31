@@ -60,7 +60,7 @@ class _HomeScreenState extends State<HomeScreen> {
         onRefresh: s.refreshPublicData,
         child: ListView(
           controller: _scrollCtrl,
-          padding: const EdgeInsets.fromLTRB(PiXSpacing.pageMargin, 20, PiXSpacing.pageMargin, 28),
+          padding: const EdgeInsets.fromLTRB(PiXSpacing.pageMargin, 20, PiXSpacing.pageMargin, PiXSpacing.bottomNavClearance),
           children: [
             // Exact Stitch Greeting Header
             Row(
@@ -140,11 +140,11 @@ class _HomeScreenState extends State<HomeScreen> {
                     Container(
                       width: 40,
                       height: 40,
-                      decoration: const BoxDecoration(
-                        color: PiXColors.accentLime,
+                      decoration: BoxDecoration(
+                        color: PiXColors.accentOf(context),
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(Icons.campaign, size: 20, color: PiXColors.onAccentLime),
+                      child: Icon(Icons.campaign, size: 20, color: PiXColors.onAccentOf(context)),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -218,7 +218,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                               Material(
                                 color: s.savedEventIds.contains(featuredEvent.id)
-                                    ? PiXColors.accentLime
+                                    ? PiXColors.accentOf(context)
                                     : Colors.white.withValues(alpha: 0.9),
                                 shape: const CircleBorder(),
                                 child: InkWell(
@@ -232,7 +232,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                           ? Icons.favorite
                                           : Icons.favorite_border,
                                       size: 20,
-                                      color: PiXColors.lightOnSurface,
+                                      color: s.savedEventIds.contains(featuredEvent.id)
+                                          ? PiXColors.onAccentOf(context)
+                                          : PiXColors.lightOnSurface,
                                     ),
                                   ),
                                 ),

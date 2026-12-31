@@ -14,9 +14,9 @@
       document.documentElement.classList.toggle('dark', isDark);
     })();
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Alatsi&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
@@ -48,7 +48,7 @@
   </style>
 </head>
 <body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
-  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col bg-light-surface dark:bg-dark-surface relative pb-24">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col bg-light-surface dark:bg-dark-surface relative pb-28">
 
     <!-- Top App Bar (Material 3) -->
     <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-md anim-fade-up">
@@ -68,7 +68,7 @@
           class="relative inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-all duration-state-change active:scale-95"
         >
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
-          <span id="notif-badge-dot" class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-light-error dark:bg-dark-error" aria-hidden="true"></span>
+          <span id="notif-badge-dot" class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-light-error dark:bg-dark-error animate-pulse" aria-hidden="true"></span>
         </a>
         <button
           type="button"
@@ -96,7 +96,7 @@
             <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sign in to access your passes, portfolio, and club profile.</p>
           </div>
         </div>
-        <a href="../launch-login/LaunchLogin.html" class="w-full min-h-[48px] inline-flex items-center justify-center rounded-full bg-accent-lime text-on-accent-lime font-label text-label-lg">
+        <a href="../launch-login/LaunchLogin.html" class="w-full min-h-[48px] inline-flex items-center justify-center rounded-full bg-accent-mono text-on-accent-mono font-label text-label-lg dark:bg-dark-primary dark:text-dark-on-primary">
           Sign in to PiXHub
         </a>
       </section>
@@ -126,7 +126,10 @@
             <div class="flex flex-col gap-gutter-xs min-w-0 flex-1">
               <div class="flex flex-wrap items-center gap-gutter-xs">
                 <h2 id="profile-display-name" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Maya Kapoor</h2>
-                <span class="rounded-full bg-accent-lime text-on-accent-lime px-gutter-sm py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Core Member</span>
+                <span id="profile-blue-tick" hidden class="inline-flex items-center text-light-primary dark:text-dark-primary" title="Verified Creator" aria-label="Verified Creator">
+                  <span class="material-symbols-outlined text-title-md">verified</span>
+                </span>
+                <span class="rounded-full bg-accent-mono text-on-accent-mono px-gutter-sm py-0.5 font-label text-label-sm dark:bg-dark-primary dark:text-dark-on-primary" data-design-text-token="label-sm">Core Member</span>
               </div>
               <p id="profile-username" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">@maya_k · Since 2024</p>
               <p id="profile-affiliation" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sharda University · B.Des Visual Arts</p>
@@ -144,13 +147,32 @@
               <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Passes</span>
             </div>
             <div class="flex flex-col">
-              <span class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">1</span>
+              <span id="stat-portfolio-count" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">1</span>
               <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Portfolio</span>
             </div>
             <div class="flex flex-col">
               <span class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">1</span>
               <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Attended</span>
             </div>
+          </div>
+
+          <!-- Blue-Tick Verification Request -->
+          <div id="verification-card" class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-high p-gutter-md flex items-center justify-between gap-gutter-sm border border-light-outline-variant/20 dark:border-dark-outline-variant/20">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span id="verify-icon" class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">verified</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Blue-Tick Verification</span>
+                <span id="verify-status-text" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Eligible for creator badge</span>
+              </div>
+            </div>
+            <button
+              type="button"
+              id="btn-blue-tick-request"
+              onclick="cycleVerificationStatus()"
+              class="min-h-[40px] rounded-full bg-accent-mono text-on-accent-mono dark:bg-dark-primary dark:text-dark-on-primary px-gutter-md font-label text-label-sm shrink-0 transition-all duration-state-change active:scale-95"
+            >
+              Request
+            </button>
           </div>
 
           <button
@@ -174,7 +196,7 @@
           <div class="flex flex-col gap-gutter-sm">
             <a href="../event-detail/EventDetail.html?view=pass" class="min-h-[64px] rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md flex items-center justify-between gap-gutter-md transition-transform duration-200 ease-out active:scale-[0.98]">
               <div class="flex items-center gap-gutter-md min-w-0 flex-1">
-                <span class="w-10 h-10 rounded-full bg-accent-lime text-on-accent-lime flex items-center justify-center shrink-0">
+                <span class="w-10 h-10 rounded-full bg-accent-mono text-on-accent-mono flex items-center justify-center shrink-0 dark:bg-dark-primary dark:text-dark-on-primary">
                   <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
                 </span>
                 <div class="flex flex-col min-w-0 flex-1">
@@ -182,7 +204,7 @@
                   <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="mono-sm">DEC 29 · 4:30 PM · Waterfront Pier</span>
                 </div>
               </div>
-              <span class="rounded-full bg-accent-lime text-on-accent-lime px-gutter-sm py-1 font-label text-label-sm whitespace-nowrap shrink-0" data-design-text-token="label-sm">View Pass</span>
+              <span class="rounded-full bg-accent-mono text-on-accent-mono px-gutter-sm py-1 font-label text-label-sm whitespace-nowrap shrink-0 dark:bg-dark-primary dark:text-dark-on-primary" data-design-text-token="label-sm">View Pass</span>
             </a>
 
             <a href="../event-detail/EventDetail.html?view=pass" class="min-h-[64px] rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md flex items-center justify-between gap-gutter-md transition-transform duration-200 ease-out active:scale-[0.98]">
@@ -203,23 +225,30 @@
         <!-- My Portfolio & Events Attended -->
         <section class="flex flex-col gap-gutter-md anim-fade-up anim-delay-2" aria-label="Portfolio and attended history">
           <div class="grid grid-cols-2 gap-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container p-gutter-xs">
-            <button type="button" data-prof-tab="portfolio" class="prof-tab-btn min-h-[48px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors duration-state-change">My Portfolio</button>
-            <button type="button" data-prof-tab="attended" class="prof-tab-btn min-h-[48px] rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md transition-colors duration-state-change">Events Attended</button>
+            <button type="button" data-prof-tab="portfolio" aria-pressed="true" class="prof-tab-btn min-h-[48px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors duration-state-change">My Portfolio</button>
+            <button type="button" data-prof-tab="attended" aria-pressed="false" class="prof-tab-btn min-h-[48px] rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md transition-colors duration-state-change">Events Attended</button>
           </div>
 
           <!-- My Portfolio Panel -->
           <div id="prof-panel-portfolio" class="flex flex-col gap-gutter-sm">
-            <div class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md flex items-center justify-between gap-gutter-md">
-              <img src="../../images/highlight_portrait.jpg" alt="Studio Gel Portraits" class="w-14 h-14 rounded-lg object-cover shrink-0" />
-              <div class="flex flex-col min-w-0 flex-1">
-                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-md">Studio Gel Portraits</span>
-                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="mono-sm">Photography · 2026</span>
+            <div id="portfolio-list" class="flex flex-col gap-gutter-sm">
+              <div class="portfolio-item rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md flex items-center justify-between gap-gutter-sm" data-id="proj-1" data-title="Studio Gel Portraits" data-category="Photography" data-url="https://mayakapoor.studio/gel-portraits" data-desc="Editorial studio portrait series exploring split-tone gels and hard rim lighting.">
+                <img src="../../images/highlight_portrait.jpg" alt="Studio Gel Portraits" class="w-14 h-14 rounded-lg object-cover shrink-0" />
+                <div class="flex flex-col min-w-0 flex-1">
+                  <span class="portfolio-item-title font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-md">Studio Gel Portraits</span>
+                  <span class="portfolio-item-meta font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="mono-sm">Photography · 2026</span>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" onclick="openPortfolioModal('proj-1')" aria-label="Edit project" class="w-11 h-11 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant inline-flex items-center justify-center hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                  </button>
+                  <button type="button" onclick="openPortfolioDeleteModal('proj-1')" aria-label="Delete project" class="w-11 h-11 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant inline-flex items-center justify-center hover:text-light-error dark:hover:text-dark-error transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                  </button>
+                </div>
               </div>
-              <button type="button" aria-label="Delete project" class="w-12 h-12 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant inline-flex items-center justify-center shrink-0 hover:text-light-error dark:hover:text-dark-error transition-colors duration-state-change">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
-              </button>
             </div>
-            <button type="button" id="btn-add-portfolio" class="w-full min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container font-label text-label-md text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center gap-gutter-xs hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <button type="button" id="btn-add-portfolio" onclick="openPortfolioModal()" class="w-full min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container font-label text-label-md text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center gap-gutter-xs hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change active:scale-[0.98]">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_photo_alternate</span>
               <span>Add Portfolio Project</span>
             </button>
@@ -232,7 +261,7 @@
                 <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-md">Studio Portrait Lab</span>
                 <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="mono-sm">Verified · DEC 14, 6:10 PM</span>
               </div>
-              <span class="rounded-full bg-accent-lime text-on-accent-lime px-gutter-sm py-0.5 font-label text-label-sm whitespace-nowrap shrink-0" data-design-text-token="label-sm">Completed</span>
+              <span class="rounded-full bg-accent-mono text-on-accent-mono px-gutter-sm py-0.5 font-label text-label-sm whitespace-nowrap shrink-0 dark:bg-dark-primary dark:text-dark-on-primary" data-design-text-token="label-sm">Completed</span>
             </div>
           </div>
         </section>
@@ -250,19 +279,24 @@
             </button>
             <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Edit Profile</h2>
           </div>
-          <button type="button" id="btn-save-profile" class="min-h-[48px] rounded-full bg-accent-lime text-on-accent-lime px-gutter-lg font-label text-label-md transition-all duration-state-change active:scale-95">
+          <button type="button" id="btn-save-profile" class="min-h-[48px] rounded-full bg-accent-mono text-on-accent-mono px-gutter-lg font-label text-label-md transition-all duration-state-change active:scale-95 dark:bg-dark-primary dark:text-dark-on-primary">
             Save
           </button>
         </header>
 
         <form id="profile-edit-form" class="px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg" onsubmit="event.preventDefault();">
           <!-- Photo -->
-          <div class="flex items-center gap-gutter-md">
-            <img src="../../images/avatar_maya.jpg" alt="Maya Kapoor" class="w-16 h-16 rounded-full object-cover shrink-0" />
-            <button type="button" id="btn-change-photo" class="min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high px-gutter-lg font-label text-label-md text-light-on-surface dark:text-dark-on-surface transition-all duration-state-change active:scale-95">
-              Change Photo
-            </button>
-            <span id="photo-toast" hidden class="font-label text-label-sm text-success">Preview ready</span>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <img id="edit-avatar-preview" src="../../images/avatar_maya.jpg" alt="Maya Kapoor" class="w-16 h-16 rounded-full object-cover shrink-0 bg-light-surface-container dark:bg-dark-surface-container-high" />
+            <div class="flex flex-wrap items-center gap-gutter-xs flex-1">
+              <button type="button" id="btn-change-photo" class="min-h-[44px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high px-gutter-md font-label text-label-sm text-light-on-surface dark:text-dark-on-surface transition-all duration-state-change active:scale-95">
+                Change Photo
+              </button>
+              <button type="button" id="btn-remove-photo" class="min-h-[44px] rounded-full bg-light-surface-container-low dark:bg-dark-surface-container px-gutter-md font-label text-label-sm text-light-error dark:text-dark-error transition-all duration-state-change active:scale-95">
+                Remove Photo
+              </button>
+            </div>
+            <span id="photo-toast" hidden class="w-full font-label text-label-sm text-success">Preview ready</span>
           </div>
 
           <!-- Identity -->
@@ -301,6 +335,18 @@
           <div class="flex flex-col gap-gutter-xs">
             <label for="input-instagram" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Instagram Handle</label>
             <input id="input-instagram" type="text" value="@maya.frames" class="min-h-[48px] w-full rounded-xl border border-light-outline-variant/40 dark:border-dark-outline-variant/40 bg-light-surface-container-low dark:bg-dark-surface-container px-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus:border-light-primary dark:focus:border-dark-primary transition-colors" />
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="input-linkedin" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">LinkedIn URL</label>
+            <input id="input-linkedin" type="url" placeholder="https://linkedin.com/in/mayakapoor" class="min-h-[48px] w-full rounded-xl border border-light-outline-variant/40 dark:border-dark-outline-variant/40 bg-light-surface-container-low dark:bg-dark-surface-container px-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus:border-light-primary dark:focus:border-dark-primary transition-colors" />
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="input-github" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">GitHub URL</label>
+            <input id="input-github" type="url" placeholder="https://github.com/mayakapoor" class="min-h-[48px] w-full rounded-xl border border-light-outline-variant/40 dark:border-dark-outline-variant/40 bg-light-surface-container-low dark:bg-dark-surface-container px-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus:border-light-primary dark:focus:border-dark-primary transition-colors" />
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="input-pinterest" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Pinterest URL</label>
+            <input id="input-pinterest" type="url" placeholder="https://pinterest.com/mayaframes" class="min-h-[48px] w-full rounded-xl border border-light-outline-variant/40 dark:border-dark-outline-variant/40 bg-light-surface-container-low dark:bg-dark-surface-container px-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus:border-light-primary dark:focus:border-dark-primary transition-colors" />
           </div>
           <div class="flex flex-col gap-gutter-xs">
             <label for="input-website" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Portfolio Website</label>
@@ -391,7 +437,7 @@
                     <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Email, phone &amp; IDs stay private</span>
                   </div>
                   <input type="checkbox" checked class="sr-only peer" />
-                  <span aria-hidden="true" class="relative w-12 h-7 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-highest peer-checked:bg-accent-lime transition-colors duration-200 shrink-0 after:content-[''] after:absolute after:top-1 after:left-1 after:w-5 after:h-5 after:rounded-full after:bg-light-on-surface-variant dark:after:bg-dark-on-surface-variant peer-checked:after:bg-on-accent-lime peer-checked:after:translate-x-5 after:transition-transform after:duration-200"></span>
+                  <span aria-hidden="true" class="relative w-12 h-7 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-highest peer-checked:bg-accent-mono dark:peer-checked:bg-dark-primary transition-colors duration-200 shrink-0 after:content-[''] after:absolute after:top-1 after:left-1 after:w-5 after:h-5 after:rounded-full after:bg-light-on-surface-variant dark:after:bg-dark-on-surface-variant peer-checked:after:bg-on-accent-mono dark:peer-checked:after:bg-dark-on-primary peer-checked:after:translate-x-5 after:transition-transform after:duration-200"></span>
                 </label>
 
                 <label class="min-h-[56px] p-gutter-lg flex items-center justify-between gap-gutter-md cursor-pointer">
@@ -400,7 +446,7 @@
                     <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Course &amp; school on public profile</span>
                   </div>
                   <input type="checkbox" checked class="sr-only peer" />
-                  <span aria-hidden="true" class="relative w-12 h-7 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-highest peer-checked:bg-accent-lime transition-colors duration-200 shrink-0 after:content-[''] after:absolute after:top-1 after:left-1 after:w-5 after:h-5 after:rounded-full after:bg-light-on-surface-variant dark:after:bg-dark-on-surface-variant peer-checked:after:bg-on-accent-lime peer-checked:after:translate-x-5 after:transition-transform after:duration-200"></span>
+                  <span aria-hidden="true" class="relative w-12 h-7 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-highest peer-checked:bg-accent-mono dark:peer-checked:bg-dark-primary transition-colors duration-200 shrink-0 after:content-[''] after:absolute after:top-1 after:left-1 after:w-5 after:h-5 after:rounded-full after:bg-light-on-surface-variant dark:after:bg-dark-on-surface-variant peer-checked:after:bg-on-accent-mono dark:peer-checked:after:bg-dark-on-primary peer-checked:after:translate-x-5 after:transition-transform after:duration-200"></span>
                 </label>
 
                 <label class="min-h-[56px] p-gutter-lg flex items-center justify-between gap-gutter-md cursor-pointer">
@@ -409,7 +455,7 @@
                     <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Optional visibility in member directory</span>
                   </div>
                   <input type="checkbox" class="sr-only peer" />
-                  <span aria-hidden="true" class="relative w-12 h-7 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-highest peer-checked:bg-accent-lime transition-colors duration-200 shrink-0 after:content-[''] after:absolute after:top-1 after:left-1 after:w-5 after:h-5 after:rounded-full after:bg-light-on-surface-variant dark:after:bg-dark-on-surface-variant peer-checked:after:bg-on-accent-lime peer-checked:after:translate-x-5 after:transition-transform after:duration-200"></span>
+                  <span aria-hidden="true" class="relative w-12 h-7 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-highest peer-checked:bg-accent-mono dark:peer-checked:bg-dark-primary transition-colors duration-200 shrink-0 after:content-[''] after:absolute after:top-1 after:left-1 after:w-5 after:h-5 after:rounded-full after:bg-light-on-surface-variant dark:after:bg-dark-on-surface-variant peer-checked:after:bg-on-accent-mono dark:peer-checked:after:bg-dark-on-primary peer-checked:after:translate-x-5 after:transition-transform after:duration-200"></span>
                 </label>
               </div>
             </div>
@@ -421,12 +467,12 @@
                 <label class="min-h-[56px] p-gutter-lg flex items-center justify-between gap-gutter-md cursor-pointer">
                   <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Event Reminders</span>
                   <input type="checkbox" checked class="sr-only peer" />
-                  <span aria-hidden="true" class="relative w-12 h-7 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-highest peer-checked:bg-accent-lime transition-colors duration-200 shrink-0 after:content-[''] after:absolute after:top-1 after:left-1 after:w-5 after:h-5 after:rounded-full after:bg-light-on-surface-variant dark:after:bg-dark-on-surface-variant peer-checked:after:bg-on-accent-lime peer-checked:after:translate-x-5 after:transition-transform after:duration-200"></span>
+                  <span aria-hidden="true" class="relative w-12 h-7 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-highest peer-checked:bg-accent-mono dark:peer-checked:bg-dark-primary transition-colors duration-200 shrink-0 after:content-[''] after:absolute after:top-1 after:left-1 after:w-5 after:h-5 after:rounded-full after:bg-light-on-surface-variant dark:after:bg-dark-on-surface-variant peer-checked:after:bg-on-accent-mono dark:peer-checked:after:bg-dark-on-primary peer-checked:after:translate-x-5 after:transition-transform after:duration-200"></span>
                 </label>
                 <label class="min-h-[56px] p-gutter-lg flex items-center justify-between gap-gutter-md cursor-pointer">
                   <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Club Announcements</span>
                   <input type="checkbox" checked class="sr-only peer" />
-                  <span aria-hidden="true" class="relative w-12 h-7 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-highest peer-checked:bg-accent-lime transition-colors duration-200 shrink-0 after:content-[''] after:absolute after:top-1 after:left-1 after:w-5 after:h-5 after:rounded-full after:bg-light-on-surface-variant dark:after:bg-dark-on-surface-variant peer-checked:after:bg-on-accent-lime peer-checked:after:translate-x-5 after:transition-transform after:duration-200"></span>
+                  <span aria-hidden="true" class="relative w-12 h-7 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-highest peer-checked:bg-accent-mono dark:peer-checked:bg-dark-primary transition-colors duration-200 shrink-0 after:content-[''] after:absolute after:top-1 after:left-1 after:w-5 after:h-5 after:rounded-full after:bg-light-on-surface-variant dark:after:bg-dark-on-surface-variant peer-checked:after:bg-on-accent-mono dark:peer-checked:after:bg-dark-on-primary peer-checked:after:translate-x-5 after:transition-transform after:duration-200"></span>
                 </label>
               </div>
             </div>
@@ -437,7 +483,7 @@
               <div class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden">
                 <a href="../admin/Admin.html" class="min-h-[56px] p-gutter-lg flex items-center justify-between hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
                   <div class="flex items-center gap-gutter-md">
-                    <span class="w-9 h-9 rounded-full bg-accent-lime text-on-accent-lime flex items-center justify-center shrink-0">
+                    <span class="w-9 h-9 rounded-full bg-accent-mono text-on-accent-mono flex items-center justify-center shrink-0 dark:bg-dark-primary dark:text-dark-on-primary">
                       <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
                     </span>
                     <div class="flex flex-col">
@@ -496,41 +542,130 @@
       </div>
     </div>
 
-    <!-- Android Material 3 Navigation Bar -->
+    <!-- Add / Edit Portfolio Project Modal -->
+    <div id="portfolio-modal" hidden onclick="if (event.target === this) closePortfolioModal();" class="fixed inset-0 z-[60] bg-light-primary/80 backdrop-blur-xs flex items-end sm:items-center justify-center p-gutter-md">
+      <div class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-lg shadow-xl flex flex-col gap-gutter-md anim-sheet-up">
+        <div class="flex items-center justify-between">
+          <h3 id="portfolio-modal-title" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Add Portfolio Project</h3>
+          <button type="button" onclick="closePortfolioModal()" aria-label="Close portfolio modal" class="w-12 h-12 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface flex items-center justify-center transition-all duration-state-change active:scale-95">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form id="portfolio-form" class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault(); savePortfolioProject();">
+          <input type="hidden" id="portfolio-edit-id" value="" />
+
+          <!-- Cover Upload (Required, JPG/PNG/WebP <= 1.5 MB) -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="portfolio-cover-input" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Cover Image (Required · JPG/PNG/WebP ≤ 1.5 MB)</label>
+            <div class="flex items-center gap-gutter-sm">
+              <img id="portfolio-cover-preview" src="../../images/highlight_portrait.jpg" alt="Project cover preview" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-light-surface-container dark:bg-dark-surface-container-high" />
+              <label for="portfolio-cover-input" class="flex-1 min-h-[48px] rounded-xl border border-dashed border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-light-surface-container-low dark:bg-dark-surface-container-high px-gutter-md flex items-center justify-center gap-gutter-xs font-label text-label-sm text-light-on-surface dark:text-dark-on-surface cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+                <span id="portfolio-cover-filename">Choose cover image</span>
+              </label>
+              <input id="portfolio-cover-input" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" onchange="handlePortfolioCoverChange(this)" />
+            </div>
+            <p id="portfolio-cover-error" hidden class="font-label text-label-sm text-light-error dark:text-dark-error"></p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex justify-between">
+              <label for="portfolio-title-input" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Title</label>
+              <span id="portfolio-title-count" class="font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">0 / 140</span>
+            </div>
+            <input id="portfolio-title-input" type="text" maxlength="140" required placeholder="e.g. Monsoon Street Shadows" class="min-h-[48px] w-full rounded-xl border border-light-outline-variant/40 dark:border-dark-outline-variant/40 bg-light-surface-container-low dark:bg-dark-surface-container-high px-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface" />
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="portfolio-category-input" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Category</label>
+            <select id="portfolio-category-input" class="min-h-[48px] w-full rounded-xl border border-light-outline-variant/40 dark:border-dark-outline-variant/40 bg-light-surface-container-low dark:bg-dark-surface-container-high px-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+              <option value="Photography">Photography</option>
+              <option value="Cinematography">Cinematography</option>
+              <option value="Documentary">Documentary</option>
+              <option value="Color Grading">Color Grading</option>
+              <option value="Direction">Direction</option>
+              <option value="Design">Design</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="portfolio-url-input" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">External URL (Optional)</label>
+            <input id="portfolio-url-input" type="url" placeholder="https://behance.net/gallery/..." class="min-h-[48px] w-full rounded-xl border border-light-outline-variant/40 dark:border-dark-outline-variant/40 bg-light-surface-container-low dark:bg-dark-surface-container-high px-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface" />
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex justify-between">
+              <label for="portfolio-desc-input" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Description</label>
+              <span id="portfolio-desc-count" class="font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">0 / 800</span>
+            </div>
+            <textarea id="portfolio-desc-input" rows="3" maxlength="800" placeholder="Describe your creative process, lighting, or gear..." class="w-full rounded-xl border border-light-outline-variant/40 dark:border-dark-outline-variant/40 bg-light-surface-container-low dark:bg-dark-surface-container-high px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface"></textarea>
+          </div>
+
+          <button type="submit" class="w-full min-h-[48px] rounded-full bg-accent-mono text-on-accent-mono dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg transition-all duration-state-change active:scale-95">
+            Save Project
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Delete Portfolio Confirmation Modal -->
+    <div id="portfolio-delete-modal" hidden onclick="if (event.target === this) closePortfolioDeleteModal();" class="fixed inset-0 z-[60] bg-light-primary/80 backdrop-blur-xs flex items-end sm:items-center justify-center p-gutter-lg">
+      <div class="w-full max-w-sm rounded-3xl bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-lg shadow-xl flex flex-col gap-gutter-md anim-sheet-up">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-10 h-10 rounded-full bg-light-error/15 text-light-error dark:text-dark-error flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete_forever</span>
+          </span>
+          <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Delete Project?</h3>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Remove <span id="delete-project-name" class="font-medium text-light-on-surface dark:text-dark-on-surface">this project</span> from your public portfolio? This cannot be undone.
+        </p>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" onclick="closePortfolioDeleteModal()" class="min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+            Cancel
+          </button>
+          <button type="button" onclick="confirmDeletePortfolioProject()" class="min-h-[48px] rounded-full bg-light-error text-white font-label text-label-md">
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Pill Navigation Bar -->
     <nav
       aria-label="Primary navigation"
-      class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-40 bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant/20 dark:border-dark-outline-variant/20 px-gutter-sm pt-gutter-xs pb-[max(8px,env(safe-area-inset-bottom))] flex items-center justify-around"
+      class="fixed bottom-4 inset-x-4 max-w-[408px] mx-auto z-40 rounded-full backdrop-blur-xl bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-high/90 border border-light-outline-variant/25 dark:border-dark-outline-variant/30 shadow-[0_8px_30px_rgba(0,0,0,0.12)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.45)] p-1.5"
     >
-      <a href="../home/Home.html" aria-label="Home" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
-        <span class="w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
-        </span>
-        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
-      </a>
-      <a href="../events/Events.html" aria-label="Events" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
-        <span class="w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
-        </span>
-        <span class="font-label text-label-sm" data-design-text-token="label-sm">Events</span>
-      </a>
-      <a href="../highlights/Highlights.html" aria-label="Gallery" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
-        <span class="w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">photo_library</span>
-        </span>
-        <span class="font-label text-label-sm" data-design-text-token="label-sm">Gallery</span>
-      </a>
-      <a href="../creators/Creators.html" aria-label="Directory" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
-        <span class="w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
-        </span>
-        <span class="font-label text-label-sm" data-design-text-token="label-sm">Directory</span>
-      </a>
-      <a href="../profile/Profile.html" aria-label="Profile" aria-current="page" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface dark:text-dark-on-surface">
-        <span class="w-14 h-8 rounded-full bg-accent-lime text-on-accent-lime flex items-center justify-center transition-all duration-300 ease-out">
-          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">person</span>
-        </span>
-        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
-      </a>
+      <div class="relative grid grid-cols-5 items-center">
+        <span
+          id="nav-sliding-pill"
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-y-0 left-0 w-1/5 rounded-full bg-accent-mono dark:bg-dark-primary shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+          style="transform: translateX(400%);"
+        ></span>
+        <a href="../home/Home.html" aria-label="Home" class="relative z-10 min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-200 active:scale-95">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span class="font-label text-[11px] font-medium leading-none">Home</span>
+        </a>
+        <a href="../events/Events.html" aria-label="Events" class="relative z-10 min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-200 active:scale-95">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+          <span class="font-label text-[11px] font-medium leading-none">Events</span>
+        </a>
+        <a href="../highlights/Highlights.html" aria-label="Gallery" class="relative z-10 min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-200 active:scale-95">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_library</span>
+          <span class="font-label text-[11px] font-medium leading-none">Gallery</span>
+        </a>
+        <a href="../creators/Creators.html" aria-label="Directory" class="relative z-10 min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-200 active:scale-95">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          <span class="font-label text-[11px] font-medium leading-none">Directory</span>
+        </a>
+        <a href="../profile/Profile.html" aria-label="Profile" aria-current="page" class="relative z-10 min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-full text-on-accent-mono dark:text-dark-on-primary transition-colors duration-200 active:scale-95">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">person</span>
+          <span class="font-label text-[11px] font-semibold leading-none">Profile</span>
+        </a>
+      </div>
     </nav>
 
   </div>
@@ -550,8 +685,10 @@
 
       document.querySelectorAll('.theme-seg-btn').forEach(function (btn) {
         const active = btn.getAttribute('data-theme-choice') === mode;
-        btn.classList.toggle('bg-accent-lime', active);
-        btn.classList.toggle('text-on-accent-lime', active);
+        btn.classList.toggle('bg-accent-mono', active);
+        btn.classList.toggle('text-on-accent-mono', active);
+        btn.classList.toggle('dark:bg-dark-primary', active);
+        btn.classList.toggle('dark:text-dark-on-primary', active);
         btn.classList.toggle('text-light-on-surface-variant', !active);
         btn.classList.toggle('dark:text-dark-on-surface-variant', !active);
         btn.setAttribute('aria-pressed', active ? 'true' : 'false');
@@ -577,11 +714,13 @@
       savedScrollY = window.scrollY;
       const el = document.getElementById('settings-fullscreen');
       el.hidden = false;
+      document.body.style.overflow = 'hidden';
       el.scrollTop = 0;
     }
 
     function closeSettingsScreen() {
       document.getElementById('settings-fullscreen').hidden = true;
+      document.body.style.overflow = '';
       window.scrollTo(0, savedScrollY);
     }
 
@@ -589,11 +728,13 @@
       savedScrollY = window.scrollY;
       const el = document.getElementById('edit-profile-fullscreen');
       el.hidden = false;
+      document.body.style.overflow = 'hidden';
       el.scrollTop = 0;
     }
 
     function closeEditProfileScreen() {
       document.getElementById('edit-profile-fullscreen').hidden = true;
+      document.body.style.overflow = '';
       window.scrollTo(0, savedScrollY);
     }
 
@@ -601,13 +742,231 @@
       document.getElementById('legal-modal-title').textContent = title;
       document.getElementById('legal-modal-body').textContent = body;
       document.getElementById('legal-modal').hidden = false;
+      document.body.style.overflow = 'hidden';
     }
 
     function closeLegalModal() {
       document.getElementById('legal-modal').hidden = true;
+      const settingsOpen = !document.getElementById('settings-fullscreen').hidden;
+      const editOpen = !document.getElementById('edit-profile-fullscreen').hidden;
+      if (!settingsOpen && !editOpen) {
+        document.body.style.overflow = '';
+      }
     }
 
+    let verifyState = 'eligible';
+    function cycleVerificationStatus() {
+      const btn = document.getElementById('btn-blue-tick-request');
+      const statusText = document.getElementById('verify-status-text');
+      const icon = document.getElementById('verify-icon');
+      const badge = document.getElementById('profile-blue-tick');
+      if (verifyState === 'eligible') {
+        verifyState = 'pending';
+        btn.textContent = 'Pending';
+        btn.className = 'min-h-[40px] rounded-full bg-warning/15 text-warning px-gutter-md font-label text-label-sm shrink-0 transition-all duration-state-change active:scale-95';
+        statusText.textContent = 'Review in progress (demo: tap to verify)';
+        if (icon) icon.className = 'material-symbols-outlined text-title-md text-warning shrink-0';
+        if (badge) badge.hidden = true;
+      } else if (verifyState === 'pending') {
+        verifyState = 'verified';
+        btn.textContent = 'Verified';
+        btn.className = 'min-h-[40px] rounded-full bg-success/15 text-success px-gutter-md font-label text-label-sm shrink-0 transition-all duration-state-change active:scale-95';
+        statusText.textContent = 'Verified PiXelance creator';
+        if (icon) icon.className = 'material-symbols-outlined text-title-md text-success shrink-0';
+        if (badge) badge.hidden = false;
+      } else {
+        verifyState = 'eligible';
+        btn.textContent = 'Request';
+        btn.className = 'min-h-[40px] rounded-full bg-accent-mono text-on-accent-mono dark:bg-dark-primary dark:text-dark-on-primary px-gutter-md font-label text-label-sm shrink-0 transition-all duration-state-change active:scale-95';
+        statusText.textContent = 'Eligible for creator badge';
+        if (icon) icon.className = 'material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0';
+        if (badge) badge.hidden = true;
+      }
+    }
+
+    let pendingDeleteProjId = null;
+    let portfolioCoverDataUrl = '../../images/highlight_portrait.jpg';
+
+    function updatePortfolioCount() {
+      const count = document.querySelectorAll('#portfolio-list .portfolio-item').length;
+      const stat = document.getElementById('stat-portfolio-count');
+      if (stat) stat.textContent = String(count);
+    }
+
+    function openPortfolioModal(projId) {
+      const modal = document.getElementById('portfolio-modal');
+      const titleEl = document.getElementById('portfolio-modal-title');
+      const idInput = document.getElementById('portfolio-edit-id');
+      const titleInput = document.getElementById('portfolio-title-input');
+      const catInput = document.getElementById('portfolio-category-input');
+      const urlInput = document.getElementById('portfolio-url-input');
+      const descInput = document.getElementById('portfolio-desc-input');
+      const preview = document.getElementById('portfolio-cover-preview');
+      const fname = document.getElementById('portfolio-cover-filename');
+      const err = document.getElementById('portfolio-cover-error');
+      if (err) err.hidden = true;
+
+      if (projId) {
+        const item = document.querySelector('#portfolio-list .portfolio-item[data-id="' + projId + '"]');
+        titleEl.textContent = 'Edit Portfolio Project';
+        idInput.value = projId;
+        titleInput.value = item ? (item.getAttribute('data-title') || '') : '';
+        catInput.value = item ? (item.getAttribute('data-category') || 'Photography') : 'Photography';
+        urlInput.value = item ? (item.getAttribute('data-url') || '') : '';
+        descInput.value = item ? (item.getAttribute('data-desc') || '') : '';
+        const img = item ? item.querySelector('img') : null;
+        portfolioCoverDataUrl = img ? img.src : '../../images/highlight_portrait.jpg';
+        preview.src = portfolioCoverDataUrl;
+        fname.textContent = 'Keep or replace cover';
+      } else {
+        titleEl.textContent = 'Add Portfolio Project';
+        idInput.value = '';
+        titleInput.value = '';
+        catInput.value = 'Photography';
+        urlInput.value = '';
+        descInput.value = '';
+        portfolioCoverDataUrl = '../../images/highlight_architecture.jpg';
+        preview.src = portfolioCoverDataUrl;
+        fname.textContent = 'Choose cover image';
+      }
+      document.getElementById('portfolio-title-count').textContent = titleInput.value.length + ' / 140';
+      document.getElementById('portfolio-desc-count').textContent = descInput.value.length + ' / 800';
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePortfolioModal() {
+      document.getElementById('portfolio-modal').hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    function handlePortfolioCoverChange(input) {
+      const err = document.getElementById('portfolio-cover-error');
+      const fname = document.getElementById('portfolio-cover-filename');
+      const preview = document.getElementById('portfolio-cover-preview');
+      const file = input.files && input.files[0];
+      if (!file) return;
+      if (file.size > 1.5 * 1024 * 1024) {
+        err.textContent = 'Image must be 1.5 MB or smaller.';
+        err.hidden = false;
+        input.value = '';
+        return;
+      }
+      err.hidden = true;
+      fname.textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        portfolioCoverDataUrl = ev.target.result;
+        preview.src = portfolioCoverDataUrl;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function savePortfolioProject() {
+      const id = document.getElementById('portfolio-edit-id').value;
+      const title = document.getElementById('portfolio-title-input').value.trim();
+      const cat = document.getElementById('portfolio-category-input').value;
+      const url = document.getElementById('portfolio-url-input').value.trim();
+      const desc = document.getElementById('portfolio-desc-input').value.trim();
+      if (!title) return;
+
+      const list = document.getElementById('portfolio-list');
+      if (id) {
+        const item = list.querySelector('.portfolio-item[data-id="' + id + '"]');
+        if (item) {
+          item.setAttribute('data-title', title);
+          item.setAttribute('data-category', cat);
+          item.setAttribute('data-url', url);
+          item.setAttribute('data-desc', desc);
+          item.querySelector('img').src = portfolioCoverDataUrl;
+          item.querySelector('.portfolio-item-title').textContent = title;
+          item.querySelector('.portfolio-item-meta').textContent = cat + ' · 2026';
+        }
+      } else {
+        const newId = 'proj-' + Date.now();
+        const card = document.createElement('div');
+        card.className = 'portfolio-item rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md flex items-center justify-between gap-gutter-sm';
+        card.setAttribute('data-id', newId);
+        card.setAttribute('data-title', title);
+        card.setAttribute('data-category', cat);
+        card.setAttribute('data-url', url);
+        card.setAttribute('data-desc', desc);
+        card.innerHTML = '<img src="' + portfolioCoverDataUrl + '" alt="" class="w-14 h-14 rounded-lg object-cover shrink-0" />' +
+          '<div class="flex flex-col min-w-0 flex-1">' +
+          '<span class="portfolio-item-title font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate"></span>' +
+          '<span class="portfolio-item-meta font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate"></span>' +
+          '</div>' +
+          '<div class="flex items-center gap-1 shrink-0">' +
+          '<button type="button" onclick="openPortfolioModal(\'' + newId + '\')" aria-label="Edit project" class="w-11 h-11 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant inline-flex items-center justify-center hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change"><span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span></button>' +
+          '<button type="button" onclick="openPortfolioDeleteModal(\'' + newId + '\')" aria-label="Delete project" class="w-11 h-11 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant inline-flex items-center justify-center hover:text-light-error dark:hover:text-dark-error transition-colors duration-state-change"><span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span></button>' +
+          '</div>';
+        card.querySelector('.portfolio-item-title').textContent = title;
+        card.querySelector('.portfolio-item-meta').textContent = cat + ' · 2026';
+        list.appendChild(card);
+        updatePortfolioCount();
+      }
+      closePortfolioModal();
+    }
+
+    function openPortfolioDeleteModal(projId) {
+      pendingDeleteProjId = projId;
+      const item = document.querySelector('#portfolio-list .portfolio-item[data-id="' + projId + '"]');
+      const nameEl = document.getElementById('delete-project-name');
+      if (nameEl) nameEl.textContent = item ? (item.getAttribute('data-title') || 'this project') : 'this project';
+      document.getElementById('portfolio-delete-modal').hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePortfolioDeleteModal() {
+      pendingDeleteProjId = null;
+      document.getElementById('portfolio-delete-modal').hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    function confirmDeletePortfolioProject() {
+      if (pendingDeleteProjId) {
+        const item = document.querySelector('#portfolio-list .portfolio-item[data-id="' + pendingDeleteProjId + '"]');
+        if (item) item.remove();
+        updatePortfolioCount();
+      }
+      closePortfolioDeleteModal();
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        const pDel = document.getElementById('portfolio-delete-modal');
+        const pMod = document.getElementById('portfolio-modal');
+        const legal = document.getElementById('legal-modal');
+        const settings = document.getElementById('settings-fullscreen');
+        const edit = document.getElementById('edit-profile-fullscreen');
+        if (pDel && !pDel.hidden) {
+          closePortfolioDeleteModal();
+        } else if (pMod && !pMod.hidden) {
+          closePortfolioModal();
+        } else if (legal && !legal.hidden) {
+          closeLegalModal();
+        } else if (edit && !edit.hidden) {
+          closeEditProfileScreen();
+        } else if (settings && !settings.hidden) {
+          closeSettingsScreen();
+        }
+      }
+    });
+
     (function () {
+      const pTitleInput = document.getElementById('portfolio-title-input');
+      const pDescInput = document.getElementById('portfolio-desc-input');
+      if (pTitleInput) {
+        pTitleInput.addEventListener('input', function () {
+          document.getElementById('portfolio-title-count').textContent = this.value.length + ' / 140';
+        });
+      }
+      if (pDescInput) {
+        pDescInput.addEventListener('input', function () {
+          document.getElementById('portfolio-desc-count').textContent = this.value.length + ' / 800';
+        });
+      }
+
       const isGuest = (localStorage.getItem('pixhub-session') || 'member') === 'guest';
       if (isGuest) {
         document.getElementById('guest-profile-card').hidden = false;
@@ -626,7 +985,19 @@
       });
 
       document.getElementById('btn-change-photo').addEventListener('click', function () {
-        document.getElementById('photo-toast').hidden = false;
+        const preview = document.getElementById('edit-avatar-preview');
+        const toast = document.getElementById('photo-toast');
+        if (preview) preview.src = '../../images/avatar_maya.jpg';
+        toast.textContent = 'Preview ready';
+        toast.hidden = false;
+      });
+
+      document.getElementById('btn-remove-photo').addEventListener('click', function () {
+        const preview = document.getElementById('edit-avatar-preview');
+        const toast = document.getElementById('photo-toast');
+        if (preview) preview.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="%23e5e2e1"/><text x="32" y="39" font-family="sans-serif" font-size="22" font-weight="600" text-anchor="middle" fill="%2318181b">MK</text></svg>';
+        toast.textContent = 'Photo removed (using initials)';
+        toast.hidden = false;
       });
 
       document.getElementById('btn-toggle-security').addEventListener('click', function () {
@@ -654,12 +1025,39 @@
           const target = btn.getAttribute('data-prof-tab');
           profTabs.forEach(function (b) {
             const active = b.getAttribute('data-prof-tab') === target;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
             b.className = active
               ? 'prof-tab-btn min-h-[48px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors duration-state-change'
               : 'prof-tab-btn min-h-[48px] rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md transition-colors duration-state-change';
           });
           profPortfolio.hidden = target !== 'portfolio';
           profAttended.hidden = target !== 'attended';
+        });
+      });
+    })();
+
+    (function initFloatingNav() {
+      const activeIdx = 4;
+      const pill = document.getElementById('nav-sliding-pill');
+      if (pill) {
+        const prev = sessionStorage.getItem('pixhub-nav-idx');
+        if (prev !== null && Number(prev) !== activeIdx) {
+          pill.style.transition = 'none';
+          pill.style.transform = 'translateX(' + (Number(prev) * 100) + '%)';
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              pill.style.transition = '';
+              pill.style.transform = 'translateX(' + (activeIdx * 100) + '%)';
+            });
+          });
+        } else {
+          pill.style.transform = 'translateX(' + (activeIdx * 100) + '%)';
+        }
+      }
+      document.querySelectorAll('nav[aria-label="Primary navigation"] a').forEach(function (link, idx) {
+        link.addEventListener('click', function () {
+          sessionStorage.setItem('pixhub-nav-idx', String(activeIdx));
+          if (pill) pill.style.transform = 'translateX(' + (idx * 100) + '%)';
         });
       });
     })();

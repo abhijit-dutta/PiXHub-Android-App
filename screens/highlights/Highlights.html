@@ -22,9 +22,9 @@
       }
     })();
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Alatsi&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
@@ -53,7 +53,7 @@
   </style>
 </head>
 <body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
-  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col bg-light-surface dark:bg-dark-surface relative pb-24">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col bg-light-surface dark:bg-dark-surface relative pb-28">
 
     <!-- Top App Bar (Android Material 3) -->
     <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-md anim-fade-up">
@@ -71,10 +71,10 @@
           id="member-notif-btn"
           href="../notifications/Notifications.html"
           aria-label="Open notifications"
-          class="relative inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/40 text-light-on-surface dark:text-dark-on-surface shadow-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high"
+          class="relative inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/40 text-light-on-surface dark:text-dark-on-surface shadow-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-transform duration-200 active:scale-95"
         >
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
-          <span class="absolute top-3 right-3 w-2 h-2 rounded-full bg-light-error dark:bg-dark-error" aria-hidden="true"></span>
+          <span class="absolute top-3 right-3 w-2 h-2 rounded-full bg-light-error dark:bg-dark-error animate-pulse" aria-hidden="true"></span>
         </a>
 
         <!-- COMPONENT: avatar-image -->
@@ -85,7 +85,7 @@
           data-component-type="avatar"
           data-component-variant="image"
           aria-label="Maya Kapoor profile"
-          class="w-12 h-12 rounded-full overflow-hidden bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant/40 dark:border-dark-outline-variant/40 shrink-0"
+          class="w-12 h-12 rounded-full overflow-hidden bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant/40 dark:border-dark-outline-variant/40 shrink-0 transition-transform duration-200 active:scale-95"
         >
           <img src="../../images/avatar_maya.jpg" alt="Maya Kapoor" class="w-full h-full object-cover" />
         </a>
@@ -140,7 +140,7 @@
               <div class="relative aspect-[4/3] w-full overflow-hidden bg-light-surface-container dark:bg-dark-surface-container-high">
                 <img src="../../images/highlight_architecture.jpg" alt="Civic Geometry cover" class="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105" />
                 <div class="absolute top-gutter-sm left-gutter-sm right-gutter-sm flex items-center justify-between gap-gutter-xs">
-                  <span class="rounded-full bg-accent-lime text-on-accent-lime px-gutter-sm py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Architecture</span>
+                  <span class="rounded-full bg-accent-mono text-on-accent-mono px-gutter-sm py-0.5 font-label text-label-sm dark:bg-dark-primary dark:text-dark-on-primary" data-design-text-token="label-sm">Architecture</span>
                   <span class="rounded-full bg-light-surface-container-lowest/90 dark:bg-dark-surface-container/90 text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-0.5 font-mono text-mono-sm" data-design-text-token="mono-sm">12</span>
                 </div>
               </div>
@@ -206,7 +206,7 @@
               <div class="relative aspect-[4/3] w-full overflow-hidden bg-light-surface-container dark:bg-dark-surface-container-high">
                 <img src="../../images/highlight_macro_botanical.jpg" alt="Botanical Light cover" class="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105" />
                 <div class="absolute top-gutter-sm left-gutter-sm right-gutter-sm flex items-center justify-between gap-gutter-xs">
-                  <span class="rounded-full bg-accent-lime text-on-accent-lime px-gutter-sm py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Macro</span>
+                  <span class="rounded-full bg-accent-mono text-on-accent-mono px-gutter-sm py-0.5 font-label text-label-sm dark:bg-dark-primary dark:text-dark-on-primary" data-design-text-token="label-sm">Macro</span>
                   <span class="rounded-full bg-light-surface-container-lowest/90 dark:bg-dark-surface-container/90 text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-0.5 font-mono text-mono-sm" data-design-text-token="mono-sm">09</span>
                 </div>
               </div>
@@ -233,12 +233,22 @@
 
       <!-- Community Clicks Grid -->
       <section data-gallery-section="clicks" class="flex flex-col gap-gutter-md anim-fade-up anim-delay-2" aria-label="Community Clicks">
-        <div class="flex items-baseline justify-between">
-          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Community Clicks</h2>
-          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Last 7 days</span>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Community Clicks</h2>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Last 7 days</span>
+          </div>
+          <button
+            type="button"
+            onclick="openSubmitFrameModal()"
+            class="inline-flex items-center gap-1.5 min-h-[48px] rounded-full bg-accent-mono text-on-accent-mono dark:bg-dark-primary dark:text-dark-on-primary px-gutter-md font-label text-label-sm shrink-0 transition-transform duration-200 active:scale-95"
+          >
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_photo_alternate</span>
+            <span>Submit Frame</span>
+          </button>
         </div>
 
-        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+        <div id="community-clicks-grid" class="grid grid-cols-2 gap-gutter-md items-stretch">
           <!-- Photo 1 -->
           <button
             type="button"
@@ -387,7 +397,7 @@
           <div class="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-light-surface-container-low dark:bg-dark-surface-container-low shadow-sm">
             <img id="pd-cover-img" src="" alt="" class="w-full h-full object-cover" />
             <div class="absolute top-gutter-md left-gutter-md right-gutter-md flex items-center justify-between">
-              <span id="pd-category" class="rounded-full bg-accent-lime text-on-accent-lime px-gutter-md py-gutter-xs font-label text-label-sm"></span>
+              <span id="pd-category" class="rounded-full bg-accent-mono text-on-accent-mono px-gutter-md py-gutter-xs font-label text-label-sm dark:bg-dark-primary dark:text-dark-on-primary"></span>
               <span id="pd-count" class="rounded-full bg-light-surface-container-lowest/90 dark:bg-dark-surface-container/90 text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-xs font-mono text-mono-sm"></span>
             </div>
           </div>
@@ -415,7 +425,7 @@
     </div>
 
     <!-- Photo Detail Lightbox Modal -->
-    <div id="photo-modal" hidden class="fixed inset-0 z-50 bg-light-primary/85 dark:bg-dark-surface-container-lowest/90 flex items-end justify-center p-gutter-lg">
+    <div id="photo-modal" hidden onclick="if (event.target === this) closePhotoModal();" class="fixed inset-0 z-50 bg-light-primary/85 dark:bg-dark-surface-container-lowest/90 flex items-end justify-center p-gutter-lg">
       <div class="w-full max-w-sm rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container overflow-hidden shadow-xl flex flex-col anim-sheet-up">
         <div class="relative aspect-[3/4] max-h-80 w-full bg-light-surface-container-low dark:bg-dark-surface-container-low">
           <img id="modal-photo-img" src="" alt="" class="w-full h-full object-cover" />
@@ -481,41 +491,88 @@
       </div>
     </div>
 
-    <!-- Android Material 3 Navigation Bar -->
+    <!-- Submit Frame Bottom Sheet -->
+    <div id="submit-frame-modal" hidden onclick="if (event.target === this) closeSubmitFrameModal();" class="fixed inset-0 z-50 bg-light-primary/85 dark:bg-dark-surface-container-lowest/90 flex items-end justify-center p-gutter-lg">
+      <div class="w-full max-w-sm rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container overflow-hidden shadow-xl flex flex-col anim-sheet-up max-h-[90vh] overflow-y-auto">
+        <div class="p-gutter-lg flex items-center justify-between gap-gutter-md border-b border-light-outline-variant/20 dark:border-dark-outline-variant/20">
+          <div class="flex flex-col">
+            <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Submit Frame</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Add to Community Clicks</p>
+          </div>
+          <button
+            type="button"
+            onclick="closeSubmitFrameModal()"
+            aria-label="Close submit frame"
+            class="w-12 h-12 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0 transition-transform duration-200 active:scale-95"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form onsubmit="event.preventDefault(); submitCommunityFrame();" class="p-gutter-lg flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Frame Title</span>
+            <input id="sf-title" type="text" required minlength="3" maxlength="60" placeholder="e.g. Dusk Over Station Road" class="w-full min-h-[48px] rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-light-surface-container-low dark:bg-dark-surface-container-high px-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface" />
+          </label>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Category</span>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <button type="button" onclick="selectSubmitCategory('Street', this)" aria-pressed="true" class="sf-cat-btn min-h-[40px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-md font-label text-label-sm">Street</button>
+              <button type="button" onclick="selectSubmitCategory('Portraits', this)" aria-pressed="false" class="sf-cat-btn min-h-[40px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-md font-label text-label-sm">Portraits</button>
+              <button type="button" onclick="selectSubmitCategory('Architecture', this)" aria-pressed="false" class="sf-cat-btn min-h-[40px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-md font-label text-label-sm">Architecture</button>
+              <button type="button" onclick="selectSubmitCategory('Macro', this)" aria-pressed="false" class="sf-cat-btn min-h-[40px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-md font-label text-label-sm">Macro</button>
+            </div>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Camera / EXIF Note</span>
+            <input id="sf-exif" type="text" required minlength="3" maxlength="100" placeholder="e.g. 35mm f/2 · Portra 400" class="w-full min-h-[48px] rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-light-surface-container-low dark:bg-dark-surface-container-high px-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface" />
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Upload Image (optional in demo)</span>
+            <input id="sf-file" type="file" accept="image/*" class="w-full text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:font-label file:text-label-sm file:bg-light-surface-container file:text-light-on-surface dark:file:bg-dark-surface-container-high dark:file:text-dark-on-surface" />
+          </label>
+
+          <button type="submit" class="w-full min-h-[48px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-transform duration-200 active:scale-95">Publish to Gallery</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Floating Pill Navigation Bar -->
     <nav
       aria-label="Primary navigation"
-      class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-40 bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant/20 dark:border-dark-outline-variant/20 px-gutter-sm pt-gutter-sm pb-[max(8px,env(safe-area-inset-bottom))] flex items-center justify-around"
+      class="fixed bottom-4 inset-x-4 max-w-[408px] mx-auto z-40 rounded-full backdrop-blur-xl bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-high/90 border border-light-outline-variant/25 dark:border-dark-outline-variant/30 shadow-[0_8px_30px_rgba(0,0,0,0.12)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.45)] p-1.5"
     >
-      <a href="../home/Home.html" aria-label="Home" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
-        <span class="w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
-        </span>
-        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
-      </a>
-      <a href="../events/Events.html" aria-label="Events" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
-        <span class="w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
-        </span>
-        <span class="font-label text-label-sm" data-design-text-token="label-sm">Events</span>
-      </a>
-      <a href="../highlights/Highlights.html" aria-label="Gallery" aria-current="page" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface dark:text-dark-on-surface">
-        <span class="w-14 h-8 rounded-full bg-accent-lime text-on-accent-lime flex items-center justify-center transition-all duration-300 ease-out">
-          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">photo_library</span>
-        </span>
-        <span class="font-label text-label-sm" data-design-text-token="label-sm">Gallery</span>
-      </a>
-      <a href="../creators/Creators.html" aria-label="Directory" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
-        <span class="w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
-        </span>
-        <span class="font-label text-label-sm" data-design-text-token="label-sm">Directory</span>
-      </a>
-      <a href="../profile/Profile.html" aria-label="Profile" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
-        <span class="w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
-        </span>
-        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
-      </a>
+      <div class="relative grid grid-cols-5 items-center">
+        <span
+          id="nav-sliding-pill"
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-y-0 left-0 w-1/5 rounded-full bg-accent-mono dark:bg-dark-primary shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+          style="transform: translateX(200%);"
+        ></span>
+        <a href="../home/Home.html" aria-label="Home" class="relative z-10 min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-200 active:scale-95">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span class="font-label text-[11px] font-medium leading-none">Home</span>
+        </a>
+        <a href="../events/Events.html" aria-label="Events" class="relative z-10 min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-200 active:scale-95">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+          <span class="font-label text-[11px] font-medium leading-none">Events</span>
+        </a>
+        <a href="../highlights/Highlights.html" aria-label="Gallery" aria-current="page" class="relative z-10 min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-full text-on-accent-mono dark:text-dark-on-primary transition-colors duration-200 active:scale-95">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">photo_library</span>
+          <span class="font-label text-[11px] font-semibold leading-none">Gallery</span>
+        </a>
+        <a href="../creators/Creators.html" aria-label="Directory" class="relative z-10 min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-200 active:scale-95">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          <span class="font-label text-[11px] font-medium leading-none">Directory</span>
+        </a>
+        <a href="../profile/Profile.html" aria-label="Profile" class="relative z-10 min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-200 active:scale-95">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span class="font-label text-[11px] font-medium leading-none">Profile</span>
+        </a>
+      </div>
     </nav>
 
   </div>
@@ -523,6 +580,7 @@
   <script>
     let activeCredit = '';
     let savedScrollY = 0;
+    let copyCreditTimer = null;
 
     (function initSession() {
       const isGuest = localStorage.getItem('pixhub-session') === 'guest';
@@ -578,11 +636,13 @@
       document.getElementById('pd-cover-img').alt = title;
       document.getElementById('pd-desc').textContent = desc;
       document.getElementById('project-detail-view').hidden = false;
+      document.body.style.overflow = 'hidden';
       window.scrollTo(0, 0);
     }
 
     function closeProjectDetail() {
       document.getElementById('project-detail-view').hidden = true;
+      document.body.style.overflow = '';
       window.scrollTo(0, savedScrollY);
     }
 
@@ -602,10 +662,12 @@
       followBtn.textContent = 'Follow';
       followBtn.className = 'min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface px-gutter-md font-label text-label-sm transition-colors duration-state-change';
       document.getElementById('photo-modal').hidden = false;
+      document.body.style.overflow = 'hidden';
     }
 
     function closePhotoModal() {
       document.getElementById('photo-modal').hidden = true;
+      document.body.style.overflow = '';
       window.scrollTo(0, savedScrollY);
     }
 
@@ -618,7 +680,7 @@
       } else {
         btn.setAttribute('aria-pressed', 'true');
         btn.textContent = 'Following';
-        btn.className = 'min-h-[48px] rounded-full bg-accent-lime text-on-accent-lime px-gutter-md font-label text-label-sm transition-colors duration-state-change';
+        btn.className = 'min-h-[48px] rounded-full bg-accent-mono text-on-accent-mono dark:bg-dark-primary dark:text-dark-on-primary px-gutter-md font-label text-label-sm transition-all duration-200 active:scale-95';
       }
     }
 
@@ -628,10 +690,116 @@
       }
       const label = document.getElementById('copy-credit-label');
       label.textContent = 'Copied';
-      setTimeout(() => {
+      if (copyCreditTimer) clearTimeout(copyCreditTimer);
+      copyCreditTimer = setTimeout(() => {
         label.textContent = 'Copy credit';
+        copyCreditTimer = null;
       }, 1600);
     }
+
+    let activeSubmitCat = 'Street';
+
+    function openSubmitFrameModal() {
+      savedScrollY = window.scrollY;
+      document.getElementById('submit-frame-modal').hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSubmitFrameModal() {
+      document.getElementById('submit-frame-modal').hidden = true;
+      document.body.style.overflow = '';
+      window.scrollTo(0, savedScrollY);
+    }
+
+    function selectSubmitCategory(cat, btn) {
+      activeSubmitCat = cat;
+      document.querySelectorAll('.sf-cat-btn').forEach(function (b) {
+        const isMatch = b === btn;
+        b.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        b.className = isMatch
+          ? 'sf-cat-btn min-h-[40px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-md font-label text-label-sm'
+          : 'sf-cat-btn min-h-[40px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-md font-label text-label-sm';
+      });
+    }
+
+    function submitCommunityFrame() {
+      const titleInput = document.getElementById('sf-title');
+      const exifInput = document.getElementById('sf-exif');
+      const fileInput = document.getElementById('sf-file');
+      const grid = document.getElementById('community-clicks-grid');
+      if (!titleInput || !exifInput || !grid) return;
+
+      const title = titleInput.value.trim() || 'Untitled Frame';
+      const exif = exifInput.value.trim() || '35mm · Community Submission';
+      const sampleMap = {
+        Street: '../../images/highlight_street_rain.jpg',
+        Portraits: '../../images/highlight_portrait.jpg',
+        Architecture: '../../images/highlight_architecture.jpg',
+        Macro: '../../images/highlight_macro_botanical.jpg'
+      };
+      let imgSrc = sampleMap[activeSubmitCat] || '../../images/event_photowalk.jpg';
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        imgSrc = URL.createObjectURL(fileInput.files[0]);
+      }
+
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'group text-left rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden flex flex-col h-full transition-transform duration-200 ease-out active:scale-95';
+      card.onclick = function () {
+        openPhotoModal(imgSrc, title, '@maya_k · Maya Kapoor', exif + ' (' + activeSubmitCat + ')');
+      };
+      card.innerHTML =
+        '<div class="aspect-[3/4] w-full overflow-hidden bg-light-surface-container dark:bg-dark-surface-container-high">' +
+          '<img src="' + imgSrc + '" alt="' + title.replace(/"/g, '&quot;') + ' by Maya Kapoor" class="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105" />' +
+        '</div>' +
+        '<div class="p-gutter-md flex flex-col gap-gutter-xs">' +
+          '<h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate">' + title.replace(/</g, '&lt;') + '</h3>' +
+          '<p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">by @maya_k</p>' +
+        '</div>';
+
+      grid.prepend(card);
+      titleInput.value = '';
+      exifInput.value = '';
+      if (fileInput) fileInput.value = '';
+      closeSubmitFrameModal();
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('photo-modal');
+        const detail = document.getElementById('project-detail-view');
+        const submitModal = document.getElementById('submit-frame-modal');
+        if (modal && !modal.hidden) closePhotoModal();
+        if (detail && !detail.hidden) closeProjectDetail();
+        if (submitModal && !submitModal.hidden) closeSubmitFrameModal();
+      }
+    });
+
+    (function initFloatingNav() {
+      const activeIdx = 2;
+      const pill = document.getElementById('nav-sliding-pill');
+      if (pill) {
+        const prev = sessionStorage.getItem('pixhub-nav-idx');
+        if (prev !== null && Number(prev) !== activeIdx) {
+          pill.style.transition = 'none';
+          pill.style.transform = 'translateX(' + (Number(prev) * 100) + '%)';
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              pill.style.transition = '';
+              pill.style.transform = 'translateX(' + (activeIdx * 100) + '%)';
+            });
+          });
+        } else {
+          pill.style.transform = 'translateX(' + (activeIdx * 100) + '%)';
+        }
+      }
+      document.querySelectorAll('nav[aria-label="Primary navigation"] a').forEach(function (link, idx) {
+        link.addEventListener('click', function () {
+          sessionStorage.setItem('pixhub-nav-idx', String(activeIdx));
+          if (pill) pill.style.transform = 'translateX(' + (idx * 100) + '%)';
+        });
+      });
+    })();
   </script>
 </body>
 </html>

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -26,12 +27,15 @@ class PiXAppState extends ChangeNotifier {
   List<CommunityClick> clicks = [];
   List<CreatorMember> creators = [];
   List<TeamMemberItem> team = [];
+  List<ClubDocument> documents = [];
   List<MemberInquiry> inquiries = [];
+  String verificationStatus = 'none';
   Set<String> savedEventIds = {};
   Set<String> followedCreatorIds = {};
   Set<String> readNotifIds = {};
   String adminPreviewRole = 'Core Member';
   String? lastOtp;
+  StreamSubscription<AuthState>? _authSub;
 
   bool get isGuest => session == SessionMode.guest;
   bool get isMember => session == SessionMode.member;
@@ -99,6 +103,14 @@ class PiXAppState extends ChangeNotifier {
     readNotifIds = (prefs.getStringList('pixhub-read-notifs') ?? []).toSet();
 
     await api.initSupabaseFromBackend();
+    if (api.isSupabaseReady) {
+      _authSub?.cancel();
+      _authSub = Supabase.instance.client.auth.onAuthStateChange.listen((data) {
+        if (data.event == AuthChangeEvent.signedIn && data.session != null) {
+          refreshBootstrap();
+        }
+      });
+    }
     await refreshPublicData();
 
     if (api.isSupabaseReady && Supabase.instance.client.auth.currentSession != null) {
@@ -123,6 +135,7 @@ class PiXAppState extends ChangeNotifier {
       api.fetchGalleryAndInstagram(),
       api.fetchCreators(),
       api.fetchTeamDirectory(),
+      api.fetchDocuments(),
     ]);
     backendHealthy = results[0] as bool;
     stats = results[1] as ClubStats?;
@@ -135,6 +148,7 @@ class PiXAppState extends ChangeNotifier {
     clicks = gal.clicks;
     creators = results[6] as List<CreatorMember>;
     team = results[7] as List<TeamMemberItem>;
+    documents = results[8] as List<ClubDocument>;
     loading = false;
     notifyListeners();
   }
@@ -152,6 +166,8 @@ class PiXAppState extends ChangeNotifier {
     if (boot.profile!.isAdmin || boot.profile!.isOwner) {
       inquiries = await api.fetchInquiries();
     }
+    final ver = await api.fetchVerificationStatus();
+    verificationStatus = ver.verified ? 'verified' : ver.status;
     notifyListeners();
   }
 
@@ -247,5 +263,11 @@ class PiXAppState extends ChangeNotifier {
       notifyListeners();
     }
     return otp;
+  }
+
+  @override
+  void dispose() {
+    _authSub?.cancel();
+    super.dispose();
   }
 }

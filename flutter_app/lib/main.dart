@@ -9,6 +9,7 @@ import 'screens/profile_screen.dart';
 import 'services/update_service.dart';
 import 'state/app_state.dart';
 import 'theme/pixhub_theme.dart';
+import 'widgets/glass_nav_bar.dart';
 import 'widgets/update_dialog.dart';
 
 void main() {
@@ -75,7 +76,7 @@ class _SplashView extends StatelessWidget {
             const SizedBox(height: 16),
             Text('PiXHub', style: PiXType.displayLgMobile(Colors.white)),
             const SizedBox(height: 20),
-            const CircularProgressIndicator(color: PiXColors.accentLime),
+            const CircularProgressIndicator(color: Colors.white),
           ],
         ),
       ),
@@ -118,6 +119,7 @@ class _MainShellState extends State<_MainShell> {
 
     return Scaffold(
       backgroundColor: cs.surface,
+      extendBody: true,
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 460),
@@ -127,48 +129,9 @@ class _MainShellState extends State<_MainShell> {
           ),
         ),
       ),
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: cs.surfaceContainer,
-          border: Border(top: BorderSide(color: cs.outlineVariant.withValues(alpha: 0.2))),
-        ),
-        child: Center(
-          heightFactor: 1,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 460),
-            child: NavigationBar(
-              selectedIndex: appState.currentTab,
-              onDestinationSelected: appState.setTab,
-              destinations: const [
-                NavigationDestination(
-                  icon: Icon(Icons.home_outlined),
-                  selectedIcon: Icon(Icons.home),
-                  label: 'Home',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.calendar_month_outlined),
-                  selectedIcon: Icon(Icons.calendar_month),
-                  label: 'Events',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.photo_library_outlined),
-                  selectedIcon: Icon(Icons.photo_library),
-                  label: 'Gallery',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.group_outlined),
-                  selectedIcon: Icon(Icons.group),
-                  label: 'Directory',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.person_outline),
-                  selectedIcon: Icon(Icons.person),
-                  label: 'Profile',
-                ),
-              ],
-            ),
-          ),
-        ),
+      bottomNavigationBar: GlassSlidingNavBar(
+        currentIndex: appState.currentTab,
+        onTap: appState.setTab,
       ),
     );
   }

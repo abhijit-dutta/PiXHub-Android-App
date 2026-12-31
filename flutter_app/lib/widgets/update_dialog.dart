@@ -60,12 +60,12 @@ class _UpdateDialogState extends State<_UpdateDialog> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             decoration: BoxDecoration(
-              color: PiXColors.accentLime,
+              color: PiXColors.accentOf(context),
               borderRadius: BorderRadius.circular(999),
             ),
             child: Text(
               'v${widget.info.currentVersion} → v${widget.info.latestVersion}',
-              style: PiXType.monoSm(PiXColors.onAccentLime).copyWith(fontSize: 11),
+              style: PiXType.monoSm(PiXColors.onAccentOf(context)).copyWith(fontSize: 11),
             ),
           ),
           const SizedBox(height: 10),
@@ -86,7 +86,7 @@ class _UpdateDialogState extends State<_UpdateDialog> {
             const SizedBox(height: 18),
             LinearProgressIndicator(
               value: _progress > 0 ? _progress : null,
-              color: PiXColors.accentLime,
+              color: PiXColors.accentOf(context),
               backgroundColor: cs.surfaceContainer,
               borderRadius: BorderRadius.circular(999),
               minHeight: 8,
@@ -111,8 +111,8 @@ class _UpdateDialogState extends State<_UpdateDialog> {
           ),
         FilledButton.icon(
           style: FilledButton.styleFrom(
-            backgroundColor: PiXColors.accentLime,
-            foregroundColor: PiXColors.onAccentLime,
+            backgroundColor: PiXColors.accentOf(context),
+            foregroundColor: PiXColors.onAccentOf(context),
             shape: const StadiumBorder(),
           ),
           onPressed: _downloading ? null : _startUpdate,

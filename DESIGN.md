@@ -1,22 +1,22 @@
 ---
 name: "PiXHub Editorial Studio"
-description: "A crisp, photography-first mobile design system for the PiXHub club companion app, pairing obsidian charcoal surfaces with luminous studio white and electric chartreuse accents."
+description: "A crisp, photography-first mobile design system for the PiXHub club companion app, pairing obsidian black and pure studio white monochrome accents with airy tonal surfaces."
 ---
 
 ## Overview
 
-PiXHub is the mobile companion for the PiXelance photography and creators club. The design system balances editorial gallery restraint with vibrant community energy: clean, airy light-mode canvases let photography and creator portfolios breathe, while high-contrast obsidian pills, floating navigation docks, and electric chartreuse highlights anchor primary actions.
+PiXHub is the mobile companion for the PiXelance photography and creators club. The design system balances editorial gallery restraint with fluid motion: clean, airy light-mode canvases let photography and creator portfolios breathe, while high-contrast obsidian black and pure studio white monochrome pills, glassmorphic navigation docks, and tactile micro-animations anchor primary actions.
 
 The target audience includes student and independent photographers, visual creators, and club executives managing events, galleries, and member profiles on the go.
 
 ## Colors
 
-The palette pairs deep obsidian charcoal (`#18181B`) and pure studio white (`#FFFFFF`) with warm alabaster surfaces (`#FDF8F8`, `#F7F3F2`) so photography remains the dominant color source. An electric chartreuse accent (`#B6F52B`) is reserved for featured creator badges, live status indicators, and key club highlights, while a studio blush tone (`#F5B8C8`) supports the launch and onboarding hero.
+The palette pairs deep obsidian black (`#18181B`) and pure studio white (`#FFFFFF`) with clean alabaster surfaces (`#FDF8F8`, `#F7F3F2`) so photography remains the dominant color source. Primary CTAs, featured badges, and active navigation pills use high-contrast monochrome black in light mode and crisp studio white in dark mode, while a studio blush tone (`#F5B8C8`) supports the launch and onboarding hero.
 
 ```yaml
 colors:
-  accent-lime: "#B6F52B"
-  on-accent-lime: "#18181B"
+  accent-mono: "#18181B"
+  on-accent-mono: "#FFFFFF"
   hero-blush: "#F5B8C8"
   hero-scrim: "#2A1F24"
   success: "#15803D"
@@ -61,7 +61,7 @@ colors:
     shadow: "#000000"
     scrim: "#000000"
   dark:
-    primary: "#C8C5CA"
+    primary: "#FFFFFF"
     on-primary: "#18181B"
     primary-container: "#303033"
     on-primary-container: "#F4F0EF"
@@ -101,94 +101,94 @@ colors:
 
 ## Typography
 
-PiXHub pairs **Alatsi** for geometric, high-impact headlines and greetings with **Instrument Sans** for clean, legible body copy, metadata, and navigation labels. **Spline Sans Mono** is used for event dates, registration codes, and camera EXIF metadata.
+PiXHub pairs **Plus Jakarta Sans** (`700`) for crisp, modern geometric headlines and greetings with **Inter** for ultra-clean body copy, metadata, and navigation labels. **JetBrains Mono** is used for event dates, registration codes, and camera EXIF metadata.
 
 ```yaml
 typography:
   display-lg:
-    fontFamily: "Alatsi"
+    fontFamily: "Plus Jakarta Sans"
     fontSize: 40px
-    fontWeight: 400
+    fontWeight: 700
     lineHeight: 44px
-    letterSpacing: -0.5px
+    letterSpacing: -0.8px
   display-lg-mobile:
-    fontFamily: "Alatsi"
+    fontFamily: "Plus Jakarta Sans"
     fontSize: 32px
-    fontWeight: 400
+    fontWeight: 700
     lineHeight: 36px
-    letterSpacing: -0.4px
+    letterSpacing: -0.6px
   headline-lg:
-    fontFamily: "Alatsi"
+    fontFamily: "Plus Jakarta Sans"
     fontSize: 34px
-    fontWeight: 400
+    fontWeight: 700
     lineHeight: 40px
-    letterSpacing: -0.3px
+    letterSpacing: -0.6px
   headline-lg-mobile:
-    fontFamily: "Alatsi"
+    fontFamily: "Plus Jakarta Sans"
     fontSize: 26px
-    fontWeight: 400
+    fontWeight: 700
     lineHeight: 32px
-    letterSpacing: -0.2px
+    letterSpacing: -0.5px
   headline-md:
-    fontFamily: "Alatsi"
+    fontFamily: "Plus Jakarta Sans"
     fontSize: 22px
-    fontWeight: 400
+    fontWeight: 700
     lineHeight: 28px
-    letterSpacing: -0.1px
+    letterSpacing: -0.3px
   title-lg:
-    fontFamily: "Instrument Sans"
+    fontFamily: "Inter"
     fontSize: 18px
     fontWeight: 600
     lineHeight: 24px
-    letterSpacing: 0px
+    letterSpacing: -0.2px
   title-md:
-    fontFamily: "Instrument Sans"
+    fontFamily: "Inter"
     fontSize: 16px
     fontWeight: 600
     lineHeight: 22px
-    letterSpacing: 0px
+    letterSpacing: -0.1px
   body-lg:
-    fontFamily: "Instrument Sans"
+    fontFamily: "Inter"
     fontSize: 16px
     fontWeight: 400
     lineHeight: 24px
     letterSpacing: 0px
   body-md:
-    fontFamily: "Instrument Sans"
+    fontFamily: "Inter"
     fontWeight: 400
     fontSize: 14px
     lineHeight: 20px
-    letterSpacing: 0.1px
+    letterSpacing: 0px
   body-sm:
-    fontFamily: "Instrument Sans"
+    fontFamily: "Inter"
     fontSize: 12px
     fontWeight: 400
     lineHeight: 16px
     letterSpacing: 0.1px
   label-lg:
-    fontFamily: "Instrument Sans"
+    fontFamily: "Inter"
     fontSize: 14px
     fontWeight: 600
     lineHeight: 20px
-    letterSpacing: 0.1px
+    letterSpacing: 0px
   label-md:
-    fontFamily: "Instrument Sans"
+    fontFamily: "Inter"
     fontSize: 12px
     fontWeight: 600
     lineHeight: 16px
-    letterSpacing: 0.2px
+    letterSpacing: 0.1px
   label-sm:
-    fontFamily: "Instrument Sans"
+    fontFamily: "Inter"
     fontSize: 12px
     fontWeight: 500
     lineHeight: 14px
-    letterSpacing: 0.2px
+    letterSpacing: 0.1px
   mono-sm:
-    fontFamily: "Spline Sans Mono"
+    fontFamily: "JetBrains Mono"
     fontSize: 12px
     fontWeight: 500
     lineHeight: 16px
-    letterSpacing: 0.3px
+    letterSpacing: 0.2px
 ```
 
 ## Layout & Spacing

@@ -19,6 +19,9 @@ class _LaunchLoginScreenState extends State<LaunchLoginScreen> {
   bool _obscure = true;
   String? _feedback;
   bool _isError = false;
+  String? _usernameMsg;
+  bool _usernameOk = true;
+  bool _sysIdLocked = false;
 
   final _nameCtrl = TextEditingController();
   final _userCtrl = TextEditingController();
@@ -55,6 +58,19 @@ class _LaunchLoginScreenState extends State<LaunchLoginScreen> {
       _feedback = msg;
       _isError = error;
     });
+  }
+
+  Future<void> _handleGoogleSignIn() async {
+    setState(() {
+      _loading = true;
+      _feedback = null;
+    });
+    final res = await widget.appState.api.signInWithGoogle();
+    if (!mounted) return;
+    setState(() => _loading = false);
+    if (!res.ok) {
+      _showMsg(res.error ?? 'Google sign-in failed.');
+    }
   }
 
   Future<void> _handleSignIn() async {
@@ -417,19 +433,34 @@ class _LaunchLoginScreenState extends State<LaunchLoginScreen> {
                               minimumSize: const Size.fromHeight(48),
                               shape: const StadiumBorder(),
                             ),
-                            onPressed: () => _openLegalSheet(
-                              'Google Sign-In',
-                              'Email/Password and Email OTP are connected live to your PiXelance Supabase Auth. To enable native Google OAuth redirect, add pixhub:// in Supabase Auth → URL Configuration.',
-                            ),
+                            onPressed: _loading ? null : _handleGoogleSignIn,
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 const PiXGoogleIcon(size: 20),
                                 const SizedBox(width: 10),
-                                Text('Continue with Google', style: PiXType.labelLg(cs.onSurface)),
+                                Text(
+                                  _loading ? 'Connecting to Google…' : 'Continue with Google',
+                                  style: PiXType.labelLg(cs.onSurface),
+                                ),
                               ],
                             ),
                           ),
+                          if (_feedback != null) ...[
+                            const SizedBox(height: 10),
+                            Container(
+                              padding: const EdgeInsets.all(10),
+                              decoration: BoxDecoration(
+                                color: _isError ? cs.errorContainer : const Color(0xFFDCFCE7),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Text(
+                                _feedback!,
+                                textAlign: TextAlign.center,
+                                style: PiXType.bodySm(_isError ? cs.onErrorContainer : PiXColors.success),
+                              ),
+                            ),
+                          ],
                           const SizedBox(height: 12),
                           Text(
                             'Sign in with your PiXelance club account.',
@@ -495,10 +526,10 @@ class _LaunchLoginScreenState extends State<LaunchLoginScreen> {
                                 Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                                   decoration: BoxDecoration(
-                                    color: PiXColors.accentLime,
+                                    color: PiXColors.accentOf(context),
                                     borderRadius: BorderRadius.circular(999),
                                   ),
-                                  child: Text('STEP 2/2', style: PiXType.monoSm(PiXColors.onAccentLime)),
+                                  child: Text('STEP 2/2', style: PiXType.monoSm(PiXColors.onAccentOf(context))),
                                 ),
                             ],
                           ),
@@ -605,7 +636,31 @@ class _LaunchLoginScreenState extends State<LaunchLoginScreen> {
                           ] else if (_view == _AuthView.signup) ...[
                             _field(label: 'Full Name', controller: _nameCtrl, icon: Icons.person_outline),
                             const SizedBox(height: 10),
-                            _field(label: 'Username (3–20 chars)', controller: _userCtrl, icon: Icons.alternate_email),
+                            _field(
+                              label: _usernameMsg != null ? 'Username · $_usernameMsg' : 'Username (3–20 chars)',
+                              controller: _userCtrl,
+                              icon: Icons.alternate_email,
+                              suffix: IconButton(
+                                tooltip: 'Check availability',
+                                icon: Icon(
+                                  _usernameMsg == null
+                                      ? Icons.search
+                                      : (_usernameOk ? Icons.check_circle : Icons.error_outline),
+                                  size: 20,
+                                  color: _usernameMsg == null
+                                      ? cs.onSurfaceVariant
+                                      : (_usernameOk ? PiXColors.success : cs.error),
+                                ),
+                                onPressed: () async {
+                                  final r = await widget.appState.api.checkUsername(_userCtrl.text);
+                                  if (!mounted) return;
+                                  setState(() {
+                                    _usernameOk = r.available;
+                                    _usernameMsg = r.message;
+                                  });
+                                },
+                              ),
+                            ),
                             const SizedBox(height: 10),
                             _field(label: 'Email', controller: _emailCtrl, icon: Icons.mail_outline, keyboard: TextInputType.emailAddress),
                             const SizedBox(height: 10),
@@ -620,7 +675,7 @@ class _LaunchLoginScreenState extends State<LaunchLoginScreen> {
                                 minimumSize: const Size.fromHeight(48),
                                 shape: const StadiumBorder(),
                               ),
-                              onPressed: () {
+                              onPressed: () async {
                                 if (_nameCtrl.text.trim().isEmpty || _userCtrl.text.trim().isEmpty || _emailCtrl.text.trim().isEmpty) {
                                   _showMsg('Please fill in name, username, and email.');
                                   return;
@@ -628,6 +683,35 @@ class _LaunchLoginScreenState extends State<LaunchLoginScreen> {
                                 if (_passCtrl.text != _confirmCtrl.text) {
                                   _showMsg('Passwords do not match.');
                                   return;
+                                }
+                                final uCheck = await widget.appState.api.checkUsername(_userCtrl.text);
+                                if (!mounted) return;
+                                setState(() {
+                                  _usernameOk = uCheck.available;
+                                  _usernameMsg = uCheck.message;
+                                });
+                                if (!uCheck.available) {
+                                  _showMsg('Username unavailable: ${uCheck.message}');
+                                  return;
+                                }
+                                final cls = await widget.appState.api.classifyEmail(_emailCtrl.text);
+                                if (!mounted) return;
+                                if (cls != null) {
+                                  if (cls.exists) {
+                                    _showMsg(cls.existsMessage.isNotEmpty
+                                        ? cls.existsMessage
+                                        : 'An account with this email already exists.');
+                                    return;
+                                  }
+                                  if (cls.userType == 'sharda_student') {
+                                    _affiliation = 'Sharda Student';
+                                  } else if (cls.userType == 'sharda_employee') {
+                                    _affiliation = 'Sharda Employee';
+                                  }
+                                  if (cls.systemId.isNotEmpty) {
+                                    _sysIdCtrl.text = cls.systemId;
+                                    _sysIdLocked = cls.systemIdReadonly;
+                                  }
                                 }
                                 setState(() {
                                   _feedback = null;
@@ -652,14 +736,19 @@ class _LaunchLoginScreenState extends State<LaunchLoginScreen> {
                               }).toList(),
                             ),
                             const SizedBox(height: 12),
-                            _field(label: '10-Digit System ID', controller: _sysIdCtrl, icon: Icons.badge_outlined, keyboard: TextInputType.number),
+                            _field(
+                              label: _sysIdLocked ? '10-Digit System ID (Auto-detected)' : '10-Digit System ID',
+                              controller: _sysIdCtrl,
+                              icon: Icons.badge_outlined,
+                              keyboard: TextInputType.number,
+                            ),
                             const SizedBox(height: 10),
                             _field(label: 'Phone (+91)', controller: _phoneCtrl, icon: Icons.phone_outlined, keyboard: TextInputType.phone),
                             const SizedBox(height: 14),
                             FilledButton(
                               style: FilledButton.styleFrom(
-                                backgroundColor: PiXColors.accentLime,
-                                foregroundColor: PiXColors.onAccentLime,
+                                backgroundColor: PiXColors.accentOf(context),
+                                foregroundColor: PiXColors.onAccentOf(context),
                                 minimumSize: const Size.fromHeight(48),
                                 shape: const StadiumBorder(),
                               ),
@@ -671,8 +760,8 @@ class _LaunchLoginScreenState extends State<LaunchLoginScreen> {
                             const SizedBox(height: 14),
                             FilledButton(
                               style: FilledButton.styleFrom(
-                                backgroundColor: PiXColors.accentLime,
-                                foregroundColor: PiXColors.onAccentLime,
+                                backgroundColor: PiXColors.accentOf(context),
+                                foregroundColor: PiXColors.onAccentOf(context),
                                 minimumSize: const Size.fromHeight(48),
                                 shape: const StadiumBorder(),
                               ),
@@ -691,6 +780,30 @@ class _LaunchLoginScreenState extends State<LaunchLoginScreen> {
                               ),
                               onPressed: _loading ? null : _handleForgot,
                               child: const Text('Send Reset Link'),
+                            ),
+                            const SizedBox(height: 10),
+                            OutlinedButton(
+                              style: OutlinedButton.styleFrom(
+                                minimumSize: const Size.fromHeight(48),
+                                shape: const StadiumBorder(),
+                              ),
+                              onPressed: _loading
+                                  ? null
+                                  : () async {
+                                      if (_emailCtrl.text.trim().isEmpty) {
+                                        _showMsg('Enter your email first.');
+                                        return;
+                                      }
+                                      final res = await widget.appState.api.resendVerificationEmail(_emailCtrl.text);
+                                      if (!mounted) return;
+                                      _showMsg(
+                                        res.ok
+                                            ? 'If unverified, a verification link has been sent to your email.'
+                                            : (res.error ?? 'Could not resend verification.'),
+                                        error: !res.ok,
+                                      );
+                                    },
+                              child: const Text('Resend verification email'),
                             ),
                           ],
                         ],
