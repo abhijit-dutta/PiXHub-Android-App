@@ -58,20 +58,21 @@ class _SplashView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: PiXColors.heroScrim,
+      backgroundColor: Colors.black,
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-              decoration: BoxDecoration(
-                color: PiXColors.accentLime,
-                borderRadius: BorderRadius.circular(999),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(28),
+              child: Image.asset(
+                'assets/images/pixhub_logo.png',
+                width: 140,
+                height: 140,
+                fit: BoxFit.contain,
               ),
-              child: Text('PiXelance', style: PiXType.monoSm(PiXColors.onAccentLime)),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
             Text('PiXHub', style: PiXType.displayLgMobile(Colors.white)),
             const SizedBox(height: 20),
             const CircularProgressIndicator(color: PiXColors.accentLime),
