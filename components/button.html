@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button — PiXHub Editorial Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface p-gutter-xl max-w-5xl mx-auto font-body">
+
+  <header class="mb-section">
+    <h1 class="font-headline text-headline-lg mb-gutter-sm">Button</h1>
+    <p class="text-body-md text-light-on-surface-variant">
+      High-contrast pill and circular buttons for primary actions, social authentication, and media card controls across PiXHub.
+    </p>
+  </header>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md mb-gutter-xs">primary</h2>
+    <p class="text-body-sm text-light-on-surface-variant mb-gutter-lg">
+      Use for the single most important action on a screen or bottom sheet, such as creating an account or confirming an event RSVP.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-lg">
+      <div class="flex flex-col items-center gap-gutter-xs">
+        <span class="text-label-sm text-light-on-surface-variant">Default</span>
+        <!-- COMPONENT: button-primary -->
+        <button
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-95"
+        >
+          <span data-design-text-token="label-lg">Create new account</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-center gap-gutter-xs">
+        <span class="text-label-sm text-light-on-surface-variant">Secondary</span>
+        <!-- COMPONENT: button-secondary -->
+        <button
+          data-component-id="button-secondary"
+          data-component-type="button"
+          data-component-variant="secondary"
+          type="button"
+          class="inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-xl py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+        >
+          <span data-design-text-token="label-lg">Continue with Google</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-center gap-gutter-xs">
+        <span class="text-label-sm text-light-on-surface-variant">Disabled</span>
+        <!-- COMPONENT: button-primary-disabled -->
+        <button
+          data-component-id="button-primary-disabled"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          disabled
+          class="inline-flex items-center justify-center rounded-full bg-light-surface-container-highest text-light-on-surface-variant px-gutter-xl py-gutter-md font-label text-label-lg opacity-60 cursor-not-allowed"
+        >
+          <span data-design-text-token="label-lg">Registration closed</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md mb-gutter-xs">icon</h2>
+    <p class="text-body-sm text-light-on-surface-variant mb-gutter-lg">
+      Circular icon-only buttons for header filters, card favorites, and back navigation.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-lg">
+      <!-- COMPONENT: button-icon -->
+      <button
+        data-component-id="button-icon"
+        data-component-type="button"
+        data-component-variant="icon"
+        type="button"
+        aria-label="Filter results"
+        class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-primary text-light-on-primary transition-transform duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-95"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">tune</span>
+      </button>
+
+      <!-- COMPONENT: button-icon-surface -->
+      <button
+        data-component-id="button-icon-surface"
+        data-component-type="button"
+        data-component-variant="icon"
+        type="button"
+        aria-label="Favorite photo"
+        class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface shadow-sm border border-light-outline-variant/40 transition-transform duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-95"
+      >
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md mb-gutter-xs">with-icon</h2>
+    <p class="text-body-sm text-light-on-surface-variant mb-gutter-lg">
+      Action buttons paired with a leading or trailing icon for clear affordance.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-lg">
+      <!-- COMPONENT: button-with-icon -->
+      <button
+        data-component-id="button-with-icon"
+        data-component-type="button"
+        data-component-variant="with-icon"
+        type="button"
+        class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-accent-lime text-on-accent-lime px-gutter-lg py-gutter-sm font-label text-label-lg transition-transform duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-95"
+      >
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_available</span>
+        <span data-design-text-token="label-lg">RSVP Now</span>
+      </button>
+    </div>
+  </section>
+
+</body>
+</html>

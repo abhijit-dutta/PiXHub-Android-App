@@ -1,0 +1,1213 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PiXHub — Welcome &amp; Sign In</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <script>
+    (function () {
+      function applyTheme() {
+        const saved = localStorage.getItem('pixhub-theme') || 'system';
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = saved === 'dark' || (saved === 'system' && prefersDark);
+        document.documentElement.classList.toggle('dark', isDark);
+      }
+      applyTheme();
+      if (window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+          if ((localStorage.getItem('pixhub-theme') || 'system') === 'system') applyTheme();
+        });
+      }
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes pixhubFadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pixhubSheetUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-fade-up { animation: pixhubFadeUp 0.45s cubic-bezier(0.05, 0.7, 0.1, 1) both; }
+    .anim-sheet-up { animation: pixhubSheetUp 0.38s cubic-bezier(0.05, 0.7, 0.1, 1) 0.08s both; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-fade-up, .anim-sheet-up { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div id="auth-shell" class="min-h-dvh w-full max-w-md mx-auto flex flex-col bg-light-surface-container-lowest dark:bg-dark-surface relative">
+
+    <!-- Top Atmospheric Hero -->
+    <header class="relative w-full min-h-[260px] flex-1 flex flex-col justify-end bg-hero-blush overflow-hidden">
+      <img src="../../images/launch_hero_creator.jpg" alt="PiXelance creator holding smartphone surrounded by photography and club icons" class="absolute inset-0 w-full h-full object-cover object-top">
+      <!-- Bottom Dark Gradient Scrim for Text Legibility -->
+      <div class="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-hero-scrim via-hero-scrim/80 to-transparent pointer-events-none"></div>
+
+      <!-- Top Guest Browse Shortcut -->
+      <div class="absolute top-gutter-lg right-page-margin z-20">
+        <button type="button" id="btn-browse-guest" class="inline-flex items-center gap-gutter-xs rounded-full bg-hero-scrim/75 backdrop-blur-sm text-light-on-primary px-gutter-lg min-h-[48px] font-label text-label-sm border border-light-on-primary/20 hover:bg-hero-scrim transition-all duration-state-change active:scale-95">
+          <span>Browse as Guest</span>
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+
+      <!-- Hero Headline -->
+      <div class="relative z-10 px-page-margin pb-8 flex flex-col gap-gutter-xs anim-fade-up">
+        <h1 class="font-display text-display-lg-mobile text-light-on-primary text-balance" data-design-text-token="display-lg-mobile">
+          We Capture to Conquer
+        </h1>
+        <p class="font-body text-body-md text-light-on-primary/85 max-w-prose text-pretty" data-design-text-token="body-md">
+          Events, Gallery and Club related features all in one place.
+        </p>
+      </div>
+    </header>
+
+    <!-- Bottom Auth Sheet -->
+    <main class="relative z-20 -mt-5 shrink-0 rounded-t-3xl bg-light-surface-container-lowest dark:bg-dark-surface-container px-page-margin pt-gutter-md pb-gutter-lg flex flex-col gap-gutter-md shadow-lg anim-sheet-up">
+      <div class="w-10 h-1 rounded-full bg-light-outline-variant/50 dark:bg-dark-outline-variant/50 mx-auto" aria-hidden="true"></div>
+
+      <!-- Mode 1: Launch Entry -->
+      <section id="auth-launch-panel" class="flex flex-col gap-gutter-md" hidden>
+        <div class="grid grid-cols-12 items-center gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <button id="btn-open-signup" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="col-span-7 inline-flex items-center justify-center rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg min-h-[48px] font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-95">
+            <span data-design-text-token="label-lg">Create new account</span>
+          </button>
+
+          <button id="btn-open-login" type="button" class="col-span-5 inline-flex items-center justify-center rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface px-gutter-sm min-h-[48px] font-label text-label-md hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-highest">
+            <span data-design-text-token="label-md">Sign In</span>
+          </button>
+        </div>
+
+        <!-- OR Divider -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="h-px flex-1 bg-light-outline-variant/60 dark:bg-dark-outline-variant/60"></div>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">OR</span>
+          <div class="h-px flex-1 bg-light-outline-variant/60 dark:bg-dark-outline-variant/60"></div>
+        </div>
+
+        <!-- Google Sign-In Button -->
+        <a href="../home/Home.html?session=member" id="btn-launch-google" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-xl min-h-[48px] font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-highest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-95">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"></path>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"></path>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"></path>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"></path>
+          </svg>
+          <span data-design-text-token="label-lg">Continue with Google</span>
+        </a>
+
+        <p class="text-center font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-balance" data-design-text-token="body-sm">
+          Sign in with your PiXelance club account.
+        </p>
+      </section>
+
+      <!-- Mode 2: Email + Password / Sign Up Panel -->
+      <section id="auth-form-panel" class="flex flex-col gap-gutter-md anim-fade-up">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <button id="btn-back-launch" type="button" aria-label="Back to welcome options" class="w-12 h-12 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/50 dark:border-dark-outline-variant/50 inline-flex items-center justify-center hover:bg-light-surface-container dark:hover:bg-dark-surface-container-highest transition-transform duration-200 ease-out active:scale-90">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            </button>
+            <h2 id="auth-form-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Sign in to PiXHub</h2>
+          </div>
+        </div>
+
+        <!-- Mode Switcher Pill -->
+        <div class="grid grid-cols-2 gap-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container-high p-1" role="tablist" aria-label="Authentication mode">
+          <button type="button" id="tab-signin" role="tab" aria-selected="true" class="rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary min-h-[48px] font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Sign In</span>
+          </button>
+          <button type="button" id="tab-signup" role="tab" aria-selected="false" class="rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant min-h-[48px] font-label text-label-md transition-colors duration-state-change hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <span data-design-text-token="label-md">Create Account</span>
+          </button>
+        </div>
+
+        <form id="auth-credentials-form" class="flex flex-col gap-gutter-sm" onsubmit="event.preventDefault();">
+          <!-- Full Name & Username (shown in Create Account mode) -->
+          <div id="auth-name-group" hidden class="flex flex-col gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="auth-name" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Full Name</label>
+              <div class="flex items-center gap-gutter-sm rounded-md border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low dark:bg-dark-surface-container-high px-gutter-md min-h-[48px] focus-within:border-light-primary dark:focus-within:border-dark-primary focus-within:bg-light-surface-container-lowest dark:focus-within:bg-dark-surface-container-highest transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">person</span>
+                <input id="auth-name" type="text" placeholder="Enter your full name" class="w-full bg-transparent border-none focus:ring-0 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/70 dark:placeholder:text-dark-on-surface-variant/70 py-1">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <label for="auth-username" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Username</label>
+                <span id="username-status" class="font-mono text-mono-sm text-success">3–20 chars</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs rounded-md border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low dark:bg-dark-surface-container-high px-gutter-md min-h-[48px] focus-within:border-light-primary dark:focus-within:border-dark-primary focus-within:bg-light-surface-container-lowest dark:focus-within:bg-dark-surface-container-highest transition-colors duration-state-change">
+                <span class="font-mono text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">@</span>
+                <input id="auth-username" type="text" minlength="3" maxlength="20" placeholder="unique_handle" class="w-full bg-transparent border-none focus:ring-0 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/70 dark:placeholder:text-dark-on-surface-variant/70 py-1">
+              </div>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="auth-email" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Email</label>
+            <div class="flex items-center gap-gutter-sm rounded-md border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low dark:bg-dark-surface-container-high px-gutter-md min-h-[48px] focus-within:border-light-primary dark:focus-within:border-dark-primary focus-within:bg-light-surface-container-lowest dark:focus-within:bg-dark-surface-container-highest transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">mail</span>
+              <input id="auth-email" type="email" required placeholder="Enter your email" class="w-full bg-transparent border-none focus:ring-0 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/70 dark:placeholder:text-dark-on-surface-variant/70 py-1">
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <label for="auth-password" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Password</label>
+              <button type="button" id="btn-forgot-password" class="min-h-[48px] px-gutter-xs inline-flex items-center font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Forgot password?</button>
+            </div>
+            <div class="flex items-center gap-gutter-sm rounded-md border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low dark:bg-dark-surface-container-high pl-gutter-md pr-1 min-h-[48px] focus-within:border-light-primary dark:focus-within:border-dark-primary focus-within:bg-light-surface-container-lowest dark:focus-within:bg-dark-surface-container-highest transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">lock</span>
+              <input id="auth-password" type="password" required placeholder="Enter your password" class="w-full bg-transparent border-none focus:ring-0 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/70 dark:placeholder:text-dark-on-surface-variant/70 py-1">
+              <button type="button" id="btn-toggle-password" aria-label="Show password" class="w-11 h-11 rounded-full inline-flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface shrink-0">
+                <span id="icon-toggle-password" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <p id="password-rules-hint" hidden class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              12–128 chars with upper/lowercase, number, and symbol or space.
+            </p>
+          </div>
+
+          <!-- Confirm Password (shown in Create Account mode) -->
+          <div id="auth-confirm-group" hidden class="flex flex-col gap-gutter-xs">
+            <label for="auth-confirm-password" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Confirm Password</label>
+            <div class="flex items-center gap-gutter-sm rounded-md border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low dark:bg-dark-surface-container-high px-gutter-md min-h-[48px] focus-within:border-light-primary dark:focus-within:border-dark-primary focus-within:bg-light-surface-container-lowest dark:focus-within:bg-dark-surface-container-highest transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">lock_reset</span>
+              <input id="auth-confirm-password" type="password" placeholder="Re-enter password" class="w-full bg-transparent border-none focus:ring-0 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/70 dark:placeholder:text-dark-on-surface-variant/70 py-1">
+            </div>
+          </div>
+
+          <!-- Primary Submit CTA -->
+          <a id="btn-auth-submit" href="../home/Home.html?session=member" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-xl min-h-[48px] font-label text-label-lg shadow-sm hover:bg-light-primary-container transition-transform duration-200 ease-out active:scale-[0.98]">
+            <span id="auth-submit-label" data-design-text-token="label-lg">Sign in with Email</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+
+          <!-- Divider -->
+          <div class="flex items-center gap-gutter-md py-gutter-xs">
+            <div class="h-px flex-1 bg-light-outline-variant/50 dark:bg-dark-outline-variant/50"></div>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">OR CONTINUE WITH</span>
+            <div class="h-px flex-1 bg-light-outline-variant/50 dark:bg-dark-outline-variant/50"></div>
+          </div>
+
+          <!-- Quick Auth Row: Email OTP + Google (No Apple) -->
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" id="btn-email-otp" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/70 px-gutter-md min-h-[48px] font-label text-label-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container-highest transition-transform duration-200 ease-out active:scale-[0.98]">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">mark_email_read</span>
+              <span data-design-text-token="label-md">Email OTP</span>
+            </button>
+
+            <button type="button" id="btn-google-signin" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/70 dark:border-dark-outline-variant/70 px-gutter-md min-h-[48px] font-label text-label-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-highest transition-transform duration-200 ease-out active:scale-[0.98]">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"></path>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"></path>
+                <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"></path>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"></path>
+              </svg>
+              <span data-design-text-token="label-md">Google</span>
+            </button>
+          </div>
+
+          <!-- Pre-login Legal Links -->
+          <div class="flex items-center justify-center gap-gutter-md pt-gutter-xs">
+            <button type="button" onclick="openAuthLegal('Privacy Policy', 'PiXelance collects only the profile details, event RSVPs, and gallery credits needed to operate club activities.')" class="min-h-[48px] px-gutter-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Privacy Policy</button>
+            <span class="text-light-outline-variant dark:text-dark-outline-variant">·</span>
+            <button type="button" onclick="openAuthLegal('Terms of Service', 'All photographs shared on PiXHub remain the intellectual property of their respective creators and require attribution.')" class="min-h-[48px] px-gutter-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Terms of Service</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Mode 3: Email OTP Verification Panel -->
+      <section id="auth-otp-panel" hidden class="flex flex-col gap-gutter-md anim-fade-up">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="btn-back-from-otp" type="button" aria-label="Back to sign in" class="w-8 h-8 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/50 dark:border-dark-outline-variant/50 inline-flex items-center justify-center hover:bg-light-surface-container dark:hover:bg-dark-surface-container-highest transition-transform duration-200 ease-out active:scale-90">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </button>
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Verify Email OTP</h2>
+        </div>
+
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Enter the 6-digit code sent to <span id="otp-target-email" class="font-medium text-light-on-surface dark:text-dark-on-surface">your email</span>.
+        </p>
+
+        <div class="grid grid-cols-6 gap-gutter-xs" aria-label="6-digit verification code">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1" placeholder="·" class="otp-digit h-12 text-center rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high font-mono text-title-lg text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container-highest focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" placeholder="·" class="otp-digit h-12 text-center rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high font-mono text-title-lg text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container-highest focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" placeholder="·" class="otp-digit h-12 text-center rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high font-mono text-title-lg text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container-highest focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" placeholder="·" class="otp-digit h-12 text-center rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high font-mono text-title-lg text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container-highest focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" placeholder="·" class="otp-digit h-12 text-center rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high font-mono text-title-lg text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container-highest focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" placeholder="·" class="otp-digit h-12 text-center rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high font-mono text-title-lg text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:bg-light-surface-container-lowest dark:focus:bg-dark-surface-container-highest focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+        </div>
+
+        <a href="../home/Home.html" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-xl py-gutter-md font-label text-label-lg shadow-sm hover:bg-light-primary-container transition-transform duration-200 ease-out active:scale-[0.98]">
+          <span data-design-text-token="label-lg">Verify &amp; Continue</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+        </a>
+
+        <div class="flex items-center justify-center gap-gutter-xs">
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Didn't receive a code?</span>
+          <button type="button" id="btn-resend-otp" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface underline underline-offset-2">Resend OTP</button>
+        </div>
+      </section>
+
+      <!-- Mode 4: Forgot Password Panel -->
+      <section id="auth-forgot-panel" hidden class="flex flex-col gap-gutter-md anim-fade-up">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="btn-back-from-forgot" type="button" aria-label="Back to sign in" class="w-8 h-8 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/50 dark:border-dark-outline-variant/50 inline-flex items-center justify-center hover:bg-light-surface-container dark:hover:bg-dark-surface-container-highest transition-transform duration-200 ease-out active:scale-90">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </button>
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Reset Password</h2>
+        </div>
+
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Enter your PiXelance email and we'll send you a password reset link.
+        </p>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="forgot-email" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Email</label>
+          <div class="flex items-center gap-gutter-sm rounded-md border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low dark:bg-dark-surface-container-high px-gutter-md py-gutter-xs focus-within:border-light-primary dark:focus-within:border-dark-primary focus-within:bg-light-surface-container-lowest dark:focus-within:bg-dark-surface-container-highest transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">mail</span>
+            <input id="forgot-email" type="email" placeholder="Enter your email" class="w-full bg-transparent border-none focus:ring-0 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/70 dark:placeholder:text-dark-on-surface-variant/70 py-1">
+          </div>
+        </div>
+
+        <button type="button" id="btn-send-reset" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-xl py-gutter-md font-label text-label-lg shadow-sm hover:bg-light-primary-container transition-transform duration-200 ease-out active:scale-[0.98]">
+          <span data-design-text-token="label-lg">Send Reset Link</span>
+        </button>
+
+        <div id="reset-sent-msg" hidden class="rounded-md bg-accent-lime/25 text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs text-center">
+          <p class="font-body text-body-sm" data-design-text-token="body-sm">
+            Reset link sent! Check your inbox to set a new password.
+          </p>
+          <button type="button" id="btn-resend-reset" class="font-label text-label-sm underline underline-offset-2 self-center">
+            Resend verification email
+          </button>
+        </div>
+      </section>
+
+      <!-- Mode 5: Complete Profile / Affiliation (Step 2 or First Google Login) -->
+      <section id="auth-affiliation-panel" hidden class="flex flex-col gap-gutter-md anim-fade-up">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <button id="btn-back-from-affiliation" type="button" aria-label="Back" class="w-12 h-12 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/50 dark:border-dark-outline-variant/50 inline-flex items-center justify-center hover:bg-light-surface-container dark:hover:bg-dark-surface-container-highest transition-transform duration-200 ease-out active:scale-90">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            </button>
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Complete Profile</h2>
+          </div>
+          <span class="rounded-full bg-accent-lime text-on-accent-lime px-gutter-sm py-gutter-xs font-mono text-mono-sm">STEP 2/2</span>
+        </div>
+
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+          Select your affiliation to unlock club events and member features.
+        </p>
+
+        <!-- Affiliation Selector -->
+        <div class="grid grid-cols-2 gap-gutter-xs" role="radiogroup" aria-label="Affiliation category">
+          <button type="button" data-aff="sharda_student" class="aff-btn rounded-md border border-light-primary dark:border-dark-primary bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-sm min-h-[48px] font-label text-label-sm text-center">Sharda Student</button>
+          <button type="button" data-aff="sharda_staff" class="aff-btn rounded-md border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface px-gutter-sm min-h-[48px] font-label text-label-sm text-center">Sharda Employee</button>
+          <button type="button" data-aff="other_college" class="aff-btn rounded-md border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface px-gutter-sm min-h-[48px] font-label text-label-sm text-center">Other College</button>
+          <button type="button" data-aff="general" class="aff-btn rounded-md border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface px-gutter-sm min-h-[48px] font-label text-label-sm text-center">General Member</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="aff-id-input" id="aff-id-label" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">10-Digit System ID</label>
+            <input id="aff-id-input" type="text" placeholder="System / Enrollment ID" class="w-full rounded-md border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low dark:bg-dark-surface-container-high px-gutter-md min-h-[48px] font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="aff-phone-input" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Phone (+91)</label>
+            <input id="aff-phone-input" type="tel" placeholder="10-digit mobile" class="w-full rounded-md border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low dark:bg-dark-surface-container-high px-gutter-md min-h-[48px] font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+          </div>
+        </div>
+
+        <a id="btn-finish-signup" href="../home/Home.html?session=member" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-xl min-h-[48px] font-label text-label-lg shadow-sm hover:bg-light-primary-container transition-transform duration-200 ease-out active:scale-[0.98]">
+          <span data-design-text-token="label-lg">Finish &amp; Enter PiXHub</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Pre-login Legal Sheet -->
+    <div id="auth-legal-sheet" hidden onclick="if (event.target === this) closeAuthLegal();" class="fixed inset-0 z-50 bg-light-primary/80 backdrop-blur-xs flex items-end justify-center p-gutter-md">
+      <div class="w-full max-w-md rounded-3xl bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-lg shadow-xl flex flex-col gap-gutter-md anim-sheet-up">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h3 id="auth-legal-title" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg"></h3>
+          <button type="button" onclick="closeAuthLegal()" aria-label="Close" class="w-12 h-12 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface flex items-center justify-center transition-all duration-state-change active:scale-95">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p id="auth-legal-body" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Guest Experience (In-Screen, No Cross-Frame State) -->
+  <div id="guest-shell" hidden class="min-h-screen w-full max-w-md mx-auto flex flex-col bg-light-surface dark:bg-dark-surface relative pb-24 anim-fade-up">
+
+    <!-- Guest Top App Bar -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col min-w-0">
+        <h1 class="font-display text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg-mobile">
+          Welcome to PiXHub
+        </h1>
+        <p id="guest-header-subtitle" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+          Public club preview
+        </p>
+      </div>
+
+      <button
+        type="button"
+        id="btn-guest-signin"
+        class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg min-h-[48px] font-label text-label-md shrink-0 transition-all duration-state-change active:scale-95"
+      >
+        <span>Sign in</span>
+      </button>
+    </header>
+
+    <!-- Guest Main Content -->
+    <main class="px-page-margin flex flex-col gap-section">
+
+      <!-- TAB 1: Guest Home -->
+      <div id="guest-tab-home" class="flex flex-col gap-section">
+        <!-- Search -->
+        <section class="flex flex-col gap-gutter-md" aria-label="Discover PiXHub">
+          <form
+            role="search"
+            onsubmit="event.preventDefault();"
+            class="w-full flex items-center gap-gutter-sm rounded-full bg-light-surface-container-low dark:bg-dark-surface-container pl-gutter-lg pr-gutter-xs py-1"
+          >
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">search</span>
+            <input
+              id="guest-home-search"
+              type="search"
+              aria-label="Search events, gallery, and creators"
+              placeholder="Search events, photos, creators..."
+              class="w-full bg-transparent border-none focus:ring-0 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant py-gutter-xs"
+            >
+            <button
+              type="button"
+              data-guest-goto="events"
+              aria-label="Browse all events"
+              class="inline-flex items-center justify-center w-12 h-12 shrink-0 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary transition-all duration-state-change active:scale-95"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- Club Information & Announcement Banner -->
+        <section aria-label="Club announcements">
+          <article class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Annual Frame Exhibition Open</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Submit up to 3 high-res prints before Jan 5 for the winter showcase.
+              </p>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">campaign</span>
+          </article>
+        </section>
+
+        <!-- Featured Event Hero Card (Public Preview) -->
+        <section data-guest-home-section="events" class="flex flex-col gap-gutter-md" aria-label="Featured event">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Featured Event</h2>
+            <button type="button" data-guest-goto="events" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container px-gutter-md min-h-[48px] font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">All events</button>
+          </div>
+
+          <article class="group relative w-full h-80 rounded-xl overflow-hidden shadow-md bg-light-primary">
+            <img
+              src="../../images/event_photowalk.jpg"
+              alt="PiXelance photographers on an urban golden hour photowalk"
+              class="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+            >
+            <div class="absolute inset-0 bg-gradient-to-t from-light-primary via-light-primary/70 to-transparent pointer-events-none"></div>
+
+            <!-- Top Date Badge -->
+            <div class="absolute top-gutter-lg inset-x-gutter-lg flex items-center justify-between">
+              <span class="rounded-full bg-light-surface-container-lowest/90 text-light-on-surface px-gutter-md py-gutter-xs font-mono text-mono-sm" data-design-text-token="mono-sm">
+                DEC 29 · 4:30 PM
+              </span>
+              <span class="rounded-full bg-light-surface-container-lowest/90 text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-sm">
+                Open Event
+              </span>
+            </div>
+
+            <!-- Bottom Content & Public Pill CTA -->
+            <div class="absolute bottom-gutter-lg inset-x-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-primary" data-design-text-token="label-sm">Waterfront Pier · 24/30 Going</span>
+                <h3 class="font-display text-headline-lg-mobile text-light-on-primary" data-design-text-token="headline-lg-mobile">
+                  Golden Hour Photowalk
+                </h3>
+              </div>
+
+              <button
+                type="button"
+                data-guest-event-open="photowalk"
+                class="w-full rounded-full bg-accent-lime text-on-accent-lime p-1 pl-gutter-lg min-h-[48px] flex items-center justify-between transition-colors duration-state-change active:scale-[0.98]"
+              >
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">View Details &amp; RSVP</span>
+                <span class="w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface flex items-center justify-center" aria-hidden="true">
+                  <span class="material-symbols-outlined text-title-md">arrow_forward</span>
+                </span>
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <!-- Gallery & Community Clicks -->
+        <section data-guest-home-section="gallery" class="flex flex-col gap-gutter-md" aria-label="Gallery and community clicks">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Gallery &amp; Clicks</h2>
+            <button type="button" data-guest-goto="gallery" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container px-gutter-md min-h-[48px] font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Open gallery</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+            <button type="button" data-guest-goto="gallery" class="text-left group rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container overflow-hidden shadow-sm border border-light-outline-variant/30 dark:border-dark-outline-variant/30 flex flex-col h-full transition-transform duration-200 ease-out active:scale-[0.98]">
+              <div class="aspect-[3/4] w-full overflow-hidden bg-light-surface-container-low dark:bg-dark-surface-container-high">
+                <img
+                  src="../../images/highlight_architecture.jpg"
+                  alt="Concrete Pavilion in Afternoon Light by Aarav"
+                  class="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+                >
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Sunlit Concrete</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">by @aarav_lens</p>
+              </div>
+            </button>
+
+            <button type="button" data-guest-goto="gallery" class="text-left group rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container overflow-hidden shadow-sm border border-light-outline-variant/30 dark:border-dark-outline-variant/30 flex flex-col h-full transition-transform duration-200 ease-out active:scale-[0.98]">
+              <div class="aspect-[3/4] w-full overflow-hidden bg-light-surface-container-low dark:bg-dark-surface-container-high">
+                <img
+                  src="../../images/highlight_portrait.jpg"
+                  alt="Analog Rim Study by Elena"
+                  class="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+                >
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Analog Study</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">by @elena_v</p>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- Featured Members & Creators -->
+        <section data-guest-home-section="creators" class="flex flex-col gap-gutter-md" aria-label="Featured members and creators">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Featured Creators</h2>
+            <button type="button" data-guest-goto="directory" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container px-gutter-md min-h-[48px] font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Explore all</button>
+          </div>
+
+          <div class="grid grid-cols-1 gap-gutter-sm">
+            <button
+              type="button"
+              data-guest-goto="directory"
+              class="w-full text-left rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-md shadow-sm border border-light-outline-variant/30 dark:border-dark-outline-variant/30 flex items-center justify-between gap-gutter-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-transform duration-200 ease-out active:scale-[0.98]"
+            >
+              <div class="flex items-center gap-gutter-md">
+                <img src="../../images/avatar_aarav.jpg" alt="Aarav Mehta" class="w-12 h-12 rounded-full object-cover shrink-0">
+                <div class="flex flex-col">
+                  <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Aarav Mehta</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">@aarav_lens · Street &amp; Architecture</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </button>
+
+            <button
+              type="button"
+              data-guest-goto="directory"
+              class="w-full text-left rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-md shadow-sm border border-light-outline-variant/30 dark:border-dark-outline-variant/30 flex items-center justify-between gap-gutter-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-transform duration-200 ease-out active:scale-[0.98]"
+            >
+              <div class="flex items-center gap-gutter-md">
+                <img src="../../images/avatar_elena.jpg" alt="Elena Vance" class="w-12 h-12 rounded-full object-cover shrink-0">
+                <div class="flex flex-col">
+                  <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Elena Vance</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">@elena_v · Studio Portraits</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- PiXelance Club Stats -->
+        <section class="flex flex-col gap-gutter-md" aria-label="PiXelance community">
+          <article class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-lg shadow-sm border border-light-outline-variant/30 dark:border-dark-outline-variant/30 flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">We Capture to Conquer</h2>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">EST. 2022</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high p-gutter-md text-center">
+              <div class="flex flex-col">
+                <span class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">180+</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Members</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">42</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Events</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">4 Yrs</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Legacy</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30">
+              <button type="button" data-guest-goto="directory" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface min-h-[48px]" data-design-text-token="label-md">
+                <span>About PiXelance &amp; Socials</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+              </button>
+              <button type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Back to top" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-highest px-gutter-md min-h-[48px] font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_upward</span>
+                <span>Top</span>
+              </button>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <!-- TAB 2: Guest Public Events -->
+      <div id="guest-tab-events" hidden class="flex flex-col gap-gutter-lg">
+        <div class="flex gap-gutter-xs overflow-x-auto pb-1">
+          <button type="button" data-guest-event-filter="all" aria-pressed="true" class="guest-ev-chip shrink-0 inline-flex items-center justify-center rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg min-h-[48px] font-label text-label-md">All</button>
+          <button type="button" data-guest-event-filter="photowalk" aria-pressed="false" class="guest-ev-chip shrink-0 inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/50 dark:border-dark-outline-variant/50 px-gutter-lg min-h-[48px] font-label text-label-md">Photowalks</button>
+          <button type="button" data-guest-event-filter="workshop" aria-pressed="false" class="guest-ev-chip shrink-0 inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/50 dark:border-dark-outline-variant/50 px-gutter-lg min-h-[48px] font-label text-label-md">Workshops</button>
+          <button type="button" data-guest-event-filter="darkroom" aria-pressed="false" class="guest-ev-chip shrink-0 inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/50 dark:border-dark-outline-variant/50 px-gutter-lg min-h-[48px] font-label text-label-md">Darkroom</button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Public Event 1 -->
+          <article data-guest-event-cat="photowalk" class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container overflow-hidden shadow-sm border border-light-outline-variant/30 dark:border-dark-outline-variant/30 flex flex-col">
+            <div class="relative h-44 w-full">
+              <img src="../../images/event_photowalk.jpg" alt="Golden Hour Photowalk" class="w-full h-full object-cover">
+              <span class="absolute top-gutter-md left-gutter-md rounded-full bg-light-surface-container-lowest/90 text-light-on-surface px-gutter-md py-gutter-xs font-mono text-mono-sm">DEC 29 · 4:30 PM</span>
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Waterfront Pier · 24/30 Going</span>
+                <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Golden Hour Photowalk</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Open sunset walk capturing natural rim light and reflections along the pier.</p>
+              </div>
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <button type="button" data-guest-event-open="photowalk" class="inline-flex items-center justify-center rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface px-gutter-md min-h-[48px] font-label text-label-md">View Details</button>
+                <button type="button" data-guest-signin-prompt="true" class="inline-flex items-center justify-center rounded-full bg-accent-lime text-on-accent-lime px-gutter-md min-h-[48px] font-label text-label-md">RSVP</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Public Event 2 -->
+          <article data-guest-event-cat="workshop" class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container overflow-hidden shadow-sm border border-light-outline-variant/30 dark:border-dark-outline-variant/30 flex flex-col">
+            <div class="relative h-44 w-full">
+              <img src="../../images/event_studio_lab.jpg" alt="Studio Lighting Lab" class="w-full h-full object-cover">
+              <span class="absolute top-gutter-md left-gutter-md rounded-full bg-light-surface-container-lowest/90 text-light-on-surface px-gutter-md py-gutter-xs font-mono text-mono-sm">JAN 4 · 2:00 PM</span>
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Media Studio B · 14/20 Going</span>
+                <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Studio Lighting Lab</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Hands-on strobe, softbox, and modifier workshop for expressive portraits.</p>
+              </div>
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <button type="button" data-guest-event-open="studio" class="inline-flex items-center justify-center rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface px-gutter-md min-h-[48px] font-label text-label-md">View Details</button>
+                <button type="button" data-guest-signin-prompt="true" class="inline-flex items-center justify-center rounded-full bg-accent-lime text-on-accent-lime px-gutter-md min-h-[48px] font-label text-label-md">RSVP</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Public Event 3 -->
+          <article data-guest-event-cat="darkroom" class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container overflow-hidden shadow-sm border border-light-outline-variant/30 dark:border-dark-outline-variant/30 flex flex-col">
+            <div class="relative h-44 w-full">
+              <img src="../../images/event_darkroom.jpg" alt="Analog Darkroom Session" class="w-full h-full object-cover">
+              <span class="absolute top-gutter-md left-gutter-md rounded-full bg-light-surface-container-lowest/90 text-light-on-surface px-gutter-md py-gutter-xs font-mono text-mono-sm">JAN 11 · 5:00 PM</span>
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Visual Arts Lab · 9/12 Going</span>
+                <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Analog Darkroom Session</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Develop 35mm black-and-white film rolls and print contact sheets.</p>
+              </div>
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <button type="button" data-guest-event-open="darkroom" class="inline-flex items-center justify-center rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface px-gutter-md min-h-[48px] font-label text-label-md">View Details</button>
+                <button type="button" data-guest-signin-prompt="true" class="inline-flex items-center justify-center rounded-full bg-accent-lime text-on-accent-lime px-gutter-md min-h-[48px] font-label text-label-md">RSVP</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- SUBVIEW: Public Event Details -->
+      <div id="guest-event-detail" hidden class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" id="btn-guest-detail-back" aria-label="Back" class="w-12 h-12 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/40 text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </button>
+          <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Event Details</span>
+        </div>
+
+        <article class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container overflow-hidden shadow-sm border border-light-outline-variant/30 dark:border-dark-outline-variant/30 flex flex-col">
+          <div class="relative h-56 w-full">
+            <img id="guest-detail-img" src="../../images/event_photowalk.jpg" alt="Event cover" class="w-full h-full object-cover">
+            <span id="guest-detail-date" class="absolute top-gutter-md left-gutter-md rounded-full bg-light-surface-container-lowest/90 text-light-on-surface px-gutter-md py-gutter-xs font-mono text-mono-sm">DEC 29 · 4:30 PM</span>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span id="guest-detail-meta" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Waterfront Pier · 24/30 Going</span>
+              <h2 id="guest-detail-title" class="font-display text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">Golden Hour Photowalk</h2>
+            </div>
+
+            <p id="guest-detail-desc" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              Join PiXelance creators for a guided golden-hour walk along the Waterfront Pier. Open to all skill levels and camera formats, including smartphones.
+            </p>
+
+            <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-high p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Schedule &amp; Notes</span>
+              <p id="guest-detail-notes" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Meet at Pier Gate 2 by 4:15 PM. Bring any camera or phone, comfortable shoes, and an optional 50mm lens.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              data-guest-signin-prompt="true"
+              class="w-full rounded-full bg-accent-lime text-on-accent-lime px-gutter-lg min-h-[48px] font-label text-label-lg inline-flex items-center justify-center gap-gutter-xs transition-transform duration-200 ease-out active:scale-[0.98]"
+            >
+              <span>Sign in to RSVP</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- TAB 3: Guest Public Gallery -->
+      <div id="guest-tab-gallery" hidden class="flex flex-col gap-gutter-lg">
+        <div class="flex gap-gutter-xs overflow-x-auto pb-1">
+          <button type="button" data-guest-gallery-filter="all" aria-pressed="true" class="guest-gal-chip shrink-0 inline-flex items-center justify-center rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg min-h-[48px] font-label text-label-md transition-all duration-state-change active:scale-95">All</button>
+          <button type="button" data-guest-gallery-filter="architecture" aria-pressed="false" class="guest-gal-chip shrink-0 inline-flex items-center justify-center rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-lg min-h-[48px] font-label text-label-md transition-all duration-state-change active:scale-95">Architecture</button>
+          <button type="button" data-guest-gallery-filter="portraits" aria-pressed="false" class="guest-gal-chip shrink-0 inline-flex items-center justify-center rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-lg min-h-[48px] font-label text-label-md transition-all duration-state-change active:scale-95">Portraits</button>
+          <button type="button" data-guest-gallery-filter="street" aria-pressed="false" class="guest-gal-chip shrink-0 inline-flex items-center justify-center rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-lg min-h-[48px] font-label text-label-md transition-all duration-state-change active:scale-95">Street</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <article data-guest-gallery-cat="architecture" class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden flex flex-col">
+            <div class="aspect-[3/4] w-full overflow-hidden">
+              <img src="../../images/highlight_architecture.jpg" alt="Sunlit Concrete" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Sunlit Concrete</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">@aarav_lens · 50mm f/2</p>
+            </div>
+          </article>
+
+          <article data-guest-gallery-cat="portraits" class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden flex flex-col">
+            <div class="aspect-[3/4] w-full overflow-hidden">
+              <img src="../../images/highlight_portrait.jpg" alt="Analog Study" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Analog Study</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">@elena_v · Portra 400</p>
+            </div>
+          </article>
+
+          <article data-guest-gallery-cat="street" class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden flex flex-col">
+            <div class="aspect-[3/4] w-full overflow-hidden">
+              <img src="../../images/highlight_street_rain.jpg" alt="Monsoon Reflections" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Monsoon Light</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">@rohan_k · 35mm f/1.8</p>
+            </div>
+          </article>
+
+          <article data-guest-gallery-cat="architecture" class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden flex flex-col">
+            <div class="aspect-[3/4] w-full overflow-hidden">
+              <img src="../../images/highlight_macro_botanical.jpg" alt="Botanical Macro" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Morning Dew</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">@sana_m · 90mm Macro</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- TAB 4: Guest Public Directory & About -->
+      <div id="guest-tab-directory" hidden class="flex flex-col gap-gutter-lg">
+        <div class="w-full flex items-center gap-gutter-sm rounded-full bg-light-surface-container-low dark:bg-dark-surface-container px-gutter-lg py-1">
+          <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">search</span>
+          <input
+            id="guest-directory-search"
+            type="search"
+            aria-label="Search creators"
+            placeholder="Search creators by name or genre..."
+            class="w-full bg-transparent border-none focus:ring-0 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant py-gutter-xs"
+          >
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <article data-guest-creator-card class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md flex items-center gap-gutter-md">
+            <img src="../../images/avatar_aarav.jpg" alt="Aarav Mehta" class="w-12 h-12 rounded-full object-cover shrink-0">
+            <div class="flex flex-col">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Aarav Mehta</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">@aarav_lens · Street &amp; Architecture</p>
+            </div>
+          </article>
+
+          <article data-guest-creator-card class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md flex items-center gap-gutter-md">
+            <img src="../../images/avatar_elena.jpg" alt="Elena Vance" class="w-12 h-12 rounded-full object-cover shrink-0">
+            <div class="flex flex-col">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Elena Vance</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">@elena_v · Studio Portraits</p>
+            </div>
+          </article>
+
+          <article data-guest-creator-card class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md flex items-center gap-gutter-md">
+            <img src="../../images/avatar_rohan.jpg" alt="Rohan Kapoor" class="w-12 h-12 rounded-full object-cover shrink-0">
+            <div class="flex flex-col">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Rohan Kapoor</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">@rohan_k · Documentary &amp; Film</p>
+            </div>
+          </article>
+
+          <article data-guest-creator-card class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md flex items-center gap-gutter-md">
+            <img src="../../images/avatar_sana.jpg" alt="Sana Malik" class="w-12 h-12 rounded-full object-cover shrink-0">
+            <div class="flex flex-col">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Sana Malik</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">@sana_m · Macro &amp; Nature</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- About PiXelance & Socials -->
+        <article class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">About PiXelance</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            PiXelance is the campus photography &amp; visual storytelling club founded in 2022. Join photowalks, studio labs, and annual exhibitions.
+          </p>
+          <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+            <span class="rounded-full bg-light-surface-container dark:bg-dark-surface-container-high px-gutter-md py-gutter-xs font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">IG: @pixelance.club</span>
+            <span class="rounded-full bg-light-surface-container dark:bg-dark-surface-container-high px-gutter-md py-gutter-xs font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">Media Studio B</span>
+          </div>
+        </article>
+      </div>
+
+    </main>
+
+    <!-- Android Material 3 Guest Navigation Bar -->
+    <nav
+      aria-label="Guest navigation"
+      class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-40 bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant/20 dark:border-dark-outline-variant/20 px-gutter-sm pt-gutter-xs pb-[max(8px,env(safe-area-inset-bottom))] flex items-center justify-around"
+    >
+      <button type="button" data-guest-nav="home" aria-current="page" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface dark:text-dark-on-surface">
+        <span class="guest-nav-pill w-14 h-8 rounded-full bg-accent-lime text-on-accent-lime flex items-center justify-center transition-all duration-300 ease-out">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">home</span>
+        </span>
+        <span class="font-label text-label-sm">Home</span>
+      </button>
+
+      <button type="button" data-guest-nav="events" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="guest-nav-pill w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
+        </span>
+        <span class="font-label text-label-sm">Events</span>
+      </button>
+
+      <button type="button" data-guest-nav="gallery" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="guest-nav-pill w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">photo_library</span>
+        </span>
+        <span class="font-label text-label-sm">Gallery</span>
+      </button>
+
+      <button type="button" data-guest-nav="directory" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="guest-nav-pill w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+        </span>
+        <span class="font-label text-label-sm">Directory</span>
+      </button>
+
+      <button type="button" id="btn-guest-nav-profile" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        </span>
+        <span class="font-label text-label-sm">Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    function openAuthLegal(title, body) {
+      document.getElementById('auth-legal-title').textContent = title;
+      document.getElementById('auth-legal-body').textContent = body;
+      document.getElementById('auth-legal-sheet').hidden = false;
+    }
+
+    function closeAuthLegal() {
+      document.getElementById('auth-legal-sheet').hidden = true;
+    }
+
+    (function () {
+      const authShell = document.getElementById('auth-shell');
+      const guestShell = document.getElementById('guest-shell');
+      const launchPanel = document.getElementById('auth-launch-panel');
+      const formPanel = document.getElementById('auth-form-panel');
+      const otpPanel = document.getElementById('auth-otp-panel');
+      const forgotPanel = document.getElementById('auth-forgot-panel');
+      const affiliationPanel = document.getElementById('auth-affiliation-panel');
+
+      const formTitle = document.getElementById('auth-form-title');
+      const submitLabel = document.getElementById('auth-submit-label');
+      const nameGroup = document.getElementById('auth-name-group');
+      const confirmGroup = document.getElementById('auth-confirm-group');
+      const pwdRulesHint = document.getElementById('password-rules-hint');
+      const forgotBtn = document.getElementById('btn-forgot-password');
+      const tabSignin = document.getElementById('tab-signin');
+      const tabSignup = document.getElementById('tab-signup');
+      let currentMode = 'login';
+
+      const guestTabs = {
+        home: document.getElementById('guest-tab-home'),
+        events: document.getElementById('guest-tab-events'),
+        gallery: document.getElementById('guest-tab-gallery'),
+        directory: document.getElementById('guest-tab-directory')
+      };
+      const guestEventDetail = document.getElementById('guest-event-detail');
+      const guestHeaderSubtitle = document.getElementById('guest-header-subtitle');
+      const guestSubtitles = {
+        home: 'Public club preview',
+        events: 'Public events & schedules',
+        gallery: 'Community showcase',
+        directory: 'Creators & About PiXelance'
+      };
+      const guestEventsData = {
+        photowalk: {
+          img: '../../images/event_photowalk.jpg',
+          date: 'DEC 29 · 4:30 PM',
+          meta: 'Waterfront Pier · 24/30 Going',
+          title: 'Golden Hour Photowalk',
+          desc: 'Join PiXelance creators for a guided golden-hour walk along the Waterfront Pier. Open to all skill levels and camera formats, including smartphones.',
+          notes: 'Meet at Pier Gate 2 by 4:15 PM. Bring any camera or phone, comfortable shoes, and an optional 50mm lens.'
+        },
+        studio: {
+          img: '../../images/event_studio_lab.jpg',
+          date: 'JAN 4 · 2:00 PM',
+          meta: 'Media Studio B · 14/20 Going',
+          title: 'Studio Lighting Lab',
+          desc: 'Hands-on strobe, softbox, and modifier workshop focused on clean portrait ratios and dramatic key lighting.',
+          notes: 'Studio lights and triggers are provided. Bring your camera body with a standard hot-shoe or smartphone.'
+        },
+        darkroom: {
+          img: '../../images/event_darkroom.jpg',
+          date: 'JAN 11 · 5:00 PM',
+          meta: 'Visual Arts Lab · 9/12 Going',
+          title: 'Analog Darkroom Session',
+          desc: 'Learn chemical film development and create traditional silver-gelatin contact sheets in the club darkroom.',
+          notes: 'Bring one exposed 35mm black-and-white roll. Chemistry, tanks, and safelight paper are included.'
+        }
+      };
+      let activeGuestTab = 'home';
+      let lastGuestTabBeforeDetail = 'home';
+      let savedScrollBeforeDetail = 0;
+
+      function switchGuestTab(tabName) {
+        if (!guestTabs[tabName]) return;
+        activeGuestTab = tabName;
+        guestEventDetail.hidden = true;
+        Object.keys(guestTabs).forEach(function (key) {
+          guestTabs[key].hidden = key !== tabName;
+        });
+        if (guestHeaderSubtitle) {
+          guestHeaderSubtitle.textContent = guestSubtitles[tabName] || 'Public club preview';
+        }
+        document.querySelectorAll('[data-guest-nav]').forEach(function (btn) {
+          const isActive = btn.getAttribute('data-guest-nav') === tabName;
+          btn.setAttribute('aria-current', isActive ? 'page' : 'false');
+          btn.className = isActive
+            ? 'min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface dark:text-dark-on-surface'
+            : 'min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant';
+          const pill = btn.querySelector('.guest-nav-pill');
+          const icon = btn.querySelector('.material-symbols-outlined');
+          if (pill) {
+            pill.className = isActive
+              ? 'guest-nav-pill w-14 h-8 rounded-full bg-accent-lime text-on-accent-lime flex items-center justify-center'
+              : 'guest-nav-pill w-14 h-8 rounded-full flex items-center justify-center';
+          }
+          if (icon) {
+            icon.style.fontVariationSettings = isActive ? "'FILL' 1" : "'FILL' 0";
+          }
+        });
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function openGuestEventDetail(eventKey) {
+        const data = guestEventsData[eventKey] || guestEventsData.photowalk;
+        lastGuestTabBeforeDetail = activeGuestTab;
+        savedScrollBeforeDetail = window.scrollY || 0;
+        document.getElementById('guest-detail-img').src = data.img;
+        document.getElementById('guest-detail-date').textContent = data.date;
+        document.getElementById('guest-detail-meta').textContent = data.meta;
+        document.getElementById('guest-detail-title').textContent = data.title;
+        document.getElementById('guest-detail-desc').textContent = data.desc;
+        document.getElementById('guest-detail-notes').textContent = data.notes;
+        Object.keys(guestTabs).forEach(function (key) {
+          guestTabs[key].hidden = true;
+        });
+        guestEventDetail.hidden = false;
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function openGuestExperience() {
+        authShell.hidden = true;
+        guestShell.hidden = false;
+        switchGuestTab('home');
+      }
+
+      function returnToSignIn() {
+        guestShell.hidden = true;
+        authShell.hidden = false;
+        showForm('login');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      document.getElementById('btn-browse-guest').addEventListener('click', openGuestExperience);
+      document.getElementById('btn-guest-signin').addEventListener('click', returnToSignIn);
+      document.getElementById('btn-guest-nav-profile').addEventListener('click', returnToSignIn);
+
+      document.querySelectorAll('[data-guest-signin-prompt]').forEach(function (btn) {
+        btn.addEventListener('click', returnToSignIn);
+      });
+
+      document.querySelectorAll('[data-guest-nav], [data-guest-goto]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-guest-nav') || btn.getAttribute('data-guest-goto');
+          if (target) switchGuestTab(target);
+        });
+      });
+
+      document.querySelectorAll('[data-guest-event-open]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openGuestEventDetail(btn.getAttribute('data-guest-event-open'));
+        });
+      });
+
+      document.getElementById('btn-guest-detail-back').addEventListener('click', function () {
+        switchGuestTab(lastGuestTabBeforeDetail || 'home');
+        window.scrollTo({ top: savedScrollBeforeDetail, behavior: 'instant' });
+      });
+
+      const guestHomeSearch = document.getElementById('guest-home-search');
+      if (guestHomeSearch) {
+        guestHomeSearch.addEventListener('input', function () {
+          const q = guestHomeSearch.value.trim().toLowerCase();
+          document.querySelectorAll('[data-guest-home-section]').forEach(function (sec) {
+            const text = (sec.textContent || '').toLowerCase();
+            sec.hidden = Boolean(q) && text.indexOf(q) === -1;
+          });
+        });
+      }
+
+      const guestDirSearch = document.getElementById('guest-directory-search');
+      if (guestDirSearch) {
+        guestDirSearch.addEventListener('input', function () {
+          const q = guestDirSearch.value.trim().toLowerCase();
+          document.querySelectorAll('[data-guest-creator-card]').forEach(function (card) {
+            const text = (card.textContent || '').toLowerCase();
+            card.hidden = Boolean(q) && text.indexOf(q) === -1;
+          });
+        });
+      }
+
+      document.querySelectorAll('[data-guest-event-filter]').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          const cat = chip.getAttribute('data-guest-event-filter');
+          document.querySelectorAll('.guest-ev-chip').forEach(function (c) {
+            const active = c === chip;
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+            c.className = active
+              ? 'guest-ev-chip shrink-0 inline-flex items-center justify-center rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg min-h-[48px] font-label text-label-md'
+              : 'guest-ev-chip shrink-0 inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/50 dark:border-dark-outline-variant/50 px-gutter-lg min-h-[48px] font-label text-label-md';
+          });
+          document.querySelectorAll('[data-guest-event-cat]').forEach(function (card) {
+            card.hidden = cat !== 'all' && card.getAttribute('data-guest-event-cat') !== cat;
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-guest-gallery-filter]').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          const cat = chip.getAttribute('data-guest-gallery-filter');
+          document.querySelectorAll('.guest-gal-chip').forEach(function (c) {
+            const active = c === chip;
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+            c.className = active
+              ? 'guest-gal-chip shrink-0 inline-flex items-center justify-center rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg min-h-[48px] font-label text-label-md'
+              : 'guest-gal-chip shrink-0 inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/50 dark:border-dark-outline-variant/50 px-gutter-lg min-h-[48px] font-label text-label-md';
+          });
+          document.querySelectorAll('[data-guest-gallery-cat]').forEach(function (card) {
+            card.hidden = cat !== 'all' && card.getAttribute('data-guest-gallery-cat') !== cat;
+          });
+        });
+      });
+
+      ['btn-launch-google', 'btn-finish-signup'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('click', function () {
+            localStorage.setItem('pixhub-session', 'member');
+          });
+        }
+      });
+
+      function hideAllPanels() {
+        launchPanel.hidden = true;
+        formPanel.hidden = true;
+        otpPanel.hidden = true;
+        forgotPanel.hidden = true;
+        affiliationPanel.hidden = true;
+      }
+
+      function setFormMode(mode) {
+        currentMode = mode;
+        const isSignup = mode === 'signup';
+        nameGroup.hidden = !isSignup;
+        confirmGroup.hidden = !isSignup;
+        pwdRulesHint.hidden = !isSignup;
+        if (forgotBtn) forgotBtn.hidden = isSignup;
+        formTitle.textContent = isSignup ? 'Create PiXHub Account' : 'Sign in to PiXHub';
+        submitLabel.textContent = isSignup ? 'Continue to Affiliation' : 'Sign in with Email';
+
+        tabSignin.setAttribute('aria-selected', String(!isSignup));
+        tabSignup.setAttribute('aria-selected', String(isSignup));
+        tabSignin.className = isSignup
+          ? 'rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant min-h-[48px] font-label text-label-md transition-colors duration-state-change hover:text-light-on-surface dark:hover:text-dark-on-surface'
+          : 'rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary min-h-[48px] font-label text-label-md transition-colors duration-state-change';
+        tabSignup.className = isSignup
+          ? 'rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary min-h-[48px] font-label text-label-md transition-colors duration-state-change'
+          : 'rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant min-h-[48px] font-label text-label-md transition-colors duration-state-change hover:text-light-on-surface dark:hover:text-dark-on-surface';
+      }
+
+      function showForm(mode) {
+        hideAllPanels();
+        formPanel.hidden = false;
+        setFormMode(mode);
+      }
+
+      document.getElementById('btn-open-signup').addEventListener('click', function () { showForm('signup'); });
+      document.getElementById('btn-open-login').addEventListener('click', function () { showForm('login'); });
+      tabSignin.addEventListener('click', function () { setFormMode('login'); });
+      tabSignup.addEventListener('click', function () { setFormMode('signup'); });
+
+      document.getElementById('btn-back-launch').addEventListener('click', function () {
+        hideAllPanels();
+        launchPanel.hidden = false;
+      });
+
+      document.getElementById('btn-auth-submit').addEventListener('click', function (e) {
+        if (currentMode === 'signup') {
+          e.preventDefault();
+          hideAllPanels();
+          affiliationPanel.hidden = false;
+        } else {
+          localStorage.setItem('pixhub-session', 'member');
+        }
+      });
+
+      document.getElementById('btn-google-signin').addEventListener('click', function () {
+        hideAllPanels();
+        affiliationPanel.hidden = false;
+      });
+
+      document.getElementById('btn-back-from-affiliation').addEventListener('click', function () {
+        hideAllPanels();
+        formPanel.hidden = false;
+      });
+
+      const affButtons = document.querySelectorAll('.aff-btn');
+      const affIdLabel = document.getElementById('aff-id-label');
+      const affLabels = {
+        sharda_student: '10-Digit System ID',
+        sharda_staff: 'Employee ID',
+        other_college: 'Enrollment ID',
+        general: 'Role (Student / Freelancer)'
+      };
+      affButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          affButtons.forEach(function (b) {
+            b.className = 'aff-btn rounded-md border border-light-outline-variant/70 dark:border-dark-outline-variant/70 bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface px-gutter-sm min-h-[48px] font-label text-label-sm text-center';
+          });
+          btn.className = 'aff-btn rounded-md border border-light-primary dark:border-dark-primary bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-sm min-h-[48px] font-label text-label-sm text-center';
+          affIdLabel.textContent = affLabels[btn.getAttribute('data-aff')] || 'ID';
+        });
+      });
+
+      const pwdInput = document.getElementById('auth-password');
+      const pwdIcon = document.getElementById('icon-toggle-password');
+      const pwdBtn = document.getElementById('btn-toggle-password');
+      pwdBtn.addEventListener('click', function () {
+        const isHidden = pwdInput.type === 'password';
+        pwdInput.type = isHidden ? 'text' : 'password';
+        pwdIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+        pwdBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+      });
+
+      document.getElementById('btn-email-otp').addEventListener('click', function () {
+        const emailVal = document.getElementById('auth-email').value.trim();
+        document.getElementById('otp-target-email').textContent = emailVal || 'your email';
+        hideAllPanels();
+        otpPanel.hidden = false;
+      });
+      document.getElementById('btn-back-from-otp').addEventListener('click', function () {
+        hideAllPanels();
+        formPanel.hidden = false;
+      });
+      document.getElementById('btn-resend-otp').addEventListener('click', function () {
+        this.textContent = 'Code sent!';
+      });
+
+      const otpDigits = document.querySelectorAll('.otp-digit');
+      otpDigits.forEach(function (input, idx) {
+        input.addEventListener('input', function () {
+          if (this.value.length === 1 && idx < otpDigits.length - 1) {
+            otpDigits[idx + 1].focus();
+          }
+        });
+      });
+
+      document.getElementById('btn-forgot-password').addEventListener('click', function () {
+        hideAllPanels();
+        forgotPanel.hidden = false;
+      });
+      document.getElementById('btn-back-from-forgot').addEventListener('click', function () {
+        hideAllPanels();
+        formPanel.hidden = false;
+      });
+      document.getElementById('btn-send-reset').addEventListener('click', function () {
+        document.getElementById('reset-sent-msg').hidden = false;
+      });
+      document.getElementById('btn-resend-reset').addEventListener('click', function () {
+        this.textContent = 'Verification email resent!';
+      });
+    })();
+  </script>
+</body></html>

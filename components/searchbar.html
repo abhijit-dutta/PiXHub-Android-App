@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Searchbar — PiXHub Editorial Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface p-gutter-xl max-w-5xl mx-auto font-body">
+
+  <header class="mb-section">
+    <h1 class="font-headline text-headline-lg mb-gutter-sm">Searchbar</h1>
+    <p class="text-body-md text-light-on-surface-variant">
+      Pill-shaped search input paired with a circular filter trigger for discovering events, members, and creators.
+    </p>
+  </header>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md mb-gutter-xs">standard</h2>
+    <p class="text-body-sm text-light-on-surface-variant mb-gutter-lg">
+      Primary search bar used at the top of Home, Explore Members, and Creator Zone.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-lg">
+      <!-- COMPONENT: searchbar-standard -->
+      <form
+        data-component-id="searchbar-standard"
+        data-component-type="searchbar"
+        data-component-variant="standard"
+        role="search"
+        class="w-full max-w-sm flex items-center gap-gutter-sm rounded-full bg-light-surface-container-lowest pl-gutter-lg pr-gutter-xs py-gutter-xs shadow-sm border border-light-outline-variant/40"
+      >
+        <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">search</span>
+        <input
+          id="search-input-01"
+          type="search"
+          aria-label="Search PiXHub"
+          placeholder="Search events, photos, creators..."
+          class="w-full bg-transparent border-none focus:ring-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant py-gutter-xs"
+        />
+        <button type="submit" aria-label="Filter search" class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-light-primary text-light-on-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+</body>
+</html>

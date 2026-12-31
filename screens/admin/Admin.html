@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PiXHub — Admin Console</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <script>
+    (function () {
+      function applyTheme() {
+        const saved = localStorage.getItem('pixhub-theme') || 'system';
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = saved === 'dark' || (saved === 'system' && prefersDark);
+        document.documentElement.classList.toggle('dark', isDark);
+      }
+      applyTheme();
+      if (window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+          if ((localStorage.getItem('pixhub-theme') || 'system') === 'system') applyTheme();
+        });
+      }
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes pixhubFadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pixhubSheetUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-fade-up { animation: pixhubFadeUp 0.45s cubic-bezier(0.05, 0.7, 0.1, 1) both; }
+    .anim-sheet-up { animation: pixhubSheetUp 0.38s cubic-bezier(0.05, 0.7, 0.1, 1) both; }
+    .anim-delay-1 { animation-delay: 0.05s; }
+    .anim-delay-2 { animation-delay: 0.10s; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-fade-up, .anim-sheet-up { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col bg-light-surface dark:bg-dark-surface relative pb-12">
+
+    <!-- Contextual Header (Android Material 3 Top App Bar) -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-md anim-fade-up">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <a
+          href="../profile/Profile.html"
+          aria-label="Back to Profile"
+          class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-all duration-state-change active:scale-95 shrink-0"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col min-w-0">
+          <h1 class="font-display text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg-mobile">
+            Admin Console
+          </h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+            Signed in as <span class="font-medium text-light-on-surface dark:text-dark-on-surface">Core Member</span>
+          </p>
+        </div>
+      </div>
+
+      <span id="active-role-badge" class="rounded-full bg-accent-lime text-on-accent-lime px-gutter-md py-gutter-xs font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+        Core Member
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin flex flex-col gap-section anim-fade-up anim-delay-1">
+
+      <!-- Role View Switcher -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="Role view">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <h2 class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Role View</h2>
+        </div>
+
+        <div class="-mx-page-margin px-page-margin flex items-center gap-gutter-xs overflow-x-auto no-scrollbar pb-gutter-xs">
+          <button type="button" data-role="Owner" class="role-pill shrink-0 min-h-[48px] rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-md font-label text-label-md transition-all duration-state-change active:scale-95">
+            <span data-design-text-token="label-md">Owner</span>
+          </button>
+          <button type="button" data-role="Developer" class="role-pill shrink-0 min-h-[48px] rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-md font-label text-label-md transition-all duration-state-change active:scale-95">
+            <span data-design-text-token="label-md">Developer</span>
+          </button>
+          <button type="button" data-role="Executive" class="role-pill shrink-0 min-h-[48px] rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-md font-label text-label-md transition-all duration-state-change active:scale-95">
+            <span data-design-text-token="label-md">Executive</span>
+          </button>
+          <button type="button" data-role="Core Member" class="role-pill shrink-0 min-h-[48px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-md font-label text-label-md transition-all duration-state-change active:scale-95">
+            <span data-design-text-token="label-md">Core Member</span>
+          </button>
+          <button type="button" data-role="Tester" class="role-pill shrink-0 min-h-[48px] rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-md font-label text-label-md transition-all duration-state-change active:scale-95">
+            <span data-design-text-token="label-md">Tester</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Glanceable Metrics -->
+      <section class="grid grid-cols-2 gap-gutter-md" aria-label="Club summary metrics">
+        <article class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Active RSVPs</span>
+          <span class="font-display text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg-mobile">142</span>
+          <span class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">+18 this week</span>
+        </article>
+        <article class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Pending Review</span>
+          <span class="font-display text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg-mobile">15</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Media &amp; Inquiries</span>
+        </article>
+      </section>
+
+      <!-- Dedicated Check-In Desk -->
+      <section class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md" aria-label="Check-In Desk">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Check-In Desk</h2>
+            <span id="checkin-tally" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">24 Checked-In · 6 Remaining</span>
+          </div>
+          <button
+            type="button"
+            onclick="simulateQrScan()"
+            class="inline-flex items-center gap-gutter-xs min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high px-gutter-md font-label text-label-sm text-light-on-surface dark:text-dark-on-surface shrink-0 transition-all duration-state-change active:scale-95"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_scanner</span>
+            <span>Scan Pass</span>
+          </button>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Select Event</span>
+          <select id="checkin-event-select" onchange="updateEventDesk()" class="w-full min-h-[48px] rounded-xl border border-light-outline-variant/40 dark:border-dark-outline-variant/40 bg-light-surface-container-lowest dark:bg-dark-surface-container-high px-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+            <option value="Golden Hour Photowalk|24 Checked-In · 6 Remaining">Golden Hour Photowalk · Dec 29</option>
+            <option value="Analog Film & Darkroom Week|18 Checked-In · 4 Remaining">Analog Film &amp; Darkroom Week · Dec 26 – Jan 02</option>
+            <option value="Studio Portrait Lab|12 Checked-In · 8 Remaining">Studio Portrait Lab · Jan 04</option>
+          </select>
+        </label>
+
+        <div id="qr-preview-box" hidden class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container-high p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="material-symbols-outlined text-headline-md text-success" aria-hidden="true">qr_code_2</span>
+            <div class="flex flex-col min-w-0">
+              <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Pass Detected</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">PIX-2026-084 · Maya Kapoor</span>
+            </div>
+          </div>
+          <button type="button" onclick="verifyPassCheckin('PIX-2026-084')" class="min-h-[48px] rounded-full bg-accent-lime text-on-accent-lime px-gutter-md font-label text-label-sm shrink-0 transition-all duration-state-change active:scale-95">Confirm</button>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <input id="admin-pass-input" type="text" placeholder="Enter pass code or @handle..." class="w-full min-h-[48px] rounded-full border border-light-outline-variant/40 dark:border-dark-outline-variant/40 bg-light-surface-container-lowest dark:bg-dark-surface-container-high px-gutter-md font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" />
+          <button type="button" onclick="verifyPassCheckin()" class="min-h-[48px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg font-label text-label-md shrink-0 transition-all duration-state-change active:scale-95">Check In</button>
+        </div>
+        <p id="checkin-status" hidden class="font-label text-label-sm text-success"></p>
+      </section>
+
+      <!-- Separate Completion OTP Panel -->
+      <section class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex items-center justify-between gap-gutter-md" aria-label="Completion OTP panel">
+        <div class="flex flex-col gap-gutter-xs min-w-0">
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Completion OTP</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            Share at event wrap-up so checked-in members can verify completion.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="rotateDemoOtp()"
+          class="rounded-xl bg-accent-lime text-on-accent-lime px-gutter-md py-gutter-sm min-h-[48px] flex flex-col items-center justify-center shrink-0 transition-all duration-state-change active:scale-95"
+          aria-label="Refresh completion OTP"
+        >
+          <span id="completion-otp-code" class="font-mono text-title-md leading-none">849 210</span>
+          <span class="font-mono text-label-sm leading-none mt-1">Tap to refresh</span>
+        </button>
+      </section>
+
+      <!-- Admin Modules -->
+      <section class="flex flex-col gap-gutter-md anim-fade-up anim-delay-2" aria-label="Management modules">
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Management Modules</h2>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Module 1: Events & Registrations -->
+          <button
+            type="button"
+            onclick="openModuleView('events', this)"
+            class="admin-module text-left w-full min-h-[48px] rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-all duration-state-change active:scale-[0.98]"
+            data-roles="Owner Developer Executive Core Member"
+          >
+            <div class="flex items-center gap-gutter-md min-w-0 flex-1">
+              <span class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high flex items-center justify-center shrink-0 text-light-on-surface dark:text-dark-on-surface">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+              </span>
+              <div class="flex flex-col min-w-0 flex-1">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-snug" data-design-text-token="title-md">Events &amp; Registrations</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Create events, manage attendee lists</p>
+              </div>
+            </div>
+            <span class="module-status rounded-full bg-accent-lime text-on-accent-lime px-gutter-sm py-0.5 font-label text-label-sm whitespace-nowrap shrink-0" data-design-text-token="label-sm">Full</span>
+          </button>
+
+          <!-- Module 2: Gallery & Documents -->
+          <button
+            type="button"
+            onclick="openModuleView('gallery', this)"
+            class="admin-module text-left w-full min-h-[48px] rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-all duration-state-change active:scale-[0.98]"
+            data-roles="Owner Developer Executive Core Member Tester"
+          >
+            <div class="flex items-center gap-gutter-md min-w-0 flex-1">
+              <span class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high flex items-center justify-center shrink-0 text-light-on-surface dark:text-dark-on-surface">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_library</span>
+              </span>
+              <div class="flex flex-col min-w-0 flex-1">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-snug" data-design-text-token="title-md">Gallery &amp; Documents</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Curate galleries, club guidelines</p>
+              </div>
+            </div>
+            <span class="module-status rounded-full bg-accent-lime text-on-accent-lime px-gutter-sm py-0.5 font-label text-label-sm whitespace-nowrap shrink-0" data-design-text-token="label-sm">Full</span>
+          </button>
+
+          <!-- Module 3: Inquiries & RSVPs -->
+          <button
+            type="button"
+            onclick="openModuleView('inquiries', this)"
+            class="admin-module text-left w-full min-h-[48px] rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-all duration-state-change active:scale-[0.98]"
+            data-roles="Owner Developer Executive Core Member"
+          >
+            <div class="flex items-center gap-gutter-md min-w-0 flex-1">
+              <span class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high flex items-center justify-center shrink-0 text-light-on-surface dark:text-dark-on-surface">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">inbox</span>
+              </span>
+              <div class="flex flex-col min-w-0 flex-1">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-snug" data-design-text-token="title-md">Inquiries &amp; RSVPs</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">3 open member inquiries</p>
+              </div>
+            </div>
+            <span class="module-status rounded-full bg-accent-lime text-on-accent-lime px-gutter-sm py-0.5 font-label text-label-sm whitespace-nowrap shrink-0" data-design-text-token="label-sm">Full</span>
+          </button>
+
+          <!-- Module 4: Members & Leadership -->
+          <button
+            type="button"
+            onclick="openModuleView('members', this)"
+            class="admin-module text-left w-full min-h-[48px] rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-all duration-state-change active:scale-[0.98]"
+            data-roles="Owner Developer Executive"
+          >
+            <div class="flex items-center gap-gutter-md min-w-0 flex-1">
+              <span class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high flex items-center justify-center shrink-0 text-light-on-surface dark:text-dark-on-surface">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">badge</span>
+              </span>
+              <div class="flex flex-col min-w-0 flex-1">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-snug truncate" data-design-text-token="title-md">Members &amp; Leadership</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Update designations &amp; leadership</p>
+              </div>
+            </div>
+            <span class="module-status rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-sm py-0.5 font-label text-label-sm whitespace-nowrap shrink-0" data-design-text-token="label-sm">Restricted</span>
+          </button>
+
+          <!-- Module 5: User Roles & Permissions -->
+          <button
+            type="button"
+            onclick="openModuleView('roles', this)"
+            class="admin-module text-left w-full min-h-[48px] rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-all duration-state-change active:scale-[0.98]"
+            data-roles="Owner Developer"
+          >
+            <div class="flex items-center gap-gutter-md min-w-0 flex-1">
+              <span class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high flex items-center justify-center shrink-0 text-light-on-surface dark:text-dark-on-surface">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">security</span>
+              </span>
+              <div class="flex flex-col min-w-0 flex-1">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-snug" data-design-text-token="title-md">User Roles &amp; Permissions</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Owner, Developer, Executive policies</p>
+              </div>
+            </div>
+            <span class="module-status rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-sm py-0.5 font-label text-label-sm whitespace-nowrap shrink-0" data-design-text-token="label-sm">Restricted</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Full-Screen Module Detail Sub-View -->
+    <div id="module-detail-view" hidden class="fixed inset-0 z-50 bg-light-surface dark:bg-dark-surface overflow-y-auto anim-sheet-up">
+      <div class="min-h-screen w-full max-w-md mx-auto flex flex-col pb-12">
+        <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center gap-gutter-md sticky top-0 z-10 bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-sm">
+          <button
+            type="button"
+            onclick="closeModuleView()"
+            aria-label="Back to Admin Console"
+            class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-all duration-state-change active:scale-95 shrink-0"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <h2 id="mod-view-title" class="font-display text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">Module</h2>
+            <p id="mod-view-subtitle" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Module details</p>
+          </div>
+        </header>
+
+        <div id="mod-view-body" class="px-page-margin flex flex-col gap-gutter-md"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let savedScrollY = 0;
+    let currentSimulatedRole = 'Core Member';
+
+    const MODULE_CONTENT = {
+      events: {
+        title: 'Events & Registrations',
+        subtitle: 'Manage scheduled events & rosters',
+        html: `
+          <div class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md">Golden Hour Photowalk</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Oct 24 · 24 Confirmed · 6 Waitlisted</p>
+            <button type="button" onclick="this.textContent='Roster Exported'" class="min-h-[48px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-all duration-state-change active:scale-95">Export Attendee Roster</button>
+          </div>
+          <div class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md">Analog Film &amp; Darkroom Week</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Nov 02 · 18 Confirmed · 2 Spots Left</p>
+          </div>
+        `
+      },
+      gallery: {
+        title: 'Gallery & Documents',
+        subtitle: 'Curation queue & club guidelines',
+        html: `
+          <div class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md">Weekly Portfolio Submissions (4)</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Civic Geometry, Tungsten Studies, Monsoon Frames, Botanical Light</p>
+            <button type="button" onclick="this.textContent='Queue Reviewed'" class="min-h-[48px] rounded-full bg-accent-lime text-on-accent-lime font-label text-label-md transition-all duration-state-change active:scale-95">Approve Featured Queue</button>
+          </div>
+        `
+      },
+      inquiries: {
+        title: 'Inquiries & RSVPs',
+        subtitle: 'Open member requests',
+        html: `
+          <div class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md">Waitlist Upgrade Request · @sana_doc</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Requesting Studio Portrait Lab seat if a cancellation opens.</p>
+            <button type="button" onclick="this.textContent='Marked Resolved'" class="min-h-[48px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-all duration-state-change active:scale-95">Resolve Inquiry</button>
+          </div>
+        `
+      },
+      members: {
+        title: 'Members & Leadership',
+        subtitle: 'Club roster & designations',
+        html: `
+          <div class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md">Active Leadership Roster</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Elena Vance (Executive) · Rohan Das (Developer) · Aarav Mehta (Core Member)</p>
+          </div>
+        `
+      },
+      roles: {
+        title: 'User Roles & Permissions',
+        subtitle: 'Tier access policies',
+        html: `
+          <div class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md">Permission Matrix</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Owner &amp; Developer: Full access · Executive: Events &amp; Members · Core Member: Events &amp; Check-In.</p>
+          </div>
+        `
+      }
+    };
+
+    function updateEventDesk() {
+      const val = document.getElementById('checkin-event-select').value;
+      const parts = val.split('|');
+      document.getElementById('checkin-tally').textContent = parts[1] || '';
+      document.getElementById('checkin-status').hidden = true;
+    }
+
+    function simulateQrScan() {
+      const box = document.getElementById('qr-preview-box');
+      box.hidden = !box.hidden;
+    }
+
+    function verifyPassCheckin(prefill) {
+      const input = document.getElementById('admin-pass-input');
+      const code = (prefill || input.value || '').trim();
+      const status = document.getElementById('checkin-status');
+      if (!code) {
+        status.textContent = 'Enter a pass code or use Scan Pass first.';
+        status.className = 'font-label text-label-sm text-warning';
+        status.hidden = false;
+        return;
+      }
+      input.value = code;
+      document.getElementById('qr-preview-box').hidden = true;
+      status.textContent = 'Pass ' + code + ' verified & checked in.';
+      status.className = 'font-label text-label-sm text-success';
+      status.hidden = false;
+    }
+
+    function rotateDemoOtp() {
+      const codes = ['849 210', '394 718', '612 045', '905 332'];
+      const el = document.getElementById('completion-otp-code');
+      const next = codes[(codes.indexOf(el.textContent.trim()) + 1) % codes.length];
+      el.textContent = next;
+    }
+
+    function openModuleView(key, btn) {
+      const allowed = (btn.getAttribute('data-roles') || '').indexOf(currentSimulatedRole) !== -1;
+      savedScrollY = window.scrollY;
+      const mod = MODULE_CONTENT[key];
+      document.getElementById('mod-view-title').textContent = mod.title;
+      document.getElementById('mod-view-subtitle').textContent = allowed ? mod.subtitle : 'Restricted for ' + currentSimulatedRole + ' tier';
+      const body = document.getElementById('mod-view-body');
+      if (!allowed) {
+        body.innerHTML = '<div class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-xs"><h3 class="font-title text-title-md text-light-error dark:text-dark-error">Access Restricted</h3><p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">The ' + currentSimulatedRole + ' tier does not have permission to open ' + mod.title + '.</p></div>';
+      } else {
+        body.innerHTML = mod.html;
+      }
+      document.getElementById('module-detail-view').hidden = false;
+      window.scrollTo(0, 0);
+    }
+
+    function closeModuleView() {
+      document.getElementById('module-detail-view').hidden = true;
+      window.scrollTo(0, savedScrollY);
+    }
+
+    (function () {
+      const pills = document.querySelectorAll('.role-pill');
+      const badge = document.getElementById('active-role-badge');
+      const modules = document.querySelectorAll('.admin-module');
+
+      function updateRole(role) {
+        currentSimulatedRole = role;
+        badge.textContent = role;
+        modules.forEach(function (mod) {
+          const allowed = (mod.getAttribute('data-roles') || '').indexOf(role) !== -1;
+          const status = mod.querySelector('.module-status');
+          if (allowed) {
+            status.textContent = 'Full';
+            status.className = 'module-status rounded-full bg-accent-lime text-on-accent-lime px-gutter-sm py-0.5 font-label text-label-sm whitespace-nowrap shrink-0';
+          } else {
+            status.textContent = 'Restricted';
+            status.className = 'module-status rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-sm py-0.5 font-label text-label-sm whitespace-nowrap shrink-0';
+          }
+        });
+      }
+
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          const role = pill.getAttribute('data-role');
+          pills.forEach(function (p) {
+            p.className = 'role-pill shrink-0 min-h-[48px] rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-md font-label text-label-md transition-all duration-state-change active:scale-95';
+          });
+          pill.className = 'role-pill shrink-0 min-h-[48px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-md font-label text-label-md transition-all duration-state-change active:scale-95';
+          updateRole(role);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

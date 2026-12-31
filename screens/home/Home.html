@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PiXHub — Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <script>
+    (function () {
+      function applyTheme() {
+        const saved = localStorage.getItem('pixhub-theme') || 'system';
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = saved === 'dark' || (saved === 'system' && prefersDark);
+        document.documentElement.classList.toggle('dark', isDark);
+      }
+      applyTheme();
+      if (window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+          if ((localStorage.getItem('pixhub-theme') || 'system') === 'system') applyTheme();
+        });
+      }
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes pixhubFadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-fade-up { animation: pixhubFadeUp 0.45s cubic-bezier(0.05, 0.7, 0.1, 1) both; }
+    .anim-delay-1 { animation-delay: 0.05s; }
+    .anim-delay-2 { animation-delay: 0.10s; }
+    .anim-delay-3 { animation-delay: 0.15s; }
+    .anim-delay-4 { animation-delay: 0.20s; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-fade-up { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col bg-light-surface dark:bg-dark-surface relative pb-24">
+
+    <!-- Top Greeting Header -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-md anim-fade-up">
+      <div class="flex flex-col min-w-0">
+        <h1 id="time-greeting" class="font-display text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg-mobile">
+          Good morning, Maya
+        </h1>
+        <p id="home-subtitle" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+          PiXelance · Core Member
+        </p>
+      </div>
+
+      <div id="home-member-actions" class="flex items-center gap-gutter-sm shrink-0">
+        <!-- Notifications Bell -->
+        <a
+          href="../notifications/Notifications.html"
+          aria-label="Open notifications"
+          class="relative inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/40 text-light-on-surface dark:text-dark-on-surface shadow-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high"
+        >
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span class="absolute top-3 right-3 w-2 h-2 rounded-full bg-light-error dark:bg-dark-error" aria-hidden="true"></span>
+        </a>
+
+        <!-- COMPONENT: avatar-image -->
+        <a
+          href="../profile/Profile.html"
+          data-component-id="avatar-image"
+          data-component-type="avatar"
+          data-component-variant="image"
+          aria-label="Open Maya Kapoor profile"
+          class="w-12 h-12 rounded-full overflow-hidden bg-light-surface-container-high border border-light-outline-variant/40 shrink-0 block"
+        >
+          <img src="../../images/avatar_maya.jpg" alt="Maya Kapoor" class="w-full h-full object-cover" />
+        </a>
+      </div>
+
+      <a
+        id="home-guest-signin"
+        hidden
+        href="../launch-login/LaunchLogin.html"
+        class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg min-h-[48px] font-label text-label-md shrink-0"
+      >
+        <span>Sign in</span>
+      </a>
+    </header>
+
+    <!-- Main Feed -->
+    <main class="px-page-margin flex flex-col gap-section">
+
+      <!-- Search -->
+      <section class="flex flex-col gap-gutter-md" aria-label="Discover PiXHub">
+        <!-- COMPONENT: searchbar-standard -->
+        <form
+          data-component-id="searchbar-standard"
+          data-component-type="searchbar"
+          data-component-variant="standard"
+          role="search"
+          onsubmit="event.preventDefault();"
+          class="w-full flex items-center gap-gutter-sm rounded-full bg-light-surface-container-low dark:bg-dark-surface-container pl-gutter-lg pr-gutter-xs py-1 transition-colors duration-state-change"
+        >
+          <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">search</span>
+          <input
+            id="home-search-input"
+            type="search"
+            aria-label="Search events, gallery, and creators"
+            placeholder="Search events, photos, creators..."
+            class="w-full bg-transparent border-none focus:ring-0 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant py-gutter-xs"
+          />
+          <a
+            href="../events/Events.html"
+            aria-label="Browse all events"
+            class="inline-flex items-center justify-center w-11 h-11 shrink-0 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary transition-transform duration-200 active:scale-95"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+          </a>
+        </form>
+      </section>
+
+      <!-- Club Information & Announcement Banner -->
+      <section class="anim-fade-up anim-delay-1" aria-label="Club announcements">
+        <!-- COMPONENT: card-elevated -->
+        <article
+          data-component-id="card-elevated"
+          data-component-type="card"
+          data-component-variant="elevated"
+          class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex items-start gap-gutter-md"
+        >
+          <span class="w-10 h-10 rounded-full bg-accent-lime text-on-accent-lime flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-title-md">campaign</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Annual Frame Exhibition Open</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Submit up to 3 high-res prints before Jan 5 for the winter showcase.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Featured Event Hero Card -->
+      <section data-home-section="events" class="flex flex-col gap-gutter-md anim-fade-up anim-delay-2" aria-label="Featured event">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Featured Event</h2>
+          <a href="../events/Events.html" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container px-gutter-md min-h-[40px] font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">All events</a>
+        </div>
+
+        <article class="group relative w-full h-80 rounded-xl overflow-hidden shadow-md bg-light-primary">
+          <img
+            src="../../images/event_photowalk.jpg"
+            alt="PiXelance photographers on an urban golden hour photowalk"
+            class="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-light-primary via-light-primary/70 to-transparent pointer-events-none"></div>
+
+          <!-- Top Badges & Favorite -->
+          <div class="absolute top-gutter-lg inset-x-gutter-lg flex items-center justify-between">
+            <span class="rounded-full bg-light-surface-container-lowest/90 text-light-on-surface px-gutter-md py-gutter-xs font-mono text-mono-sm" data-design-text-token="mono-sm">
+              DEC 29 · 4:30 PM
+            </span>
+            <!-- COMPONENT: button-icon-surface -->
+            <button
+              data-component-id="button-icon-surface"
+              data-component-type="button"
+              data-component-variant="icon"
+              type="button"
+              aria-label="Save event"
+              class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface shadow-sm transition-transform duration-200 ease-out active:scale-90"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+            </button>
+          </div>
+
+          <!-- Bottom Content & Pill CTA -->
+          <div class="absolute bottom-gutter-lg inset-x-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span id="featured-event-meta" class="font-label text-label-sm text-light-on-primary" data-design-text-token="label-sm">Confirmed · Waterfront Pier · 24/30 Going</span>
+              <h3 class="font-display text-headline-lg-mobile text-light-on-primary" data-design-text-token="headline-lg-mobile">
+                Golden Hour Photowalk
+              </h3>
+            </div>
+
+            <a
+              id="featured-event-cta"
+              href="../event-detail/EventDetail.html?view=pass"
+              class="w-full rounded-full bg-accent-lime text-on-accent-lime p-1 pl-gutter-lg min-h-[48px] flex items-center justify-between transition-colors duration-state-change active:scale-[0.98]"
+            >
+              <span id="featured-event-cta-label" class="font-label text-label-lg" data-design-text-token="label-lg">Show pass</span>
+              <span class="w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface flex items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">qr_code_2</span>
+              </span>
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <!-- Gallery & Community Clicks -->
+      <section data-home-section="gallery" class="flex flex-col gap-gutter-md anim-fade-up anim-delay-3" aria-label="Gallery and community clicks">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Gallery &amp; Clicks</h2>
+          <a href="../highlights/Highlights.html" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container px-gutter-md min-h-[40px] font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Open gallery</a>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <a href="../highlights/Highlights.html" class="group rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden flex flex-col h-full transition-transform duration-200 ease-out active:scale-[0.98]">
+            <div class="aspect-[3/4] w-full overflow-hidden bg-light-surface-container dark:bg-dark-surface-container-high">
+              <img
+                src="../../images/highlight_architecture.jpg"
+                alt="Concrete Pavilion in Afternoon Light by Aarav"
+                class="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+              />
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Sunlit Concrete</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">by @aarav_lens</p>
+            </div>
+          </a>
+
+          <a href="../highlights/Highlights.html" class="group rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden flex flex-col h-full transition-transform duration-200 ease-out active:scale-[0.98]">
+            <div class="aspect-[3/4] w-full overflow-hidden bg-light-surface-container dark:bg-dark-surface-container-high">
+              <img
+                src="../../images/highlight_portrait.jpg"
+                alt="Analog Rim Study by Elena"
+                class="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+              />
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Analog Study</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">by @elena_v</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Featured Members & Creators -->
+      <section data-home-section="creators" class="flex flex-col gap-gutter-md anim-fade-up anim-delay-3" aria-label="Featured members and creators">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Featured Creators</h2>
+          <a href="../creators/Creators.html" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container px-gutter-md min-h-[40px] font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Explore all</a>
+        </div>
+
+        <div class="grid grid-cols-1 gap-gutter-sm">
+          <!-- Creator 1 -->
+          <a
+            href="../creators/Creators.html"
+            data-component-id="card-interactive-2"
+            data-component-type="card"
+            data-component-variant="interactive"
+            class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md flex items-center justify-between gap-gutter-md cursor-pointer hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-all duration-200 ease-out active:scale-[0.98]"
+          >
+            <div class="flex items-center gap-gutter-md">
+              <img src="../../images/avatar_aarav.jpg" alt="Aarav Mehta" class="w-12 h-12 rounded-full object-cover shrink-0" />
+              <div class="flex flex-col">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Aarav Mehta</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">@aarav_lens · Street &amp; Architecture</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <!-- Creator 2 -->
+          <a
+            href="../creators/Creators.html"
+            data-component-id="card-interactive-2"
+            data-component-type="card"
+            data-component-variant="interactive"
+            class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md flex items-center justify-between gap-gutter-md cursor-pointer hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-all duration-200 ease-out active:scale-[0.98]"
+          >
+            <div class="flex items-center gap-gutter-md">
+              <img src="../../images/avatar_elena.jpg" alt="Elena Vance" class="w-12 h-12 rounded-full object-cover shrink-0" />
+              <div class="flex flex-col">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Elena Vance</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">@elena_v · Studio Portraits</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- PiXelance Club Stats -->
+      <section class="flex flex-col gap-gutter-md anim-fade-up anim-delay-4" aria-label="PiXelance community">
+        <article class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">We Capture to Conquer</h2>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">EST. 2022</span>
+          </div>
+
+          <div class="grid grid-cols-3 divide-x divide-light-outline-variant/25 dark:divide-dark-outline-variant/25 border-y border-light-outline-variant/20 dark:border-dark-outline-variant/20 py-gutter-md text-center">
+            <div class="flex flex-col">
+              <span class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">180+</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Members</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">42</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Events</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">4 Yrs</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Legacy</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant/20 dark:border-dark-outline-variant/20">
+            <a href="../creators/Creators.html?tab=team" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface min-h-[48px]" data-design-text-token="label-md">
+              <span>About PiXelance &amp; Socials</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+            </a>
+            <button type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Back to top" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container-highest px-gutter-md min-h-[44px] font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-200 active:scale-95" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_upward</span>
+              <span>Top</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Android Material 3 Navigation Bar -->
+    <nav
+      aria-label="Primary navigation"
+      class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-40 bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant/20 dark:border-dark-outline-variant/20 px-gutter-sm pt-gutter-sm pb-[max(8px,env(safe-area-inset-bottom))] flex items-center justify-around"
+    >
+      <a href="Home.html" aria-label="Home" aria-current="page" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface dark:text-dark-on-surface">
+        <span class="w-14 h-8 rounded-full bg-accent-lime text-on-accent-lime flex items-center justify-center transition-all duration-300 ease-out">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">home</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../events/Events.html" aria-label="Events" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Events</span>
+      </a>
+      <a href="../highlights/Highlights.html" aria-label="Gallery" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">photo_library</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Gallery</span>
+      </a>
+      <a href="../creators/Creators.html" aria-label="Directory" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Directory</span>
+      </a>
+      <a href="../profile/Profile.html" aria-label="Profile" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const urlSession = params.get('session');
+      if (urlSession === 'guest' || urlSession === 'member') {
+        localStorage.setItem('pixhub-session', urlSession);
+      }
+      const session = localStorage.getItem('pixhub-session') || 'member';
+      const isGuest = session === 'guest';
+
+      const hour = new Date().getHours();
+      const greetingEl = document.getElementById('time-greeting');
+      const subtitleEl = document.getElementById('home-subtitle');
+      const memberActions = document.getElementById('home-member-actions');
+      const guestSignin = document.getElementById('home-guest-signin');
+      const featuredMeta = document.getElementById('featured-event-meta');
+      const featuredCta = document.getElementById('featured-event-cta');
+      const featuredCtaLabel = document.getElementById('featured-event-cta-label');
+
+      let prefix = 'Good morning';
+      if (hour >= 12 && hour < 17) {
+        prefix = 'Good afternoon';
+      } else if (hour >= 17 || hour < 5) {
+        prefix = 'Good evening';
+      }
+
+      if (isGuest) {
+        if (greetingEl) greetingEl.textContent = 'Explore PiXHub';
+        if (subtitleEl) subtitleEl.textContent = 'Public club preview';
+        if (memberActions) memberActions.hidden = true;
+        if (guestSignin) guestSignin.hidden = false;
+        if (featuredMeta) featuredMeta.textContent = 'Waterfront Pier · 24/30 Going';
+        if (featuredCta) {
+          featuredCta.href = '../event-detail/EventDetail.html?state=unregistered';
+          featuredCta.className = 'w-full rounded-full bg-light-surface-container-lowest/20 border border-light-on-primary/30 p-1 pl-gutter-lg min-h-[48px] flex items-center justify-between text-light-on-primary hover:bg-light-surface-container-lowest/30 transition-colors duration-state-change active:scale-[0.98]';
+        }
+        if (featuredCtaLabel) featuredCtaLabel.textContent = 'RSVP & View Details';
+      } else {
+        if (greetingEl) greetingEl.textContent = prefix + ', Maya';
+      }
+
+      const searchInput = document.getElementById('home-search-input');
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          const query = searchInput.value.trim().toLowerCase();
+          document.querySelectorAll('[data-home-section]').forEach(function (section) {
+            const text = (section.textContent || '').toLowerCase();
+            section.hidden = Boolean(query) && text.indexOf(query) === -1;
+          });
+        });
+      }
+
+      const favBtn = document.querySelector('[aria-label="Save event"]');
+      if (favBtn) {
+        favBtn.addEventListener('click', function () {
+          const saved = favBtn.getAttribute('aria-pressed') === 'true';
+          favBtn.setAttribute('aria-pressed', saved ? 'false' : 'true');
+          const icon = favBtn.querySelector('.material-symbols-outlined');
+          if (icon) {
+            icon.style.fontVariationSettings = saved ? "'FILL' 0" : "'FILL' 1";
+          }
+          favBtn.classList.toggle('bg-accent-lime', !saved);
+          favBtn.classList.toggle('text-on-accent-lime', !saved);
+          favBtn.classList.toggle('bg-light-surface-container-lowest/90', saved);
+          favBtn.classList.toggle('text-light-on-surface', saved);
+        });
+      }
+    })();
+
+    function filterHomeFeed(category, activeBtn) {
+      document.querySelectorAll('.home-chip').forEach(function (btn) {
+        const isActive = btn === activeBtn;
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        if (isActive) {
+          btn.className = 'home-chip shrink-0 inline-flex items-center justify-center rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg py-gutter-sm font-label text-label-md transition-colors duration-state-change ease-state-change';
+        } else {
+          btn.className = 'home-chip shrink-0 inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/50 dark:border-dark-outline-variant/50 px-gutter-lg py-gutter-sm font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high';
+        }
+      });
+
+      document.querySelectorAll('[data-home-section]').forEach(function (section) {
+        const secType = section.getAttribute('data-home-section');
+        section.hidden = category !== 'all' && secType !== category;
+      });
+    }
+  </script>
+</body>
+</html>

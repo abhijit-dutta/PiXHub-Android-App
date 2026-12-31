@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PiXHub — Gallery</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <script>
+    (function () {
+      function applyTheme() {
+        const saved = localStorage.getItem('pixhub-theme') || 'system';
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = saved === 'dark' || (saved === 'system' && prefersDark);
+        document.documentElement.classList.toggle('dark', isDark);
+      }
+      applyTheme();
+      if (window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+          if ((localStorage.getItem('pixhub-theme') || 'system') === 'system') applyTheme();
+        });
+      }
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes pixhubFadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pixhubSheetUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-fade-up { animation: pixhubFadeUp 0.45s cubic-bezier(0.05, 0.7, 0.1, 1) both; }
+    .anim-delay-1 { animation-delay: 0.05s; }
+    .anim-delay-2 { animation-delay: 0.10s; }
+    .anim-delay-3 { animation-delay: 0.15s; }
+    .anim-sheet-up { animation: pixhubSheetUp 0.36s cubic-bezier(0.05, 0.7, 0.1, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-fade-up, .anim-sheet-up { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col bg-light-surface dark:bg-dark-surface relative pb-24">
+
+    <!-- Top App Bar (Android Material 3) -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-md anim-fade-up">
+      <div class="flex flex-col">
+        <h1 class="font-display text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg-mobile">
+          Gallery
+        </h1>
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+          Portfolios, Community Clicks &amp; club feed
+        </p>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <a
+          id="member-notif-btn"
+          href="../notifications/Notifications.html"
+          aria-label="Open notifications"
+          class="relative inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/40 text-light-on-surface dark:text-dark-on-surface shadow-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high"
+        >
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span class="absolute top-3 right-3 w-2 h-2 rounded-full bg-light-error dark:bg-dark-error" aria-hidden="true"></span>
+        </a>
+
+        <!-- COMPONENT: avatar-image -->
+        <a
+          id="member-avatar-link"
+          href="../profile/Profile.html"
+          data-component-id="avatar-image"
+          data-component-type="avatar"
+          data-component-variant="image"
+          aria-label="Maya Kapoor profile"
+          class="w-12 h-12 rounded-full overflow-hidden bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant/40 dark:border-dark-outline-variant/40 shrink-0"
+        >
+          <img src="../../images/avatar_maya.jpg" alt="Maya Kapoor" class="w-full h-full object-cover" />
+        </a>
+
+        <a
+          id="guest-signin-btn"
+          hidden
+          href="../launch-login/LaunchLogin.html"
+          class="inline-flex items-center justify-center min-h-[48px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg font-label text-label-md shrink-0"
+          data-design-text-token="label-md"
+        >
+          Sign in
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin flex flex-col gap-section">
+
+      <!-- Category Chips -->
+      <section aria-label="Gallery sections">
+        <div class="-mx-page-margin px-page-margin flex items-center gap-gutter-sm overflow-x-auto no-scrollbar pb-gutter-xs">
+          <button type="button" data-filter="all" onclick="filterGallery('all', this)" aria-pressed="true" class="gallery-chip shrink-0 min-h-[48px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">All</span>
+          </button>
+          <button type="button" data-filter="portfolios" onclick="filterGallery('portfolios', this)" aria-pressed="false" class="gallery-chip shrink-0 min-h-[48px] rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-lg font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+            <span data-design-text-token="label-md">Portfolios</span>
+          </button>
+          <button type="button" data-filter="clicks" onclick="filterGallery('clicks', this)" aria-pressed="false" class="gallery-chip shrink-0 min-h-[48px] rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-lg font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+            <span data-design-text-token="label-md">Community Clicks</span>
+          </button>
+          <button type="button" data-filter="instagram" onclick="filterGallery('instagram', this)" aria-pressed="false" class="gallery-chip shrink-0 min-h-[48px] rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-lg font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+            <span data-design-text-token="label-md">Instagram</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Weekly Recommended Portfolios -->
+      <section data-gallery-section="portfolios" class="flex flex-col gap-gutter-md anim-fade-up anim-delay-1" aria-label="Weekly recommended portfolios">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Weekly Portfolios</h2>
+          <a href="../creators/Creators.html" class="inline-flex items-center justify-center min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container px-gutter-md font-label text-label-md text-light-on-surface dark:text-dark-on-surface shrink-0" data-design-text-token="label-md">Creators</a>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <article class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden flex flex-col justify-between h-full transition-transform duration-200 active:scale-[0.98]">
+            <button
+              type="button"
+              onclick="openProjectDetail('Civic Geometry', 'Architecture', '12', 'Aarav Mehta', '../../images/highlight_architecture.jpg', 'Brutalist concrete geometry and harsh afternoon shadows across Civic Plaza and the engineering block.')"
+              class="text-left flex flex-col w-full group"
+            >
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-light-surface-container dark:bg-dark-surface-container-high">
+                <img src="../../images/highlight_architecture.jpg" alt="Civic Geometry cover" class="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105" />
+                <div class="absolute top-gutter-sm left-gutter-sm right-gutter-sm flex items-center justify-between gap-gutter-xs">
+                  <span class="rounded-full bg-accent-lime text-on-accent-lime px-gutter-sm py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Architecture</span>
+                  <span class="rounded-full bg-light-surface-container-lowest/90 dark:bg-dark-surface-container/90 text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-0.5 font-mono text-mono-sm" data-design-text-token="mono-sm">12</span>
+                </div>
+              </div>
+              <div class="px-gutter-md pt-gutter-md pb-gutter-xs min-w-0">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-snug" data-design-text-token="title-md">Civic Geometry</h3>
+              </div>
+            </button>
+            <a href="../creators/Creators.html" class="px-gutter-md pb-gutter-sm min-h-[48px] flex items-center font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface" data-design-text-token="body-sm">
+              by Aarav Mehta
+            </a>
+          </article>
+
+          <article class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden flex flex-col justify-between h-full transition-transform duration-200 active:scale-[0.98]">
+            <button
+              type="button"
+              onclick="openProjectDetail('Tungsten Studies', 'Portraits', '18', 'Elena Vance', '../../images/highlight_portrait.jpg', 'Warm tungsten rim lighting and low-key portrait studies shot in Studio B with 50mm prime glass.')"
+              class="text-left flex flex-col w-full group"
+            >
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-light-surface-container dark:bg-dark-surface-container-high">
+                <img src="../../images/highlight_portrait.jpg" alt="Tungsten Studies cover" class="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105" />
+                <div class="absolute top-gutter-sm left-gutter-sm right-gutter-sm flex items-center justify-between gap-gutter-xs">
+                  <span class="rounded-full bg-light-surface-container-lowest/90 dark:bg-dark-surface-container/90 text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Portraits</span>
+                  <span class="rounded-full bg-light-surface-container-lowest/90 dark:bg-dark-surface-container/90 text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-0.5 font-mono text-mono-sm" data-design-text-token="mono-sm">18</span>
+                </div>
+              </div>
+              <div class="px-gutter-md pt-gutter-md pb-gutter-xs min-w-0">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-snug truncate" data-design-text-token="title-md">Tungsten Studies</h3>
+              </div>
+            </button>
+            <a href="../creators/Creators.html" class="px-gutter-md pb-gutter-sm min-h-[48px] flex items-center font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface" data-design-text-token="body-sm">
+              by Elena Vance
+            </a>
+          </article>
+
+          <article data-extra-portfolio hidden class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden flex flex-col justify-between h-full transition-transform duration-200 active:scale-[0.98]">
+            <button
+              type="button"
+              onclick="openProjectDetail('Monsoon Frames', 'Street', '15', 'Rohan Das', '../../images/highlight_street_rain.jpg', 'Rain-slicked reflections and neon bokeh along Station Road after late evening showers.')"
+              class="text-left flex flex-col w-full group"
+            >
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-light-surface-container dark:bg-dark-surface-container-high">
+                <img src="../../images/highlight_street_rain.jpg" alt="Monsoon Frames cover" class="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105" />
+                <div class="absolute top-gutter-sm left-gutter-sm right-gutter-sm flex items-center justify-between gap-gutter-xs">
+                  <span class="rounded-full bg-light-surface-container-lowest/90 dark:bg-dark-surface-container/90 text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Street</span>
+                  <span class="rounded-full bg-light-surface-container-lowest/90 dark:bg-dark-surface-container/90 text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-0.5 font-mono text-mono-sm" data-design-text-token="mono-sm">15</span>
+                </div>
+              </div>
+              <div class="px-gutter-md pt-gutter-md pb-gutter-xs min-w-0">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-snug" data-design-text-token="title-md">Monsoon Frames</h3>
+              </div>
+            </button>
+            <a href="../creators/Creators.html" class="px-gutter-md pb-gutter-sm min-h-[48px] flex items-center font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface" data-design-text-token="body-sm">
+              by Rohan Das
+            </a>
+          </article>
+
+          <article data-extra-portfolio hidden class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden flex flex-col justify-between h-full transition-transform duration-200 active:scale-[0.98]">
+            <button
+              type="button"
+              onclick="openProjectDetail('Botanical Light', 'Macro', '09', 'Sana Qureshi', '../../images/highlight_macro_botanical.jpg', 'Close-up fern textures and morning dew captured inside the campus botanical conservatory.')"
+              class="text-left flex flex-col w-full group"
+            >
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-light-surface-container dark:bg-dark-surface-container-high">
+                <img src="../../images/highlight_macro_botanical.jpg" alt="Botanical Light cover" class="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105" />
+                <div class="absolute top-gutter-sm left-gutter-sm right-gutter-sm flex items-center justify-between gap-gutter-xs">
+                  <span class="rounded-full bg-accent-lime text-on-accent-lime px-gutter-sm py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Macro</span>
+                  <span class="rounded-full bg-light-surface-container-lowest/90 dark:bg-dark-surface-container/90 text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-0.5 font-mono text-mono-sm" data-design-text-token="mono-sm">09</span>
+                </div>
+              </div>
+              <div class="px-gutter-md pt-gutter-md pb-gutter-xs min-w-0">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-snug" data-design-text-token="title-md">Botanical Light</h3>
+              </div>
+            </button>
+            <a href="../creators/Creators.html" class="px-gutter-md pb-gutter-sm min-h-[48px] flex items-center font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface" data-design-text-token="body-sm">
+              by Sana Qureshi
+            </a>
+          </article>
+        </div>
+
+        <button
+          id="load-more-portfolios"
+          type="button"
+          onclick="loadMorePortfolios(this)"
+          class="w-full min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change"
+          data-design-text-token="label-md"
+        >
+          Load more portfolios
+        </button>
+      </section>
+
+      <!-- Community Clicks Grid -->
+      <section data-gallery-section="clicks" class="flex flex-col gap-gutter-md anim-fade-up anim-delay-2" aria-label="Community Clicks">
+        <div class="flex items-baseline justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Community Clicks</h2>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Last 7 days</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <!-- Photo 1 -->
+          <button
+            type="button"
+            onclick="openPhotoModal('../../images/highlight_street_rain.jpg', 'After the Rain', '@rohan_frames · Rohan Das', '28mm f/2 · Reflections along Station Road after evening showers.')"
+            class="group text-left rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden flex flex-col h-full transition-transform duration-200 ease-out active:scale-95"
+          >
+            <div class="aspect-[3/4] w-full overflow-hidden bg-light-surface-container dark:bg-dark-surface-container-high">
+              <img src="../../images/highlight_street_rain.jpg" alt="After the Rain by Rohan Das" class="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105" />
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">After the Rain</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">by @rohan_frames</p>
+            </div>
+          </button>
+
+          <!-- Photo 2 -->
+          <button
+            type="button"
+            onclick="openPhotoModal('../../images/highlight_macro_botanical.jpg', 'Morning Fern Dew', '@sana_doc · Sana Qureshi', '90mm Macro · Botanical Conservatory morning light study.')"
+            class="group text-left rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden flex flex-col h-full transition-transform duration-200 ease-out active:scale-95"
+          >
+            <div class="aspect-[3/4] w-full overflow-hidden bg-light-surface-container dark:bg-dark-surface-container-high">
+              <img src="../../images/highlight_macro_botanical.jpg" alt="Morning Fern Dew by Sana Qureshi" class="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105" />
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Morning Dew</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">by @sana_doc</p>
+            </div>
+          </button>
+
+          <!-- Photo 3 -->
+          <button
+            type="button"
+            onclick="openPhotoModal('../../images/highlight_architecture.jpg', 'Sunlit Concrete Pavilion', '@aarav_lens · Aarav Mehta', '35mm f/4 · Captured during the Autumn Architecture Walk at Civic Plaza.')"
+            class="group text-left rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden flex flex-col h-full transition-transform duration-200 ease-out active:scale-95"
+          >
+            <div class="aspect-[3/4] w-full overflow-hidden bg-light-surface-container dark:bg-dark-surface-container-high">
+              <img src="../../images/highlight_architecture.jpg" alt="Sunlit Concrete Pavilion by Aarav Mehta" class="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105" />
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Sunlit Concrete</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">by @aarav_lens</p>
+            </div>
+          </button>
+
+          <!-- Photo 4 -->
+          <button
+            type="button"
+            onclick="openPhotoModal('../../images/highlight_portrait.jpg', 'Analog Rim Study', '@elena_v · Elena Vance', '50mm f/1.8 · Tungsten rim light test from Studio Portrait Lab.')"
+            class="group text-left rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden flex flex-col h-full transition-transform duration-200 ease-out active:scale-95"
+          >
+            <div class="aspect-[3/4] w-full overflow-hidden bg-light-surface-container dark:bg-dark-surface-container-high">
+              <img src="../../images/highlight_portrait.jpg" alt="Analog Rim Study by Elena Vance" class="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105" />
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Analog Study</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">by @elena_v</p>
+            </div>
+          </button>
+          <!-- Photo 5 (Hidden until Load more) -->
+          <button
+            type="button"
+            data-extra-click
+            hidden
+            onclick="openPhotoModal('../../images/event_photowalk.jpg', 'Waterfront Dusk', '@aarav_lens · Aarav Mehta', '50mm f/2 · Golden Hour Photowalk warm reflection frame.')"
+            class="group text-left rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden flex flex-col h-full transition-transform duration-200 ease-out active:scale-95"
+          >
+            <div class="aspect-[3/4] w-full overflow-hidden bg-light-surface-container dark:bg-dark-surface-container-high">
+              <img src="../../images/event_photowalk.jpg" alt="Waterfront Dusk by Aarav Mehta" class="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105" />
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Waterfront Dusk</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">by @aarav_lens</p>
+            </div>
+          </button>
+
+          <!-- Photo 6 (Hidden until Load more) -->
+          <button
+            type="button"
+            data-extra-click
+            hidden
+            onclick="openPhotoModal('../../images/event_darkroom.jpg', 'Safelight Silver', '@elena_v · Elena Vance', '35mm Tri-X · Contact sheet print under amber safelight.')"
+            class="group text-left rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden flex flex-col h-full transition-transform duration-200 ease-out active:scale-95"
+          >
+            <div class="aspect-[3/4] w-full overflow-hidden bg-light-surface-container dark:bg-dark-surface-container-high">
+              <img src="../../images/event_darkroom.jpg" alt="Safelight Silver by Elena Vance" class="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105" />
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Safelight Silver</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">by @elena_v</p>
+            </div>
+          </button>
+        </div>
+
+        <button
+          id="load-more-clicks"
+          type="button"
+          onclick="loadMoreClicks(this)"
+          class="w-full min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change"
+          data-design-text-token="label-md"
+        >
+          Load more clicks
+        </button>
+      </section>
+
+      <!-- Instagram & Creators Spotlight -->
+      <section data-gallery-section="instagram" class="flex flex-col gap-gutter-md anim-fade-up anim-delay-3" aria-label="Club Instagram feed">
+        <article class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">PiXelance Instagram</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+              @pixelance.club · Daily community frames &amp; reels.
+            </p>
+          </div>
+          <a
+            href="../creators/Creators.html"
+            class="shrink-0 inline-flex items-center justify-center min-h-[48px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg font-label text-label-md transition-transform duration-200 ease-out active:scale-95"
+            data-design-text-token="label-md"
+          >
+            Creators
+          </a>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Full-Screen Project Detail View -->
+    <div id="project-detail-view" hidden class="fixed inset-0 z-50 bg-light-surface dark:bg-dark-surface overflow-y-auto">
+      <div class="min-h-screen w-full max-w-md mx-auto flex flex-col pb-12">
+        <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center gap-gutter-md sticky top-0 z-10 bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-sm">
+          <button
+            type="button"
+            onclick="closeProjectDetail()"
+            aria-label="Back to Gallery"
+            class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface shrink-0 transition-transform duration-200 active:scale-95"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <h2 id="pd-header-title" class="font-display text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface truncate">Project</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Weekly Portfolio</p>
+          </div>
+        </header>
+
+        <div class="px-page-margin flex flex-col gap-gutter-lg">
+          <div class="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-light-surface-container-low dark:bg-dark-surface-container-low shadow-sm">
+            <img id="pd-cover-img" src="" alt="" class="w-full h-full object-cover" />
+            <div class="absolute top-gutter-md left-gutter-md right-gutter-md flex items-center justify-between">
+              <span id="pd-category" class="rounded-full bg-accent-lime text-on-accent-lime px-gutter-md py-gutter-xs font-label text-label-sm"></span>
+              <span id="pd-count" class="rounded-full bg-light-surface-container-lowest/90 dark:bg-dark-surface-container/90 text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-xs font-mono text-mono-sm"></span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 id="pd-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface"></h3>
+            <p id="pd-desc" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"></p>
+          </div>
+
+          <a
+            href="../creators/Creators.html"
+            class="min-h-[48px] rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md flex items-center justify-between gap-gutter-md"
+          >
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Curated by</span>
+              <span id="pd-author" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"></span>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+              <span>Creator Profile</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Photo Detail Lightbox Modal -->
+    <div id="photo-modal" hidden class="fixed inset-0 z-50 bg-light-primary/85 dark:bg-dark-surface-container-lowest/90 flex items-end justify-center p-gutter-lg">
+      <div class="w-full max-w-sm rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container overflow-hidden shadow-xl flex flex-col anim-sheet-up">
+        <div class="relative aspect-[3/4] max-h-80 w-full bg-light-surface-container-low dark:bg-dark-surface-container-low">
+          <img id="modal-photo-img" src="" alt="" class="w-full h-full object-cover" />
+          <button
+            type="button"
+            onclick="closePhotoModal()"
+            aria-label="Close photograph"
+            class="absolute top-gutter-md right-gutter-md w-12 h-12 rounded-full bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-high/90 text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shadow-sm"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <h3 id="modal-photo-title" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg"></h3>
+              <p id="modal-photo-credit" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md"></p>
+            </div>
+            <button
+              id="copy-credit-btn"
+              type="button"
+              onclick="copyPhotoCredit()"
+              class="shrink-0 inline-flex items-center gap-gutter-xs min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high px-gutter-md font-label text-label-sm text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-highest"
+              data-design-text-token="label-sm"
+            >
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+              <span id="copy-credit-label">Copy credit</span>
+            </button>
+          </div>
+          <p id="modal-photo-desc" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md"></p>
+
+          <!-- Instagram Attribution + Follow / View Post -->
+          <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/20 dark:border-dark-outline-variant/20">
+            <div class="flex items-center gap-gutter-xs min-w-0">
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">photo_camera</span>
+              <span id="modal-ig-handle" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="mono-sm">@pixelance.club</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button
+                id="modal-follow-btn"
+                type="button"
+                onclick="toggleFollowCreator(this)"
+                aria-pressed="false"
+                class="min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface px-gutter-md font-label text-label-sm transition-colors duration-state-change"
+                data-design-text-token="label-sm"
+              >
+                Follow
+              </button>
+              <a
+                id="modal-view-post-link"
+                href="https://www.instagram.com/pixelance.club/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-gutter-xs min-h-[48px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-md font-label text-label-sm"
+                data-design-text-token="label-sm"
+              >
+                <span>View Post</span>
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Android Material 3 Navigation Bar -->
+    <nav
+      aria-label="Primary navigation"
+      class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-40 bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant/20 dark:border-dark-outline-variant/20 px-gutter-sm pt-gutter-sm pb-[max(8px,env(safe-area-inset-bottom))] flex items-center justify-around"
+    >
+      <a href="../home/Home.html" aria-label="Home" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../events/Events.html" aria-label="Events" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Events</span>
+      </a>
+      <a href="../highlights/Highlights.html" aria-label="Gallery" aria-current="page" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface dark:text-dark-on-surface">
+        <span class="w-14 h-8 rounded-full bg-accent-lime text-on-accent-lime flex items-center justify-center transition-all duration-300 ease-out">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">photo_library</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Gallery</span>
+      </a>
+      <a href="../creators/Creators.html" aria-label="Directory" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Directory</span>
+      </a>
+      <a href="../profile/Profile.html" aria-label="Profile" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    let activeCredit = '';
+    let savedScrollY = 0;
+
+    (function initSession() {
+      const isGuest = localStorage.getItem('pixhub-session') === 'guest';
+      const notifBtn = document.getElementById('member-notif-btn');
+      const avatarLink = document.getElementById('member-avatar-link');
+      const signinBtn = document.getElementById('guest-signin-btn');
+      if (isGuest) {
+        if (notifBtn) notifBtn.hidden = true;
+        if (avatarLink) avatarLink.hidden = true;
+        if (signinBtn) signinBtn.hidden = false;
+      }
+    })();
+
+    function filterGallery(category, activeBtn) {
+      document.querySelectorAll('.gallery-chip').forEach((btn) => {
+        const isActive = btn === activeBtn;
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        if (isActive) {
+          btn.className = 'gallery-chip shrink-0 min-h-[48px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg font-label text-label-md transition-colors duration-state-change ease-state-change';
+        } else {
+          btn.className = 'gallery-chip shrink-0 min-h-[48px] rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/50 dark:border-dark-outline-variant/50 px-gutter-lg font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high';
+        }
+      });
+
+      document.querySelectorAll('[data-gallery-section]').forEach((section) => {
+        const secType = section.getAttribute('data-gallery-section');
+        section.hidden = category !== 'all' && secType !== category;
+      });
+    }
+
+    function loadMorePortfolios(btn) {
+      document.querySelectorAll('[data-extra-portfolio]').forEach((el) => {
+        el.hidden = false;
+      });
+      btn.hidden = true;
+    }
+
+    function loadMoreClicks(btn) {
+      document.querySelectorAll('[data-extra-click]').forEach((el) => {
+        el.hidden = false;
+      });
+      btn.hidden = true;
+    }
+
+    function openProjectDetail(title, category, count, author, imgSrc, desc) {
+      savedScrollY = window.scrollY;
+      document.getElementById('pd-header-title').textContent = title;
+      document.getElementById('pd-title').textContent = title;
+      document.getElementById('pd-category').textContent = category;
+      document.getElementById('pd-count').textContent = count + ' frames';
+      document.getElementById('pd-author').textContent = author;
+      document.getElementById('pd-cover-img').src = imgSrc;
+      document.getElementById('pd-cover-img').alt = title;
+      document.getElementById('pd-desc').textContent = desc;
+      document.getElementById('project-detail-view').hidden = false;
+      window.scrollTo(0, 0);
+    }
+
+    function closeProjectDetail() {
+      document.getElementById('project-detail-view').hidden = true;
+      window.scrollTo(0, savedScrollY);
+    }
+
+    function openPhotoModal(src, title, credit, desc) {
+      savedScrollY = window.scrollY;
+      activeCredit = credit;
+      document.getElementById('modal-photo-img').src = src;
+      document.getElementById('modal-photo-img').alt = title;
+      document.getElementById('modal-photo-title').textContent = title;
+      document.getElementById('modal-photo-credit').textContent = credit;
+      document.getElementById('modal-photo-desc').textContent = desc;
+      document.getElementById('copy-credit-label').textContent = 'Copy credit';
+      const handleMatch = credit.match(/@[a-zA-Z0-9_.]+/);
+      document.getElementById('modal-ig-handle').textContent = (handleMatch ? handleMatch[0] : '@pixelance.club') + ' · Instagram';
+      const followBtn = document.getElementById('modal-follow-btn');
+      followBtn.setAttribute('aria-pressed', 'false');
+      followBtn.textContent = 'Follow';
+      followBtn.className = 'min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface px-gutter-md font-label text-label-sm transition-colors duration-state-change';
+      document.getElementById('photo-modal').hidden = false;
+    }
+
+    function closePhotoModal() {
+      document.getElementById('photo-modal').hidden = true;
+      window.scrollTo(0, savedScrollY);
+    }
+
+    function toggleFollowCreator(btn) {
+      const following = btn.getAttribute('aria-pressed') === 'true';
+      if (following) {
+        btn.setAttribute('aria-pressed', 'false');
+        btn.textContent = 'Follow';
+        btn.className = 'min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface px-gutter-md font-label text-label-sm transition-colors duration-state-change';
+      } else {
+        btn.setAttribute('aria-pressed', 'true');
+        btn.textContent = 'Following';
+        btn.className = 'min-h-[48px] rounded-full bg-accent-lime text-on-accent-lime px-gutter-md font-label text-label-sm transition-colors duration-state-change';
+      }
+    }
+
+    function copyPhotoCredit() {
+      if (navigator.clipboard && activeCredit) {
+        navigator.clipboard.writeText(activeCredit).catch(() => {});
+      }
+      const label = document.getElementById('copy-credit-label');
+      label.textContent = 'Copied';
+      setTimeout(() => {
+        label.textContent = 'Copy credit';
+      }, 1600);
+    }
+  </script>
+</body>
+</html>

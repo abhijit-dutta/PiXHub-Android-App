@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avatar — PiXHub Editorial Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface p-gutter-xl max-w-5xl mx-auto font-body">
+
+  <header class="mb-section">
+    <h1 class="font-headline text-headline-lg mb-gutter-sm">Avatar</h1>
+    <p class="text-body-md text-light-on-surface-variant">
+      Circular member and creator avatars for headers, creator cards, and profile editing.
+    </p>
+  </header>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md mb-gutter-xs">image &amp; initials</h2>
+    <p class="text-body-sm text-light-on-surface-variant mb-gutter-lg">
+      Standard display avatar for club members and creators.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-lg">
+      <!-- COMPONENT: avatar-image -->
+      <div
+        data-component-id="avatar-image"
+        data-component-type="avatar"
+        data-component-variant="image"
+        role="img"
+        aria-label="Member avatar"
+        class="w-11 h-11 rounded-full overflow-hidden bg-light-surface-container-high border border-light-outline-variant/40 shrink-0 flex items-center justify-center"
+      >
+        <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">MK</span>
+      </div>
+
+      <!-- COMPONENT: avatar-editable -->
+      <button
+        type="button"
+        data-component-id="avatar-editable"
+        data-component-type="avatar"
+        data-component-variant="editable"
+        aria-label="Edit avatar"
+        class="relative w-16 h-16 rounded-full bg-light-surface-container-high border-2 border-light-surface-container-lowest shadow-sm flex items-center justify-center"
+      >
+        <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">MK</span>
+        <span class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center" aria-hidden="true">
+          <span class="material-symbols-outlined text-body-sm">edit</span>
+        </span>
+      </button>
+    </div>
+  </section>
+
+</body>
+</html>

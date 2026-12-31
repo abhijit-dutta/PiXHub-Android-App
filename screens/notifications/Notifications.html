@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PiXHub — Notifications</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <script>
+    (function () {
+      function applyTheme() {
+        const saved = localStorage.getItem('pixhub-theme') || 'system';
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = saved === 'dark' || (saved === 'system' && prefersDark);
+        document.documentElement.classList.toggle('dark', isDark);
+      }
+      applyTheme();
+      if (window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+          if ((localStorage.getItem('pixhub-theme') || 'system') === 'system') applyTheme();
+        });
+      }
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes pixhubFadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-fade-up { animation: pixhubFadeUp 0.45s cubic-bezier(0.05, 0.7, 0.1, 1) both; }
+    .anim-delay-1 { animation-delay: 0.05s; }
+    .anim-delay-2 { animation-delay: 0.10s; }
+    .anim-delay-3 { animation-delay: 0.15s; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-fade-up { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col bg-light-surface dark:bg-dark-surface relative pb-12">
+
+    <!-- Contextual Header (Android Material 3 Top App Bar) -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-md anim-fade-up">
+      <div class="flex items-center gap-gutter-md">
+        <a
+          href="../home/Home.html"
+          aria-label="Back to Home"
+          class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface transition-transform duration-200 active:scale-95"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 class="font-display text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg-mobile">
+            Notifications
+          </h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+            Activity &amp; club updates
+          </p>
+        </div>
+      </div>
+
+      <button id="btn-mark-read" type="button" class="min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high px-gutter-md font-label text-label-md text-light-on-surface dark:text-dark-on-surface transition-transform duration-200 active:scale-95">
+        <span data-design-text-token="label-md">Mark read</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin flex flex-col gap-gutter-lg">
+
+      <!-- Guest Notice -->
+      <div id="guest-notif-card" hidden class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md">
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Sign in to view your event passes, RSVP confirmations, and account alerts.
+        </p>
+        <a href="../launch-login/LaunchLogin.html" class="w-full min-h-[48px] inline-flex items-center justify-center rounded-full bg-accent-lime text-on-accent-lime font-label text-label-lg">
+          Sign in
+        </a>
+      </div>
+
+      <!-- Category Filter Chips -->
+      <div id="notif-tabs-bar" class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar pb-gutter-xs" role="tablist" aria-label="Notification categories">
+        <button type="button" data-cat="all" aria-pressed="true" class="notif-tab min-h-[48px] shrink-0 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg font-label text-label-md transition-colors duration-state-change">
+          <span data-design-text-token="label-md">All</span>
+        </button>
+        <button type="button" data-cat="events" aria-pressed="false" class="notif-tab min-h-[48px] shrink-0 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-lg font-label text-label-md transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Events</span>
+        </button>
+        <button type="button" data-cat="club" aria-pressed="false" class="notif-tab min-h-[48px] shrink-0 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-lg font-label text-label-md transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Club</span>
+        </button>
+        <button type="button" data-cat="account" aria-pressed="false" class="notif-tab min-h-[48px] shrink-0 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-lg font-label text-label-md transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Account</span>
+        </button>
+      </div>
+
+      <!-- Notification Items -->
+      <section id="notif-feed" class="flex flex-col gap-gutter-sm" aria-label="Notification feed">
+
+        <!-- 1: Event Announcement -->
+        <article data-cat="events" class="notif-card cursor-pointer anim-fade-up rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex items-start gap-gutter-md transition-transform duration-200 ease-out active:scale-[0.98]">
+          <span class="w-10 h-10 rounded-full bg-accent-lime text-on-accent-lime flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Event Announcement</span>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">1h ago</span>
+                <span class="unread-dot w-2 h-2 rounded-full bg-light-primary dark:bg-accent-lime shrink-0" aria-label="Unread"></span>
+              </div>
+            </div>
+            <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-md">Studio Portrait Lab Venue Update</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Session moved to Main Campus Studio B. Doors open at 1:45 PM for gear setup.
+            </p>
+          </div>
+        </article>
+
+        <!-- 2: Registration Confirmation -->
+        <article data-cat="events" class="notif-card cursor-pointer anim-fade-up anim-delay-1 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex items-start gap-gutter-md transition-transform duration-200 ease-out active:scale-[0.98]">
+          <span class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_available</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Registration Confirmed</span>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">3h ago</span>
+                <span class="unread-dot w-2 h-2 rounded-full bg-light-primary dark:bg-accent-lime shrink-0" aria-label="Unread"></span>
+              </div>
+            </div>
+            <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Golden Hour Photowalk RSVP</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Your spot is confirmed for Dec 29 at Waterfront Pier. Check in with your member QR.
+            </p>
+            <div class="pt-gutter-xs">
+              <a href="../event-detail/EventDetail.html?view=pass" class="min-h-[48px] inline-flex items-center gap-gutter-xs rounded-full bg-accent-lime text-on-accent-lime px-gutter-md font-label text-label-sm" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">qr_code_2</span>
+                <span>View Pass</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3: Club Update -->
+        <article data-cat="club" class="notif-card cursor-pointer anim-fade-up anim-delay-2 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex items-start gap-gutter-md transition-transform duration-200 ease-out active:scale-[0.98]">
+          <span class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_library</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs flex-1">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Club Update</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Yesterday</span>
+            </div>
+            <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Annual Frame Exhibition Submissions</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Upload up to 3 high-resolution photographs before Jan 5 to be featured in the gallery.
+            </p>
+          </div>
+        </article>
+
+        <!-- 4: Account Notification -->
+        <article data-cat="account" class="notif-card cursor-pointer anim-fade-up anim-delay-3 rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex items-start gap-gutter-md transition-transform duration-200 ease-out active:scale-[0.98]">
+          <span class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs flex-1">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Account</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Dec 25</span>
+            </div>
+            <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">PiXelance Account Verified</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Email OTP verified. Your Core Member pass and event RSVPs are ready.
+            </p>
+          </div>
+        </article>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const isGuest = (localStorage.getItem('pixhub-session') || 'member') === 'guest';
+      if (isGuest) {
+        document.getElementById('guest-notif-card').hidden = false;
+        document.getElementById('notif-tabs-bar').hidden = true;
+        document.getElementById('notif-feed').hidden = true;
+        document.getElementById('btn-mark-read').hidden = true;
+      }
+
+      const tabs = document.querySelectorAll('.notif-tab');
+      const cards = document.querySelectorAll('.notif-card');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const cat = tab.getAttribute('data-cat');
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-pressed', 'false');
+            t.className = 'notif-tab min-h-[48px] shrink-0 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-lg font-label text-label-md transition-colors duration-state-change';
+          });
+          tab.setAttribute('aria-pressed', 'true');
+          tab.className = 'notif-tab min-h-[48px] shrink-0 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg font-label text-label-md transition-colors duration-state-change';
+
+          cards.forEach(function (card) {
+            card.hidden = !(cat === 'all' || card.getAttribute('data-cat') === cat);
+          });
+        });
+      });
+
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          const dot = card.querySelector('.unread-dot');
+          if (dot) dot.hidden = true;
+        });
+      });
+
+      document.getElementById('btn-mark-read').addEventListener('click', function () {
+        document.querySelectorAll('.unread-dot').forEach(function (dot) {
+          dot.hidden = true;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

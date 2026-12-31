@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PiXHub — Events</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <script>
+    (function () {
+      function applyTheme() {
+        const saved = localStorage.getItem('pixhub-theme') || 'system';
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = saved === 'dark' || (saved === 'system' && prefersDark);
+        document.documentElement.classList.toggle('dark', isDark);
+      }
+      applyTheme();
+      if (window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+          if ((localStorage.getItem('pixhub-theme') || 'system') === 'system') applyTheme();
+        });
+      }
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes pixhubFadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pixhubSheetUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-fade-up { animation: pixhubFadeUp 0.45s cubic-bezier(0.05, 0.7, 0.1, 1) both; }
+    .anim-delay-1 { animation-delay: 0.05s; }
+    .anim-delay-2 { animation-delay: 0.10s; }
+    .anim-sheet-up { animation: pixhubSheetUp 0.36s cubic-bezier(0.05, 0.7, 0.1, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-fade-up, .anim-sheet-up { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col bg-light-surface dark:bg-dark-surface relative pb-24">
+
+    <!-- Top App Bar (Android Material 3) -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-md anim-fade-up">
+      <div class="flex flex-col">
+        <h1 class="font-display text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg-mobile">
+          Club Events
+        </h1>
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+          2 upcoming events on your calendar
+        </p>
+      </div>
+
+      <div id="events-member-actions" class="flex items-center gap-gutter-sm shrink-0">
+        <a
+          href="../notifications/Notifications.html"
+          aria-label="Open notifications"
+          class="relative inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/40 text-light-on-surface dark:text-dark-on-surface shadow-sm hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high"
+        >
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span class="absolute top-3 right-3 w-2 h-2 rounded-full bg-light-error dark:bg-dark-error" aria-hidden="true"></span>
+        </a>
+
+        <!-- COMPONENT: avatar-image -->
+        <a
+          href="../profile/Profile.html"
+          data-component-id="avatar-image"
+          data-component-type="avatar"
+          data-component-variant="image"
+          aria-label="Open Maya Kapoor profile"
+          class="w-12 h-12 rounded-full overflow-hidden bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant/40 dark:border-dark-outline-variant/40 shrink-0 block"
+        >
+          <img src="../../images/avatar_maya.jpg" alt="Maya Kapoor" class="w-full h-full object-cover" />
+        </a>
+      </div>
+      <a
+        id="events-guest-signin"
+        hidden
+        href="../launch-login/LaunchLogin.html"
+        class="inline-flex items-center justify-center rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg min-h-[48px] font-label text-label-md shrink-0"
+      >
+        <span>Sign in</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin flex flex-col gap-section">
+
+      <!-- Search + Source & Filter Controls -->
+      <section class="flex flex-col gap-gutter-md" aria-label="Search and filter events">
+        <!-- Source Switcher (M3 Segmented Button: Website Hosted | Luma) -->
+        <div class="grid grid-cols-2 p-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container" role="tablist" aria-label="Event source">
+          <button
+            type="button"
+            data-source-tab="website"
+            aria-pressed="true"
+            class="source-tab inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary min-h-[48px] px-gutter-md font-label text-label-md transition-all duration-state-change"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">language</span>
+            <span data-design-text-token="label-md">Website Hosted</span>
+          </button>
+          <button
+            type="button"
+            data-source-tab="luma"
+            aria-pressed="false"
+            class="source-tab inline-flex items-center justify-center gap-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant min-h-[48px] px-gutter-md font-label text-label-md transition-all duration-state-change"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+            <span data-design-text-token="label-md">Luma Events</span>
+          </button>
+        </div>
+
+        <!-- COMPONENT: searchbar-standard -->
+        <form
+          data-component-id="searchbar-standard"
+          data-component-type="searchbar"
+          data-component-variant="standard"
+          role="search"
+          onsubmit="event.preventDefault();"
+          class="w-full flex items-center gap-gutter-sm rounded-full bg-light-surface-container-low dark:bg-dark-surface-container pl-gutter-lg pr-gutter-xs py-1 transition-colors duration-state-change"
+        >
+          <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">search</span>
+          <input
+            id="event-search-input"
+            type="search"
+            aria-label="Search events by title or venue"
+            placeholder="Search events or venues..."
+            class="w-full bg-transparent border-none focus:ring-0 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant py-gutter-xs"
+          />
+          <button
+            id="toggle-filters-btn"
+            type="button"
+            aria-label="Open filters"
+            class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-md h-11 shrink-0 font-label text-label-sm transition-transform duration-200 active:scale-95"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+            <span>Filters</span>
+          </button>
+        </form>
+
+        <!-- Event Status Tabs (Wrapped, No Clipped Past Chip) -->
+        <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="Event status">
+          <button
+            type="button"
+            data-filter="all"
+            aria-pressed="true"
+            class="event-tab inline-flex items-center justify-center rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-md min-h-[48px] font-label text-label-md transition-colors duration-state-change"
+          >
+            <span data-design-text-token="label-md">Upcoming</span>
+          </button>
+          <button
+            type="button"
+            data-filter="ongoing"
+            aria-pressed="false"
+            class="event-tab inline-flex items-center justify-center rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-md min-h-[48px] font-label text-label-md transition-colors duration-state-change"
+          >
+            <span data-design-text-token="label-md">Ongoing</span>
+          </button>
+          <button
+            type="button"
+            id="tab-my-rsvps"
+            data-filter="registered"
+            aria-pressed="false"
+            class="event-tab inline-flex items-center justify-center rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-md min-h-[48px] font-label text-label-md transition-colors duration-state-change"
+          >
+            <span data-design-text-token="label-md">My RSVPs (2)</span>
+          </button>
+          <button
+            type="button"
+            data-filter="past"
+            aria-pressed="false"
+            class="event-tab inline-flex items-center justify-center rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-md min-h-[48px] font-label text-label-md transition-colors duration-state-change"
+          >
+            <span data-design-text-token="label-md">Past</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Live Event Update Banner -->
+      <section class="anim-fade-up anim-delay-1" aria-label="Event updates">
+        <div class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md flex items-center gap-gutter-md">
+          <span class="w-10 h-10 rounded-full bg-accent-lime text-on-accent-lime flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+          </span>
+          <div class="flex flex-col">
+            <p class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Venue update: Studio Portrait Lab</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Moved to Main Campus Studio B · 1h ago</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Events List -->
+      <section id="events-list" class="flex flex-col gap-gutter-lg anim-fade-up anim-delay-2" aria-label="Event listings">
+
+        <!-- Event 1: Upcoming + Registered -->
+        <article
+          data-source="website"
+          data-mode="offline"
+          data-category="photowalk"
+          data-status="all registered"
+          data-component-id="card-action"
+          data-component-type="card"
+          data-component-variant="action"
+          class="event-card group rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container overflow-hidden flex flex-col transition-transform duration-200 active:scale-[0.99]"
+        >
+          <div class="relative h-44 w-full overflow-hidden bg-light-surface-container-low dark:bg-dark-surface-container-low">
+            <img src="../../images/event_photowalk.jpg" alt="Golden Hour Photowalk" class="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105" />
+            <div class="absolute top-gutter-md left-gutter-md right-gutter-md flex items-center justify-between">
+              <span class="rounded-full bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-high/95 text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-xs font-mono text-mono-sm" data-design-text-token="mono-sm">
+                DEC 29 · 4:30 PM
+              </span>
+              <span class="rounded-full bg-accent-lime text-on-accent-lime px-gutter-md py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">
+                Registered
+              </span>
+            </div>
+          </div>
+
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Golden Hour Photowalk</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center gap-gutter-xs" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">location_on</span>
+                <span>Waterfront Pier · 24/30 Going</span>
+              </p>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty mt-gutter-xs" data-design-text-token="body-md">
+                Explore warm coastal light, street compositions, and candid portraiture with PiXelance leads.
+              </p>
+            </div>
+
+            <footer class="flex items-center gap-gutter-sm">
+              <a
+                href="../event-detail/EventDetail.html?view=pass"
+                class="flex-1 inline-flex items-center justify-center gap-gutter-xs rounded-full bg-accent-lime text-on-accent-lime px-gutter-lg min-h-[48px] font-label text-label-lg transition-transform duration-200 ease-out active:scale-[0.98]"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
+                <span data-design-text-token="label-lg">Show pass</span>
+              </a>
+              <a
+                href="../event-detail/EventDetail.html"
+                class="inline-flex items-center justify-center rounded-full bg-light-surface-container dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface px-gutter-md min-h-[48px] font-label text-label-md"
+                data-design-text-token="label-md"
+              >
+                Details
+              </a>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Event 2: Upcoming -->
+        <article
+          data-source="website"
+          data-mode="hybrid"
+          data-category="workshop"
+          data-status="all"
+          data-component-id="card-action"
+          data-component-type="card"
+          data-component-variant="action"
+          class="event-card group rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container overflow-hidden shadow-sm border border-light-outline-variant/30 dark:border-dark-outline-variant/30 flex flex-col"
+        >
+          <div class="relative h-44 w-full overflow-hidden bg-light-surface-container-low dark:bg-dark-surface-container-low">
+            <img src="../../images/event_studio_lab.jpg" alt="Studio Portrait &amp; Strobe Lab" class="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105" />
+            <div class="absolute top-gutter-md left-gutter-md right-gutter-md flex items-center justify-between">
+              <span class="rounded-full bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-high/95 text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-xs font-mono text-mono-sm" data-design-text-token="mono-sm">
+                JAN 04 · 2:00 PM
+              </span>
+              <span class="rounded-full bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-high/95 text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">
+                12 seats left
+              </span>
+            </div>
+          </div>
+
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Studio Portrait &amp; Strobe Lab</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center gap-gutter-xs" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">location_on</span>
+                <span>Main Campus Studio B · Hybrid Workshop</span>
+              </p>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty mt-gutter-xs" data-design-text-token="body-md">
+                Hands-on key light, rim light, and reflector setups for editorial portraits.
+              </p>
+            </div>
+
+            <footer class="flex items-center gap-gutter-sm">
+              <a
+                href="../event-detail/EventDetail.html?state=unregistered"
+                class="flex-1 inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg min-h-[48px] font-label text-label-lg transition-transform duration-200 ease-out active:scale-[0.98]"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_available</span>
+                <span data-design-text-token="label-lg">RSVP for Event</span>
+              </a>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Event 3: Ongoing + Registered -->
+        <article
+          data-source="website"
+          data-mode="offline"
+          data-category="exhibition"
+          data-status="all ongoing registered"
+          data-component-id="card-action"
+          data-component-type="card"
+          data-component-variant="action"
+          class="event-card rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container overflow-hidden shadow-sm border border-light-outline-variant/30 dark:border-dark-outline-variant/30 flex flex-col"
+        >
+          <div class="relative h-44 w-full overflow-hidden bg-light-surface-container-low dark:bg-dark-surface-container-low">
+            <img src="../../images/event_darkroom.jpg" alt="Analog Film &amp; Darkroom Week" class="w-full h-full object-cover" />
+            <div class="absolute top-gutter-md left-gutter-md right-gutter-md flex items-center justify-between">
+              <span class="rounded-full bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-high/95 text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-xs font-mono text-mono-sm" data-design-text-token="mono-sm">
+                DEC 26 – JAN 02
+              </span>
+              <span class="rounded-full bg-accent-lime text-on-accent-lime px-gutter-md py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">
+                Live Now
+              </span>
+            </div>
+          </div>
+
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Analog Film &amp; Darkroom Week</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center gap-gutter-xs" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">location_on</span>
+                <span>Arts Wing Darkroom · Open Drop-in</span>
+              </p>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty mt-gutter-xs" data-design-text-token="body-md">
+                Develop 35mm black-and-white rolls and review contact sheets with club mentors.
+              </p>
+            </div>
+
+            <footer class="flex items-center gap-gutter-sm">
+              <a
+                href="../event-detail/EventDetail.html?view=pass"
+                class="flex-1 inline-flex items-center justify-center gap-gutter-xs rounded-full bg-accent-lime text-on-accent-lime px-gutter-lg min-h-[48px] font-label text-label-lg transition-transform duration-200 ease-out active:scale-[0.98]"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
+                <span data-design-text-token="label-lg">Show pass</span>
+              </a>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Event 4: Past Website Event -->
+        <article
+          data-source="website"
+          data-mode="offline"
+          data-category="exhibition"
+          data-status="past"
+          data-component-id="card-action"
+          data-component-type="card"
+          data-component-variant="action"
+          hidden
+          class="event-card rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container overflow-hidden shadow-sm border border-light-outline-variant/30 dark:border-dark-outline-variant/30 flex flex-col"
+        >
+          <div class="relative h-44 w-full overflow-hidden bg-light-surface-container-low dark:bg-dark-surface-container-low">
+            <img src="../../images/highlight_architecture.jpg" alt="Autumn Architecture Walk" class="w-full h-full object-cover" />
+            <div class="absolute top-gutter-md left-gutter-md right-gutter-md flex items-center justify-between">
+              <span class="rounded-full bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-high/95 text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-xs font-mono text-mono-sm" data-design-text-token="mono-sm">
+                DEC 14 · COMPLETED
+              </span>
+              <span class="rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">
+                Archived
+              </span>
+            </div>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Autumn Architecture Walk</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center gap-gutter-xs" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">location_on</span>
+                <span>Civic Plaza · 38 Attended</span>
+              </p>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty mt-gutter-xs" data-design-text-token="body-md">
+                Brutalist lines, dramatic shadows, and wide-angle framing walk.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Event 5: Luma Hosted Event (Online Seminar) -->
+        <article
+          data-source="luma"
+          data-mode="online"
+          data-category="seminar"
+          data-status="all"
+          data-component-id="card-action"
+          data-component-type="card"
+          data-component-variant="action"
+          hidden
+          class="event-card rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container overflow-hidden shadow-sm border border-light-outline-variant/30 dark:border-dark-outline-variant/30 flex flex-col"
+        >
+          <div class="relative h-44 w-full overflow-hidden bg-light-surface-container-low dark:bg-dark-surface-container-low">
+            <img src="../../images/highlight_portrait.jpg" alt="Editorial Color Grading Seminar" class="w-full h-full object-cover" />
+            <div class="absolute top-gutter-md left-gutter-md right-gutter-md flex items-center justify-between">
+              <span class="rounded-full bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-high/95 text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-xs font-mono text-mono-sm" data-design-text-token="mono-sm">
+                JAN 09 · 7:00 PM
+              </span>
+              <span class="rounded-full bg-accent-lime text-on-accent-lime px-gutter-md py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">
+                Luma · Online
+              </span>
+            </div>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Editorial Color Grading Seminar</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center gap-gutter-xs" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">videocam</span>
+                <span>Live Stream · Hosted on Luma</span>
+              </p>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty mt-gutter-xs" data-design-text-token="body-md">
+                Build consistent filmic tone curves and skin-tone balance with guest mentor.
+              </p>
+            </div>
+            <footer class="flex items-center gap-gutter-sm">
+              <button
+                type="button"
+                onclick="openLumaSheet('Editorial Color Grading Seminar', 'https://lu.ma/pixelance-color-lab')"
+                class="flex-1 inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg min-h-[48px] font-label text-label-lg transition-transform duration-200 ease-out active:scale-[0.98]"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+                <span data-design-text-token="label-lg">Register on Luma</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- Filters Bottom Sheet -->
+    <div id="filters-sheet" hidden onclick="if (event.target === this) closeFiltersSheet();" class="fixed inset-0 z-50 bg-light-primary/70 dark:bg-dark-surface-container-lowest/85 flex items-end justify-center p-gutter-md">
+      <div class="anim-sheet-up w-full max-w-md rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Filters</h3>
+          <button type="button" onclick="closeFiltersSheet()" aria-label="Close filters" class="w-12 h-12 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Mode</span>
+          <div class="flex items-center gap-gutter-xs flex-wrap">
+            <button type="button" data-mode-filter="all" aria-pressed="true" class="mode-chip rounded-full bg-accent-lime text-on-accent-lime px-gutter-md min-h-[48px] font-label text-label-sm">All Modes</button>
+            <button type="button" data-mode-filter="offline" aria-pressed="false" class="mode-chip rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-md min-h-[48px] font-label text-label-sm">Offline</button>
+            <button type="button" data-mode-filter="online" aria-pressed="false" class="mode-chip rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-md min-h-[48px] font-label text-label-sm">Online</button>
+            <button type="button" data-mode-filter="hybrid" aria-pressed="false" class="mode-chip rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-md min-h-[48px] font-label text-label-sm">Hybrid</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Category</span>
+          <div class="flex items-center gap-gutter-xs flex-wrap">
+            <button type="button" data-cat-filter="all" aria-pressed="true" class="cat-chip rounded-full bg-accent-lime text-on-accent-lime px-gutter-md min-h-[48px] font-label text-label-sm">All Types</button>
+            <button type="button" data-cat-filter="photowalk" aria-pressed="false" class="cat-chip rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-md min-h-[48px] font-label text-label-sm">Photowalk</button>
+            <button type="button" data-cat-filter="workshop" aria-pressed="false" class="cat-chip rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-md min-h-[48px] font-label text-label-sm">Workshop</button>
+            <button type="button" data-cat-filter="seminar" aria-pressed="false" class="cat-chip rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-md min-h-[48px] font-label text-label-sm">Seminar</button>
+            <button type="button" data-cat-filter="exhibition" aria-pressed="false" class="cat-chip rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-md min-h-[48px] font-label text-label-sm">Exhibition</button>
+            <button type="button" data-cat-filter="webinar" aria-pressed="false" class="cat-chip rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-md min-h-[48px] font-label text-label-sm">Webinar</button>
+            <button type="button" data-cat-filter="competition" aria-pressed="false" class="cat-chip rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-md min-h-[48px] font-label text-label-sm">Competition</button>
+            <button type="button" data-cat-filter="meetup" aria-pressed="false" class="cat-chip rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-md min-h-[48px] font-label text-label-sm">Meetup</button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+          <button type="button" id="btn-reset-filters" class="flex-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface min-h-[48px] font-label text-label-lg" data-design-text-token="label-lg">Reset</button>
+          <button type="button" id="btn-apply-filters" class="flex-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary min-h-[48px] font-label text-label-lg" data-design-text-token="label-lg">Apply</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Luma Destination Confirmation Sheet -->
+    <div id="luma-sheet" hidden class="fixed inset-0 z-50 bg-light-primary/70 dark:bg-dark-surface-container-lowest/85 flex items-end justify-center p-gutter-lg">
+      <div class="anim-sheet-up w-full max-w-sm rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-xl shadow-xl flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-10 h-10 rounded-full bg-accent-lime text-on-accent-lime flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+            </span>
+            <div>
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Opening Luma</h3>
+              <p id="luma-event-name" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm"></p>
+            </div>
+          </div>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+          This event is hosted on Luma. Continue to open the registration page in your browser?
+        </p>
+        <p id="luma-url-preview" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant bg-light-surface-container-low dark:bg-dark-surface-container-high rounded-md px-gutter-md py-gutter-sm truncate" data-design-text-token="mono-sm"></p>
+        <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+          <button
+            type="button"
+            onclick="closeLumaSheet()"
+            class="flex-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface min-h-[48px] font-label text-label-lg"
+            data-design-text-token="label-lg"
+          >
+            Stay
+          </button>
+          <a
+            id="luma-continue-link"
+            href="https://lu.ma/pixelance-color-lab"
+            target="_blank"
+            rel="noopener noreferrer"
+            onclick="closeLumaSheet()"
+            class="flex-1 inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary min-h-[48px] font-label text-label-lg"
+            data-design-text-token="label-lg"
+          >
+            Continue
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Android Material 3 Navigation Bar -->
+    <nav
+      aria-label="Primary navigation"
+      class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-40 bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant/20 dark:border-dark-outline-variant/20 px-gutter-sm pt-gutter-sm pb-[max(8px,env(safe-area-inset-bottom))] flex items-center justify-around"
+    >
+      <a href="../home/Home.html" aria-label="Home" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../events/Events.html" aria-label="Events" aria-current="page" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface dark:text-dark-on-surface">
+        <span class="w-14 h-8 rounded-full bg-accent-lime text-on-accent-lime flex items-center justify-center transition-all duration-300 ease-out">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">calendar_month</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Events</span>
+      </a>
+      <a href="../highlights/Highlights.html" aria-label="Gallery" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">photo_library</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Gallery</span>
+      </a>
+      <a href="../creators/Creators.html" aria-label="Directory" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Directory</span>
+      </a>
+      <a href="../profile/Profile.html" aria-label="Profile" class="min-h-[48px] min-w-[48px] flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="w-14 h-8 rounded-full flex items-center justify-center transition-all duration-300 ease-out">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const isGuest = (localStorage.getItem('pixhub-session') || 'member') === 'guest';
+      if (isGuest) {
+        document.getElementById('events-member-actions').hidden = true;
+        document.getElementById('events-guest-signin').hidden = false;
+        const rsvpTab = document.getElementById('tab-my-rsvps');
+        if (rsvpTab) rsvpTab.hidden = true;
+      }
+
+      const sourceTabs = document.querySelectorAll('.source-tab');
+      const tabs = document.querySelectorAll('.event-tab');
+      const modeChips = document.querySelectorAll('.mode-chip');
+      const catChips = document.querySelectorAll('.cat-chip');
+      const cards = document.querySelectorAll('.event-card');
+      const searchInput = document.getElementById('event-search-input');
+      const toggleFiltersBtn = document.getElementById('toggle-filters-btn');
+      const filtersSheet = document.getElementById('filters-sheet');
+
+      let activeSource = 'website';
+      let activeFilter = 'all';
+      let activeMode = 'all';
+      let activeCat = 'all';
+      let draftMode = 'all';
+      let draftCat = 'all';
+      let savedScrollY = 0;
+
+      function applyEventFilter() {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        cards.forEach(function (card) {
+          const source = card.getAttribute('data-source') || 'website';
+          const mode = card.getAttribute('data-mode') || 'offline';
+          const cat = card.getAttribute('data-category') || 'photowalk';
+          const statuses = card.getAttribute('data-status') || '';
+          const text = (card.textContent || '').toLowerCase();
+
+          const matchesSource = source === activeSource;
+          const matchesTab = activeFilter === 'all' ? statuses.indexOf('past') === -1 : statuses.indexOf(activeFilter) !== -1;
+          const matchesMode = activeMode === 'all' || mode === activeMode;
+          const matchesCat = activeCat === 'all' || cat === activeCat;
+          const matchesQuery = !query || text.indexOf(query) !== -1;
+
+          card.hidden = !(matchesSource && matchesTab && matchesMode && matchesCat && matchesQuery);
+        });
+      }
+
+      function syncDraftChips() {
+        modeChips.forEach(function (c) {
+          const active = c.getAttribute('data-mode-filter') === draftMode;
+          c.setAttribute('aria-pressed', active ? 'true' : 'false');
+          c.className = active
+            ? 'mode-chip rounded-full bg-accent-lime text-on-accent-lime px-gutter-md min-h-[40px] font-label text-label-sm'
+            : 'mode-chip rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/40 dark:border-dark-outline-variant/40 px-gutter-md min-h-[40px] font-label text-label-sm';
+        });
+        catChips.forEach(function (c) {
+          const active = c.getAttribute('data-cat-filter') === draftCat;
+          c.setAttribute('aria-pressed', active ? 'true' : 'false');
+          c.className = active
+            ? 'cat-chip rounded-full bg-accent-lime text-on-accent-lime px-gutter-md min-h-[40px] font-label text-label-sm'
+            : 'cat-chip rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/40 dark:border-dark-outline-variant/40 px-gutter-md min-h-[40px] font-label text-label-sm';
+        });
+      }
+
+      sourceTabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeSource = btn.getAttribute('data-source-tab');
+          sourceTabs.forEach(function (t) {
+            t.setAttribute('aria-pressed', 'false');
+            t.className = 'source-tab inline-flex items-center justify-center gap-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant min-h-[48px] px-gutter-md font-label text-label-md transition-colors duration-state-change';
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'source-tab inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary min-h-[48px] px-gutter-md font-label text-label-md transition-colors duration-state-change';
+          applyEventFilter();
+        });
+      });
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeFilter = tab.getAttribute('data-filter');
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-pressed', 'false');
+            t.className = 'event-tab inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/50 dark:border-dark-outline-variant/50 px-gutter-md min-h-[44px] font-label text-label-md transition-colors duration-state-change';
+          });
+          tab.setAttribute('aria-pressed', 'true');
+          tab.className = 'event-tab inline-flex items-center justify-center rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-md min-h-[44px] font-label text-label-md transition-colors duration-state-change';
+          applyEventFilter();
+        });
+      });
+
+      modeChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          draftMode = chip.getAttribute('data-mode-filter');
+          syncDraftChips();
+        });
+      });
+
+      catChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          draftCat = chip.getAttribute('data-cat-filter');
+          syncDraftChips();
+        });
+      });
+
+      toggleFiltersBtn.addEventListener('click', function () {
+        savedScrollY = window.scrollY;
+        draftMode = activeMode;
+        draftCat = activeCat;
+        syncDraftChips();
+        filtersSheet.hidden = false;
+      });
+
+      window.closeFiltersSheet = function () {
+        filtersSheet.hidden = true;
+        window.scrollTo(0, savedScrollY);
+      };
+
+      document.getElementById('btn-reset-filters').addEventListener('click', function () {
+        draftMode = 'all';
+        draftCat = 'all';
+        syncDraftChips();
+      });
+
+      document.getElementById('btn-apply-filters').addEventListener('click', function () {
+        activeMode = draftMode;
+        activeCat = draftCat;
+        applyEventFilter();
+        closeFiltersSheet();
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyEventFilter);
+      }
+
+      window.openLumaSheet = function (title, url) {
+        savedScrollY = window.scrollY;
+        document.getElementById('luma-event-name').textContent = title;
+        document.getElementById('luma-url-preview').textContent = url;
+        document.getElementById('luma-continue-link').href = url;
+        document.getElementById('luma-sheet').hidden = false;
+      };
+
+      window.closeLumaSheet = function () {
+        document.getElementById('luma-sheet').hidden = true;
+        window.scrollTo(0, savedScrollY);
+      };
+
+      applyEventFilter();
+    })();
+  </script>
+</body>
+</html>

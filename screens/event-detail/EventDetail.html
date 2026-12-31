@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PiXHub — Golden Hour Photowalk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <script>
+    (function () {
+      function applyTheme() {
+        const saved = localStorage.getItem('pixhub-theme') || 'system';
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = saved === 'dark' || (saved === 'system' && prefersDark);
+        document.documentElement.classList.toggle('dark', isDark);
+      }
+      applyTheme();
+      if (window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+          if ((localStorage.getItem('pixhub-theme') || 'system') === 'system') applyTheme();
+        });
+      }
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes pixhubFadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pixhubSheetUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-fade-up { animation: pixhubFadeUp 0.45s cubic-bezier(0.05, 0.7, 0.1, 1) both; }
+    .anim-delay-1 { animation-delay: 0.05s; }
+    .anim-delay-2 { animation-delay: 0.10s; }
+    .anim-sheet-up { animation: pixhubSheetUp 0.38s cubic-bezier(0.05, 0.7, 0.1, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-fade-up, .anim-sheet-up { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col bg-light-surface dark:bg-dark-surface relative pb-28">
+
+    <!-- Hero Media Header -->
+    <header class="relative w-full h-72 bg-light-primary overflow-hidden">
+      <img
+        src="../../images/event_photowalk.jpg"
+        alt="Golden Hour Photowalk at Waterfront Pier"
+        class="w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-light-primary/40 via-transparent to-light-primary/60 pointer-events-none"></div>
+
+      <!-- Top Back & Favorite Controls (48dp targets) -->
+      <div class="absolute top-gutter-xl inset-x-page-margin flex items-center justify-between">
+        <a
+          href="../events/Events.html"
+          aria-label="Back to Events"
+          class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-lowest/95 dark:bg-dark-surface-container/95 text-light-on-surface dark:text-dark-on-surface shadow-sm transition-all duration-state-change active:scale-95"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <button
+          type="button"
+          id="btn-bookmark"
+          aria-label="Bookmark event"
+          aria-pressed="false"
+          class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-lowest/95 dark:bg-dark-surface-container/95 text-light-on-surface dark:text-dark-on-surface shadow-sm transition-all duration-state-change active:scale-95"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite_border</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Overlapping Detail Sheet -->
+    <main class="relative z-10 -mt-6 rounded-t-3xl bg-light-surface dark:bg-dark-surface px-page-margin pt-gutter-xl flex flex-col gap-section anim-sheet-up">
+
+      <!-- Title & Meta -->
+      <section class="flex flex-col gap-gutter-sm anim-fade-up anim-delay-1" aria-label="Event overview">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span id="event-status-badge" class="rounded-full bg-accent-lime text-on-accent-lime px-gutter-md py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">
+            RSVP Confirmed
+          </span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">
+            24 / 30 GOING
+          </span>
+        </div>
+
+        <h1 class="font-display text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg-mobile">
+          Golden Hour Photowalk
+        </h1>
+
+        <div class="flex flex-col gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <p class="font-body text-body-md flex items-center gap-gutter-xs" data-design-text-token="body-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_today</span>
+            <span>Tuesday, Dec 29 · 4:30 PM – 6:45 PM</span>
+          </p>
+          <p class="font-body text-body-md flex items-center gap-gutter-xs" data-design-text-token="body-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
+            <span>Waterfront Pier, Gate 3</span>
+          </p>
+        </div>
+
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty mt-gutter-xs" data-design-text-token="body-md">
+          Meet PiXelance leads at Gate 3 for a guided coastal golden-hour walk focused on natural backlighting, street candids, and lens-flare control.
+        </p>
+      </section>
+
+      <!-- State-Driven Event Action Section -->
+      <section class="flex flex-col gap-gutter-md anim-fade-up anim-delay-2" aria-label="Registration and attendance">
+
+        <!-- State: Guest -->
+        <div id="state-guest" hidden class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Sign in to RSVP</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+              You’re browsing as a guest. Sign in with your PiXelance account to reserve a spot and get an event pass.
+            </p>
+          </div>
+          <a href="../launch-login/LaunchLogin.html" class="w-full min-h-[48px] inline-flex items-center justify-center rounded-full bg-accent-lime text-on-accent-lime px-gutter-lg font-label text-label-lg transition-all duration-state-change active:scale-95">
+            Sign in to Register
+          </a>
+        </div>
+
+        <!-- State: Unregistered (RSVP Form) -->
+        <div id="state-unregistered" hidden class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Reserve Your Spot</h2>
+            <span class="rounded-full bg-light-surface-container dark:bg-dark-surface-container-high px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">AUTO-CONFIRM</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="rsvp-attendee" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Attendee</label>
+              <input id="rsvp-attendee" type="text" value="Maya Kapoor" readonly class="min-h-[48px] rounded-xl border border-light-outline-variant/40 dark:border-dark-outline-variant/40 bg-light-surface-container-lowest dark:bg-dark-surface-container-high px-gutter-md font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="rsvp-inst" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Institution</label>
+              <input id="rsvp-inst" type="text" value="Sharda University" readonly class="min-h-[48px] rounded-xl border border-light-outline-variant/40 dark:border-dark-outline-variant/40 bg-light-surface-container-lowest dark:bg-dark-surface-container-high px-gutter-md font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="rsvp-gear" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Primary Camera / Gear (Required)</label>
+            <input id="rsvp-gear" type="text" placeholder="e.g. Sony A7 III + 35mm f/1.8" class="min-h-[48px] rounded-xl border border-light-outline-variant/40 dark:border-dark-outline-variant/40 bg-light-surface-container-lowest dark:bg-dark-surface-container-high px-gutter-md font-body text-body-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus:border-light-primary dark:focus:border-dark-primary transition-colors">
+          </div>
+          <button type="button" id="btn-submit-rsvp" class="w-full min-h-[48px] rounded-full bg-accent-lime text-on-accent-lime font-label text-label-lg transition-all duration-state-change active:scale-95">
+            Confirm RSVP
+          </button>
+        </div>
+
+        <!-- State: Pending / Waitlist -->
+        <div id="state-pending" hidden class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Waitlist Status</h2>
+            <span class="rounded-full bg-warning/15 text-warning px-gutter-sm py-gutter-xs font-mono text-mono-sm">WAITLIST #3</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+            You’ll receive a notification and pass automatically if a seat opens up before 3:00 PM.
+          </p>
+        </div>
+
+        <!-- State: Confirmed (Show Pass + Allowed Cancellation) -->
+        <div id="state-confirmed" class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="w-12 h-12 rounded-full bg-accent-lime text-on-accent-lime flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_2</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-md">Your Pass is Ready</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="mono-sm">PIX-2026-084 · Gate 3</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-success shrink-0" aria-hidden="true">verified</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <button type="button" id="btn-show-pass" class="w-full min-h-[48px] inline-flex items-center justify-center gap-gutter-xs rounded-full bg-accent-lime text-on-accent-lime px-gutter-lg font-label text-label-lg transition-all duration-state-change active:scale-95">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
+              <span>Show Pass</span>
+            </button>
+            <button type="button" id="btn-cancel-rsvp" class="w-full min-h-[44px] inline-flex items-center justify-center rounded-full text-light-error dark:text-dark-error hover:bg-light-error/10 dark:hover:bg-dark-error/10 px-gutter-lg font-label text-label-md transition-all duration-state-change active:scale-95">
+              Cancel Registration
+            </button>
+          </div>
+          <p id="confirmed-toast" hidden class="font-label text-label-sm text-success text-center"></p>
+        </div>
+
+        <!-- State: Checked-In -> Verify Completion (Milestone 2 -> 3) -->
+        <div id="state-checkedin" hidden class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Verify Event Completion</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Checked in at 4:18 PM · Enter 6-digit event OTP</p>
+            </div>
+            <span class="rounded-full bg-accent-lime text-on-accent-lime px-gutter-sm py-gutter-xs font-mono text-mono-sm shrink-0">CHECKED IN</span>
+          </div>
+
+          <div class="grid grid-cols-6 gap-gutter-xs" aria-label="6-digit rotating event OTP">
+            <input type="text" inputmode="numeric" maxlength="1" placeholder="·" aria-label="OTP digit 1" class="event-otp-digit h-12 text-center rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-light-surface-container-lowest dark:bg-dark-surface-container-high font-mono text-title-md text-light-on-surface dark:text-dark-on-surface">
+            <input type="text" inputmode="numeric" maxlength="1" placeholder="·" aria-label="OTP digit 2" class="event-otp-digit h-12 text-center rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-light-surface-container-lowest dark:bg-dark-surface-container-high font-mono text-title-md text-light-on-surface dark:text-dark-on-surface">
+            <input type="text" inputmode="numeric" maxlength="1" placeholder="·" aria-label="OTP digit 3" class="event-otp-digit h-12 text-center rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-light-surface-container-lowest dark:bg-dark-surface-container-high font-mono text-title-md text-light-on-surface dark:text-dark-on-surface">
+            <input type="text" inputmode="numeric" maxlength="1" placeholder="·" aria-label="OTP digit 4" class="event-otp-digit h-12 text-center rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-light-surface-container-lowest dark:bg-dark-surface-container-high font-mono text-title-md text-light-on-surface dark:text-dark-on-surface">
+            <input type="text" inputmode="numeric" maxlength="1" placeholder="·" aria-label="OTP digit 5" class="event-otp-digit h-12 text-center rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-light-surface-container-lowest dark:bg-dark-surface-container-high font-mono text-title-md text-light-on-surface dark:text-dark-on-surface">
+            <input type="text" inputmode="numeric" maxlength="1" placeholder="·" aria-label="OTP digit 6" class="event-otp-digit h-12 text-center rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-light-surface-container-lowest dark:bg-dark-surface-container-high font-mono text-title-md text-light-on-surface dark:text-dark-on-surface">
+          </div>
+
+          <button type="button" id="btn-verify-completion" class="w-full min-h-[48px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-all duration-state-change active:scale-95">
+            Verify Completion
+          </button>
+        </div>
+
+        <!-- State: Completed -> Eligible Feedback (1-5 Ratings) -->
+        <div id="state-feedback" hidden class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Event Completed</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Rate your experience (1–5)</p>
+            </div>
+            <span class="rounded-full bg-accent-lime text-on-accent-lime px-gutter-sm py-gutter-xs font-mono text-mono-sm shrink-0">VERIFIED</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Event Content</span>
+              <div class="grid grid-cols-5 gap-gutter-xs" data-rating-group="content">
+                <button type="button" class="rate-btn min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm transition-all duration-state-change active:scale-95">1</button>
+                <button type="button" class="rate-btn min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm transition-all duration-state-change active:scale-95">2</button>
+                <button type="button" class="rate-btn min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm transition-all duration-state-change active:scale-95">3</button>
+                <button type="button" class="rate-btn min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm transition-all duration-state-change active:scale-95">4</button>
+                <button type="button" class="rate-btn min-h-[48px] rounded-full bg-accent-lime text-on-accent-lime font-mono text-mono-sm transition-all duration-state-change active:scale-95">5</button>
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Experience</span>
+              <div class="grid grid-cols-5 gap-gutter-xs" data-rating-group="experience">
+                <button type="button" class="rate-btn min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm transition-all duration-state-change active:scale-95">1</button>
+                <button type="button" class="rate-btn min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm transition-all duration-state-change active:scale-95">2</button>
+                <button type="button" class="rate-btn min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm transition-all duration-state-change active:scale-95">3</button>
+                <button type="button" class="rate-btn min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm transition-all duration-state-change active:scale-95">4</button>
+                <button type="button" class="rate-btn min-h-[48px] rounded-full bg-accent-lime text-on-accent-lime font-mono text-mono-sm transition-all duration-state-change active:scale-95">5</button>
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Organization</span>
+              <div class="grid grid-cols-5 gap-gutter-xs" data-rating-group="organization">
+                <button type="button" class="rate-btn min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm transition-all duration-state-change active:scale-95">1</button>
+                <button type="button" class="rate-btn min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm transition-all duration-state-change active:scale-95">2</button>
+                <button type="button" class="rate-btn min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm transition-all duration-state-change active:scale-95">3</button>
+                <button type="button" class="rate-btn min-h-[48px] rounded-full bg-accent-lime text-on-accent-lime font-mono text-mono-sm transition-all duration-state-change active:scale-95">4</button>
+                <button type="button" class="rate-btn min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm transition-all duration-state-change active:scale-95">5</button>
+              </div>
+            </div>
+          </div>
+
+          <textarea rows="2" placeholder="Share optional feedback..." class="w-full rounded-xl border border-light-outline-variant/40 dark:border-dark-outline-variant/40 bg-light-surface-container-lowest dark:bg-dark-surface-container-high px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface dark:text-dark-on-surface"></textarea>
+
+          <label class="min-h-[48px] flex items-center gap-gutter-sm font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-pointer">
+            <input type="checkbox" class="w-5 h-5 rounded border-light-outline-variant text-light-primary focus:ring-0">
+            <span>Submit feedback anonymously</span>
+          </label>
+
+          <button type="button" id="btn-submit-feedback" class="w-full min-h-[48px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-all duration-state-change active:scale-95">
+            Submit Feedback
+          </button>
+        </div>
+      </section>
+
+      <!-- Schedule Section (Always visible, flat M3 list) -->
+      <section class="flex flex-col gap-gutter-md" aria-label="Event schedule">
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Schedule</h2>
+        <div class="rounded-2xl bg-light-surface-container-low dark:bg-dark-surface-container divide-y divide-light-outline-variant/20 dark:divide-dark-outline-variant/20 overflow-hidden">
+          <div class="p-gutter-lg flex items-start gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm shrink-0 pt-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-accent-lime ring-4 ring-accent-lime/20" aria-hidden="true"></span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">4:30 PM</span>
+            </div>
+            <div class="flex flex-col">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Gear Check &amp; Briefing</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-balance" data-design-text-token="body-sm">Meet at Waterfront Pier Gate 3 with Aarav Mehta.</p>
+            </div>
+          </div>
+          <div class="p-gutter-lg flex items-start gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm shrink-0 pt-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">5:00 PM</span>
+            </div>
+            <div class="flex flex-col">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Golden Hour Walk</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Harbor promenade &amp; pier silhouette stations.</p>
+            </div>
+          </div>
+          <div class="p-gutter-lg flex items-start gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm shrink-0 pt-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant" aria-hidden="true"></span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">6:15 PM</span>
+            </div>
+            <div class="flex flex-col">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Blue Hour &amp; Wrap-Up</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Upload top 2 shots to PiXHub Gallery.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Full-Screen Pass Ticket View (?view=pass or Show Pass) -->
+    <div id="pass-fullscreen-view" hidden class="fixed inset-0 z-50 bg-light-surface dark:bg-dark-surface overflow-y-auto anim-sheet-up">
+      <div class="min-h-screen w-full max-w-md mx-auto flex flex-col">
+        <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center gap-gutter-md">
+          <button
+            type="button"
+            id="btn-close-pass"
+            aria-label="Back to event details"
+            class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-all duration-state-change active:scale-95"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </button>
+          <div class="flex flex-col">
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Event Pass</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Club Event Pass</p>
+          </div>
+        </header>
+
+        <div class="px-page-margin pb-gutter-xl flex-1 flex flex-col justify-center gap-gutter-lg">
+          <div class="rounded-3xl bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-xl flex flex-col items-center gap-gutter-lg text-center">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="rounded-full bg-accent-lime text-on-accent-lime px-gutter-md py-0.5 font-label text-label-sm self-center">RSVP Confirmed</span>
+              <h3 class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface">Golden Hour Photowalk</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Attendee: Maya Kapoor · Reg #9482</p>
+            </div>
+
+            <!-- Centered High-Contrast QR with Clear Quiet Margins -->
+            <div class="p-5 rounded-2xl bg-white">
+              <svg width="184" height="184" viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="Pass QR code PIX-2026-084">
+                <rect width="29" height="29" fill="#FFFFFF"/>
+                <!-- Finder Top-Left -->
+                <path fill="#111111" d="M2 2h7v7H2V2zm1 1v5h5V3H3zm1 1h3v3H4V4z"/>
+                <!-- Finder Top-Right -->
+                <path fill="#111111" d="M20 2h7v7h-7V2zm1 1v5h5V3h-5zm1 1h3v3h-3V4z"/>
+                <!-- Finder Bottom-Left -->
+                <path fill="#111111" d="M2 20h7v7H2v-7zm1 1v5h5v-5H3zm1 1h3v3H4v-3z"/>
+                <!-- Data Modules -->
+                <path fill="#111111" d="M11 2h2v2h-2zm3 1h2v1h-2zm2 1h2v2h-2zm-5 2h3v1h-3zm4 1h2v2h-2zm-4 2h2v2h-2zm4 2h3v1h-3zm-9 1h2v2H6zm3 0h2v2H9zm4 1h2v2h-2zm3 0h2v2h-2zm4-1h2v2h-2zm2 2h3v2h-3zm-18 1h2v2H4zm4 1h2v2H8zm3 1h2v2h-2zm4-1h2v2h-2zm4 1h2v2h-2zm3 1h2v2h-2zm-12 2h3v2h-3zm5 1h2v2h-2zm4-1h2v2h-2zm-1 3h3v2h-3zm5-1h2v2h-2zm-10 1h2v2h-2zm3 1h2v2h-2zm10 0h2v2h-2z"/>
+              </svg>
+            </div>
+
+            <button type="button" id="btn-copy-pass" class="min-h-[48px] inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface px-gutter-xl font-mono text-title-md hover:bg-accent-lime hover:text-on-accent-lime transition-all duration-state-change active:scale-95">
+              <span id="pass-code-text">PIX-2026-084</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+            </button>
+            <p id="pass-feedback-toast" class="font-label text-label-sm text-success" hidden>Pass code copied</p>
+
+            <div class="w-full border-t border-dashed border-light-outline-variant/60 dark:border-dark-outline-variant/60"></div>
+
+            <div class="w-full grid grid-cols-2 gap-gutter-md text-left">
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Date &amp; Check-in</span>
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Dec 29 · 4:15 PM</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Venue</span>
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Waterfront Pier, Gate 3</span>
+              </div>
+            </div>
+
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Present at Gate 3 check-in desk for verification.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Bottom Action Bar -->
+    <footer class="fixed bottom-4 left-page-margin right-page-margin max-w-[350px] mx-auto z-40">
+      <a
+        href="../events/Events.html"
+        class="w-full min-h-[48px] inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary py-gutter-md px-gutter-xl font-label text-label-lg shadow-lg transition-all duration-state-change active:scale-95"
+      >
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Back to Events</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const isGuest = (localStorage.getItem('pixhub-session') || 'member') === 'guest';
+      let currentState = isGuest ? 'guest' : (params.get('state') || 'confirmed');
+      let savedScrollY = 0;
+
+      const statusBadge = document.getElementById('event-status-badge');
+      const stateEls = {
+        guest: document.getElementById('state-guest'),
+        unregistered: document.getElementById('state-unregistered'),
+        pending: document.getElementById('state-pending'),
+        confirmed: document.getElementById('state-confirmed'),
+        checkedin: document.getElementById('state-checkedin'),
+        feedback: document.getElementById('state-feedback')
+      };
+
+      const badgeMap = {
+        guest: { text: 'Open for Members', cls: 'rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-sm' },
+        unregistered: { text: 'Open RSVP', cls: 'rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-xs font-label text-label-sm' },
+        pending: { text: 'Waitlisted', cls: 'rounded-full bg-warning/15 text-warning px-gutter-md py-gutter-xs font-label text-label-sm' },
+        confirmed: { text: 'RSVP Confirmed', cls: 'rounded-full bg-accent-lime text-on-accent-lime px-gutter-md py-gutter-xs font-label text-label-sm' },
+        checkedin: { text: 'Checked In', cls: 'rounded-full bg-accent-lime text-on-accent-lime px-gutter-md py-gutter-xs font-label text-label-sm' },
+        feedback: { text: 'Completed', cls: 'rounded-full bg-accent-lime text-on-accent-lime px-gutter-md py-gutter-xs font-label text-label-sm' }
+      };
+
+      function renderState(next) {
+        currentState = next;
+        Object.keys(stateEls).forEach(function (k) {
+          if (stateEls[k]) stateEls[k].hidden = k !== next;
+        });
+        const meta = badgeMap[next] || badgeMap.confirmed;
+        statusBadge.textContent = meta.text;
+        statusBadge.className = meta.cls;
+      }
+
+      renderState(currentState);
+
+      const passView = document.getElementById('pass-fullscreen-view');
+      function openPassView() {
+        savedScrollY = window.scrollY;
+        passView.hidden = false;
+        passView.scrollTop = 0;
+      }
+      function closePassView() {
+        passView.hidden = true;
+        window.scrollTo(0, savedScrollY);
+      }
+
+      if (!isGuest && params.get('view') === 'pass') {
+        openPassView();
+      }
+
+      document.getElementById('btn-show-pass').addEventListener('click', openPassView);
+      document.getElementById('btn-close-pass').addEventListener('click', closePassView);
+
+      document.getElementById('btn-copy-pass').addEventListener('click', function () {
+        const toast = document.getElementById('pass-feedback-toast');
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText('PIX-2026-084').catch(function () {});
+        }
+        toast.textContent = 'Pass code copied: PIX-2026-084';
+        toast.hidden = false;
+      });
+
+      document.getElementById('btn-cancel-rsvp').addEventListener('click', function () {
+        renderState('unregistered');
+      });
+
+      document.getElementById('btn-submit-rsvp').addEventListener('click', function () {
+        renderState('confirmed');
+      });
+
+      const bookmarkBtn = document.getElementById('btn-bookmark');
+      bookmarkBtn.addEventListener('click', function () {
+        const pressed = this.getAttribute('aria-pressed') === 'true';
+        this.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+        this.querySelector('span').textContent = pressed ? 'favorite_border' : 'favorite';
+      });
+
+      const otpDigits = document.querySelectorAll('.event-otp-digit');
+      otpDigits.forEach(function (input, idx) {
+        input.addEventListener('input', function () {
+          if (this.value.length === 1 && idx < otpDigits.length - 1) {
+            otpDigits[idx + 1].focus();
+          }
+        });
+      });
+
+      document.getElementById('btn-verify-completion').addEventListener('click', function () {
+        renderState('feedback');
+      });
+
+      document.querySelectorAll('[data-rating-group]').forEach(function (group) {
+        const btns = group.querySelectorAll('.rate-btn');
+        btns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            btns.forEach(function (b) {
+              b.className = 'rate-btn min-h-[48px] rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm';
+            });
+            btn.className = 'rate-btn min-h-[48px] rounded-full bg-accent-lime text-on-accent-lime font-mono text-mono-sm';
+          });
+        });
+      });
+
+      document.getElementById('btn-submit-feedback').addEventListener('click', function () {
+        this.textContent = 'Feedback Submitted';
+        this.disabled = true;
+      });
+    })();
+  </script>
+</body>
+</html>

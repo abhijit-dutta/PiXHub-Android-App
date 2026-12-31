@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chip — PiXHub Editorial Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface p-gutter-xl max-w-5xl mx-auto font-body">
+
+  <header class="mb-section">
+    <h1 class="font-headline text-headline-lg mb-gutter-sm">Chip</h1>
+    <p class="text-body-md text-light-on-surface-variant">
+      Pill-shaped filter chips, category selectors, and role badges.
+    </p>
+  </header>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md mb-gutter-xs">action &amp; filter</h2>
+    <p class="text-body-sm text-light-on-surface-variant mb-gutter-lg">
+      Horizontal category pills for switching between Highlights, Events, Creators, and Club News.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-sm">
+      <!-- COMPONENT: chip-filter-active -->
+      <button
+        data-component-id="chip-filter-active"
+        data-component-type="chip"
+        data-component-variant="filter"
+        aria-pressed="true"
+        type="button"
+        class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-md transition-colors duration-state-change ease-state-change"
+      >
+        <span data-design-text-token="label-md">All Highlights</span>
+      </button>
+
+      <!-- COMPONENT: chip-action -->
+      <button
+        data-component-id="chip-action"
+        data-component-type="chip"
+        data-component-variant="action"
+        type="button"
+        class="inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant/50 px-gutter-lg py-gutter-sm font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low"
+      >
+        <span data-design-text-token="label-md">Photowalks</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md mb-gutter-xs">input</h2>
+    <p class="text-body-sm text-light-on-surface-variant mb-gutter-lg">
+      Removable tag chip for member skills or event filters.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-sm">
+      <!-- COMPONENT: chip-input -->
+      <span
+        data-component-id="chip-input"
+        data-component-type="chip"
+        data-component-variant="input"
+        class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-md border border-light-outline-variant/40"
+      >
+        <span data-design-text-token="label-md">Core Member</span>
+        <button type="button" aria-label="Remove Core Member" class="inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        </button>
+      </span>
+    </div>
+  </section>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md mb-gutter-xs">with-icon</h2>
+    <p class="text-body-sm text-light-on-surface-variant mb-gutter-lg">
+      Compact chip with a leading icon for club roles or quick actions.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-sm">
+      <!-- COMPONENT: chip-with-icon -->
+      <button
+        data-component-id="chip-with-icon"
+        data-component-type="chip"
+        data-component-variant="with-icon"
+        type="button"
+        class="inline-flex items-center gap-gutter-xs rounded-full bg-accent-lime text-on-accent-lime px-gutter-md py-gutter-xs font-label text-label-md"
+      >
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+        <span data-design-text-token="label-md">Creator Zone</span>
+      </button>
+    </div>
+  </section>
+
+</body>
+</html>

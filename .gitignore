@@ -1,0 +1,24 @@
+# Environment secrets
+.env
+app/.env
+app/.env*.local
+*.jks
+*.keystore
+**/key.properties
+
+# Old Expo prototype (excluded from Flutter APK repo)
+/app/
+
+# Dependencies & build outputs
+app/node_modules/
+app/dist/
+app/.expo/
+flutter_app/build/
+flutter_app/.dart_tool/
+flutter_app/.flutter-plugins*
+flutter_app/android/.gradle/
+flutter_app/ios/Pods/
+
+# OS files
+.DS_Store
+Thumbs.db
